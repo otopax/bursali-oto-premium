@@ -46,7 +46,7 @@ export default async function FethiyeBrandServicePage({ params }) {
         </Link>
         <h1 style={{ fontSize: '3rem', color: '#fff' }}>Fethiye <span style={{ color: 'var(--accent-gold)' }}>{TitleBrand}</span> Özel Servisi</h1>
         <p style={{ marginTop: '2rem', color: 'var(--text-muted)', fontSize: '1.2rem', lineHeight: '1.8' }}>
-          Bursalı Oto Servis, Fethiye ve çevre bölgelerde {TitleBrand} kullanıcılarına en yüksek standartlarda yetkili servis kalitesinde özel servis hizmeti sağlamaktadır. 
+          Bursalı Oto Servis, Fethiye ve çevre bölgelerde {TitleBrand} kullanıcılarına en yüksek standartlarda yüksek titizlikle özel servis hizmeti sağlamaktadır. 
           En güncel arıza tespit (DTC) cihazlarımız ve {TitleBrand} marka araçlarda uzmanlaşmış teknisyenlerimizle aracınızın performansını ve güvenliğini garanti altına alıyoruz.
         </p>
         

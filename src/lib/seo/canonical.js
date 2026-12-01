@@ -69,8 +69,11 @@ export function buildSEOContract({ locale, path, title, description, image = `${
     ar: 'ar_SA',
   };
 
+  // Başlıkta marka adı zaten varsa layout şablonunun ikinci kez eklemesini engelle
+  const hasBrand = /bursal/i.test(formattedTitle || '');
+
   return {
-    title: formattedTitle,
+    title: hasBrand ? { absolute: formattedTitle } : formattedTitle,
     description,
     alternates: {
       canonical: canonical.canonical,

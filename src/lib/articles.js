@@ -17,7 +17,7 @@ export const articles = [
       </ul>
 
       <h2>Bursalı Oto Servis Olarak Çözümümüz</h2>
-      <p>Bu hata çok genel bir uyarıdır ve "deneme yanılma" yöntemiyle çözülemez. Bursalı Oto Servis'te BMW'nin orijinal yetkili servis cihazını kullanarak noktasal hata teşhisi yapıyoruz. Arızanın turbo kaynaklı mı yoksa sadece ufak bir ateşleme sorunu mu olduğunu 10 dakika içinde tespit edip, %100 orijinal OEM parçalar kullanarak aracınızı fabrika ayarlarına geri döndürüyoruz.</p>
+      <p>Bu hata çok genel bir uyarıdır ve "deneme yanılma" yöntemiyle çözülemez. Bursalı Oto Servis'te BMW'nin orijinal servis cihazını kullanarak noktasal hata teşhisi yapıyoruz. Arızanın turbo kaynaklı mı yoksa sadece ufak bir ateşleme sorunu mu olduğunu 10 dakika içinde tespit edip, %100 orijinal OEM parçalar kullanarak aracınızı fabrika ayarlarına geri döndürüyoruz.</p>
     `,
     date: '2026-06-25',
     category: 'BMW',

@@ -16,7 +16,6 @@ const DEFAULT_LOCALE = 'tr';
 
 const STATIC_PATHS = [
   '', // ana sayfa
-  '/sanal-usta',
   '/arac-katalogu',
   '/sigorta-kutuphanesi',
   '/teknik-kutuphane',

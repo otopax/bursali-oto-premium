@@ -14,15 +14,6 @@ export default function Navigation({ locale }) {
         
         {/* Desktop and Mobile Menu Links */}
         <div className="nav-links">
-          
-          <Link href={`/${locale}/sanal-usta`} aria-label="Sanal Usta" className="nav-link" style={{
-            fontWeight: 900,
-            textTransform: 'uppercase',
-            animation: 'blink-sanal-usta 1.5s infinite alternate'
-          }}>
-            {locale === 'tr' ? 'SANAL USTA' : 'VIRTUAL MASTER'}
-          </Link>
-
           <Link href={`/${locale}/kutuphane`} aria-label="Kütüphane" className="nav-link">
             {locale === 'tr' ? 'Kütüphane' : 'Library'}
           </Link>

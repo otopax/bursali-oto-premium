@@ -46,7 +46,7 @@ export default async function TransmissionPage({ params }) {
           
           <div className="answer-first-block" style={{ backgroundColor: 'rgba(255, 215, 0, 0.05)', padding: '1.5rem', borderRadius: '8px', borderLeft: '4px solid var(--gold)', marginBottom: '2rem' }}>
             <p style={{ fontSize: '1.2rem', lineHeight: '1.6', margin: 0 }}>
-              <strong>Evet, Fethiye'de DSG, ZF, Aisin, DCT ve PDK gibi tüm otomatik şanzıman tiplerinin tamirini ve garantili revizyonunu yapıyoruz.</strong> Vites geçişlerinde vuruntu, titreme, kaçırma veya şanzıman beyni (mekatronik) arızası yaşıyorsanız, 50 yıllık ustalık tecrübemizle orijinal cihazlarla arızayı tespit edip %100 garantili şekilde onarıyoruz.
+              <strong>Evet, Fethiye'de DSG, ZF, Aisin, DCT ve PDK gibi tüm otomatik şanzıman tiplerinin tamirini ve garantili revizyonunu yapıyoruz.</strong> Vites geçişlerinde vuruntu, titreme, kaçırma veya şanzıman beyni (mekatronik) arızası yaşıyorsanız, 1986'dan beri süren ustalığımızla marka cihazlarıyla arızayı tespit ediyor, onarımı yazılı garanti koşullarıyla yapıyoruz.
             </p>
           </div>
 

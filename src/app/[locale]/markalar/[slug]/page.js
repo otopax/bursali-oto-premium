@@ -82,9 +82,9 @@ export default async function BrandSeoPage({ params }) {
             Neden Bursalı Oto Servis?
           </h2>
           <ul style={{ color: '#e2e8f0', display: 'grid', gap: '1rem', paddingLeft: '1.2rem' }}>
-            <li>{['bmw', 'mini'].includes(rawBrand) ? 'Orijinal ICOM cihazı ile yetkili servis düzeyinde arıza tespiti' :
+            <li>{['bmw', 'mini'].includes(rawBrand) ? 'Orijinal ICOM cihazı ile arıza tespiti' :
                  ['mercedes', 'mercedes-benz'].includes(rawBrand) ? 'Orijinal Star Diagnosis (SD Connect) cihazı ile arıza tespiti' :
-                 ['volkswagen', 'audi', 'seat', 'skoda', 'vag'].includes(rawBrand) ? 'Orijinal ODIS cihazı ile yetkili servis düzeyinde arıza tespiti' :
+                 ['volkswagen', 'audi', 'seat', 'skoda', 'vag'].includes(rawBrand) ? 'Orijinal ODIS cihazı ile arıza tespiti' :
                  ['ford'].includes(rawBrand) ? 'IDS ve VCM cihazları ile arıza tespiti' :
                  ['opel', 'chevrolet'].includes(rawBrand) ? 'Orijinal MDI cihazı ile arıza tespiti' :
                  ['renault', 'dacia'].includes(rawBrand) ? 'Orijinal Clip (Can Clip) cihazı ile arıza tespiti' :

@@ -13,19 +13,23 @@ export async function generateMetadata({ params }) {
   };
 
   const descriptions = {
-    tr: 'Arızanızı yazın, Bursalı Oto Sanal Usta 50 yıllık tecrübesiyle anında teşhis koysun. Ücretsiz AI danışman.',
-    en: 'Describe your car issue and let our AI Mechanic diagnose it instantly with 50 years of expertise.',
+    tr: 'Arızanızı yazın, Bursalı Oto Sanal Usta 40 yıllık tecrübesiyle anında teşhis koysun. Ücretsiz AI danışman.',
+    en: 'Describe your car issue and let our AI Mechanic diagnose it instantly with 40 years of expertise.',
     ru: 'Опишите проблему, и наш онлайн AI автомеханик мгновенно проведет диагностику.',
     uk: 'Опишіть проблему з авто, і наш онлайн AI автомеханік миттєво проведе діагностику.',
-    ar: 'اكتب أعطال سيارتك وسيقوم الميكانيكي الافتراضي بالتشخيص الفوري بناءً على خبرة 50 عاماً.',
+    ar: 'اكتب أعطال سيارتك وسيقوم الميكانيكي الافتراضي بالتشخيص الفوري بناءً على خبرة 40 عاماً.',
   };
 
-  return buildSEOContract({
-    locale,
-    path: '/sanal-usta',
-    title: titles[locale] || titles.tr,
-    description: descriptions[locale] || descriptions.tr,
-  });
+  // Yapım aşamasında: arama motorlarından gizli (yayına hazır olunca kaldırılacak)
+  return {
+    ...buildSEOContract({
+      locale,
+      path: '/sanal-usta',
+      title: titles[locale] || titles.tr,
+      description: descriptions[locale] || descriptions.tr,
+    }),
+    robots: { index: false, follow: false },
+  };
 }
 
 export default function SanalUstaLayout({ children }) {

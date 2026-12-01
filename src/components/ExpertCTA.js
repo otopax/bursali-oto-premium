@@ -130,19 +130,6 @@ export default function ExpertCTA({ brand, reviewCount }) {
               <FaWhatsapp size={20} />
               WhatsApp
             </a>
-            <a 
-              href="/sanal-usta"
-              className="btn btn-gold"
-              style={{ 
-                gap: '0.5rem', 
-                borderRadius: '12px',
-                padding: '0.8rem 1.5rem',
-                fontSize: '1rem'
-              }}
-            >
-              <FaRobot size={18} />
-              Sanal Usta
-            </a>
           </div>
         </div>
       </div>

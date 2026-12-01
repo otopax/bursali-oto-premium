@@ -98,7 +98,7 @@ export default async function BrandServicePage({ params }) {
             <div className="text-4xl mb-4">💻</div>
             <h3 className="text-xl font-bold mb-3 text-white">Orijinal Cihazlı Tespit</h3>
             <p className="text-[var(--text-muted)]">
-              Sıradan OBD cihazlarıyla değil, {capitalizedMarka} markasının fabrikasyon (yetkili servis) 
+              Sıradan OBD cihazlarıyla değil, {capitalizedMarka} markasının fabrikasyon (marka servis) 
               cihaz yazılımları ile hatasız arıza teşhisi yapıyoruz. Deneme yanılma yok.
             </p>
           </div>

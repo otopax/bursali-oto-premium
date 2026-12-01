@@ -74,7 +74,7 @@ export default async function EnglishSpeakingMechanicPage({ params }) {
             </div>
             <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Can you repair luxury cars like Porsche, BMW, or Mercedes?</h3>
-              <p style={{ color: 'var(--text-muted)' }}>Absolutely. With over 50 years of family expertise and 20 years of active experience, we specialize in premium European brands using original diagnostic tools like PIWIS and ODIS.</p>
+              <p style={{ color: 'var(--text-muted)' }}>Absolutely. As a father-to-son business since 1986, we specialize in premium European brands using original diagnostic tools like PIWIS and ODIS.</p>
             </div>
           </div>
 
@@ -121,7 +121,7 @@ export default async function EnglishSpeakingMechanicPage({ params }) {
                   "name": "Can you repair luxury cars like Porsche, BMW, or Mercedes?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Absolutely. With over 50 years of family expertise and 20 years of active experience, we specialize in premium European brands using original diagnostic tools like PIWIS and ODIS."
+                    "text": "Absolutely. As a father-to-son business since 1986, we specialize in premium European brands using original diagnostic tools like PIWIS and ODIS."
                   }
                 }
               ]

@@ -46,7 +46,7 @@ export default async function PorscheMercedesPage({ params }) {
           
           <div className="answer-first-block" style={{ backgroundColor: 'rgba(255, 215, 0, 0.05)', padding: '1.5rem', borderRadius: '8px', borderLeft: '4px solid var(--gold)', marginBottom: '2rem' }}>
             <p style={{ fontSize: '1.2rem', lineHeight: '1.6', margin: 0 }}>
-              <strong>Evet, Fethiye'de Porsche, BMW, Mercedes ve Audi araçlara özel servis hizmeti veriyoruz.</strong> Baba mesleği olan 50 yıllık köklü tecrübemiz ve 2. kuşak olarak 20 yıllık güncel teknik uzmanlığımızla hizmetinizdeyiz. Yetkili servis standartlarında, orijinal PIWIS ve ODIS arıza tespit cihazlarıyla deneme yanılma yapmadan kesin çözüm üretiyoruz.
+              <strong>Evet, Fethiye'de Porsche, BMW, Mercedes ve Audi araçlara özel servis hizmeti veriyoruz.</strong> 1986'dan beri babadan oğula süren bir servis olarak hizmetinizdeyiz. PIWIS ve ODIS gibi marka arıza tespit cihazlarıyla deneme yanılma yapmadan önce arızayı buluyor, sonra çözüm öneriyoruz.
             </p>
           </div>
 
@@ -75,7 +75,7 @@ export default async function PorscheMercedesPage({ params }) {
             </div>
             <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Ustanızın tecrübesi nedir?</h3>
-              <p style={{ color: 'var(--text-muted)' }}>Bursalı Oto, babadan oğula geçen bir servistir. Kurucumuzun 50 yıllık ustalık birikimi ve 2. kuşak olarak bizim 20 yıllık aktif tecrübemizle premium araçlarda üst düzey uzmanlığa sahibiz.</p>
+              <p style={{ color: 'var(--text-muted)' }}>Bursalı Oto, babadan oğula geçen bir servistir. 1986'dan beri biriken ustalığı ikinci kuşak olarak sürdürüyor, premium araçlarda uzmanlıkla çalışıyoruz.</p>
             </div>
             <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Orijinal parça mı kullanıyorsunuz?</h3>
@@ -131,7 +131,7 @@ export default async function PorscheMercedesPage({ params }) {
                   "name": "Ustanızın tecrübesi nedir?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Bursalı Oto, babadan oğula geçen bir servistir. Kurucumuzun 50 yıllık ustalık birikimi ve 2. kuşak olarak bizim 20 yıllık aktif tecrübemizle premium araçlarda üst düzey uzmanlığa sahibiz."
+                    "text": "Bursalı Oto, babadan oğula geçen bir servistir. 1986'dan beri biriken ustalığı ikinci kuşak olarak sürdürüyor, premium araçlarda uzmanlıkla çalışıyoruz."
                   }
                 },
                 {

@@ -31,7 +31,8 @@ export default function ClientWidgets({ locale }) {
         <>
           <WhatsAppButton />
           <MobileStickyCTA />
-          <Chatbot />
+          {/* Yapay zekâ sohbet asistanı yapım aşamasında: yayına hazır olunca geri açılacak */}
+          {false && <Chatbot />}
         </>
       )}
     </>

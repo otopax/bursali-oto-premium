@@ -21,7 +21,7 @@ export default async function FethiyeServicePage({ params }) {
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
         <h1 style={{ fontSize: '3rem', color: 'var(--accent-gold)' }}>Fethiye Oto Servis</h1>
         <p style={{ marginTop: '2rem', color: 'var(--text-muted)', fontSize: '1.2rem', lineHeight: '1.8' }}>
-          Bursalı Oto Servis olarak Fethiye, Göcek, Ölüdeniz ve Kalkan bölgelerinde premium araçlarınız için yetkili servis kalitesinde, güvenilir ve garantili bakım onarım hizmeti sunuyoruz.
+          Bursalı Oto Servis olarak Fethiye, Göcek, Ölüdeniz ve Kalkan bölgelerinde premium araçlarınız için yüksek titizlikle, güvenilir ve garantili bakım onarım hizmeti sunuyoruz.
         </p>
         
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginTop: '3rem' }}>

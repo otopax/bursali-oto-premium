@@ -9,17 +9,11 @@ import Reveal from '@/components/anim/Reveal';
 import dynamic from 'next/dynamic';
 import { arizaUrl } from '@/lib/urls';
 
-const Reviews = dynamic(() => import('../../components/Reviews'), { 
-  loading: () => <div style={{ height: '300px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>Yorumlar yükleniyor...</div>
-});
 const MapFacade = dynamic(() => import('@/components/MapFacade'), { 
   loading: () => <div style={{ height: '320px', background: '#2a2a2a', borderRadius: '16px' }}>Harita yükleniyor...</div>
 });
 const Gallery = dynamic(() => import('@/components/Gallery'), {
   loading: () => <div style={{ height: '200px' }} />
-});
-const ImageUploader = dynamic(() => import('@/components/ai/ImageUploader'), {
-  loading: () => <div style={{ height: '300px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>Vision AI yükleniyor...</div>
 });
 
 export async function generateMetadata({ params }) {
@@ -27,16 +21,16 @@ export async function generateMetadata({ params }) {
   setRequestLocale(locale);
 
   const titles = {
-    tr: 'Premium Araç & Motor Uzmanı',
-    en: 'Premium Car & Engine Specialist',
+    tr: 'Bursalı Oto Servis Fethiye | Alman Araç Servisi, 7/24 Çekici',
+    en: 'Bursali Auto Repair Fethiye | German Car Service, 24/7 Tow',
     ru: 'Ремонт Премиум Автомобилей',
     uk: 'Ремонт Преміум Автомобілів',
     ar: 'متخصص صيانة السيارات الفاخرة',
   };
 
   const descriptions = {
-    tr: 'Fethiye\'de Porsche, Mercedes, BMW, Audi araçlar için lisanslı cihazlarla arıza tespiti, şanzıman ve motor revizyonu. 7/24 çekici ve yol yardım.',
-    en: 'English speaking mechanic in Fethiye. Guaranteed BMW, Mercedes, Porsche, Audi repair with ISTA, XENTRY, PIWIS, ODIS. 24/7 VIP tow truck.',
+    tr: '1986\'dan beri Fethiye\'de BMW, Mercedes, Audi, Porsche ve VW servisi. Önce teşhis, sonra yazılı teklif. 7/24 çekici: 0554 881 20 21.',
+    en: 'English-speaking car service in Fethiye since 1986: BMW, Mercedes, Audi, Porsche, VW. Diagnosis first, written quote before any work. 24/7 tow.',
     ru: 'Ремонт премиум автомобилей в Фетхие. Официальная диагностика PIWIS, ODIS, ISTA, XENTRY. 24/7 эвакуатор.',
     uk: 'Ремонт преміум автомобілів у Фетхіє. Офіційна діагностика PIWIS, ODIS, ISTA, XENTRY. 24/7 евакуатор.',
     ar: 'خدمة صيانة وإصلاح السيارات الفاخرة في فتحية بأجهزة التشخيص الأصلية. سحب 24/7.',
@@ -124,17 +118,6 @@ export default async function Home({ params }) {
             </a>
           </div>
         </div>
-      </section>
-
-      {/* Vision AI Section */}
-      <section className="services-section container" style={{ paddingTop: '2rem', paddingBottom: '2rem' }}>
-        <h2 style={{ textAlign: 'center', marginBottom: '1rem' }}>
-          Otonom Tamir Asistanı (Vision AI)
-        </h2>
-        <p style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 2rem auto', color: '#94a3b8' }}>
-          Arızalı parçanın (örn. çatlak hortumlar, aşınmış kayışlar veya sensör arızaları) fotoğrafını çekin, bilgisayarlı görü (Computer Vision) gücüyle yapay zekamız hasarı saniyeler içinde analiz edip teşhis koysun. Bu sistem, görsel verileri binlerce benzer arıza vakasıyla karşılaştırarak en olası hata kodlarını (DTC) ve en etkili çözüm yollarını sunar.
-        </p>
-        <ImageUploader />
       </section>
 
       {/* Trust & Credibility Section */}
@@ -247,7 +230,26 @@ export default async function Home({ params }) {
           {t('reviewsDesc')}
         </p>
 
-        <Reviews />
+        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <a
+            href="https://www.google.com/maps/place/BURSALI+OTO+SERV%C4%B0S/@36.6257216,29.1368531,16z/data=!3m1!4b1!4m6!3m5!1s0x14c043f908136bf7:0x197e3d1803a1d0c6!8m2!3d36.6257216!4d29.1368531!16s%2Fg%2F1hc1n_p_t"
+            className="btn btn-gold"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ padding: '1rem 2rem', borderRadius: '8px', fontWeight: 'bold', textDecoration: 'none' }}
+          >
+            {locale === 'tr' ? "Google'da yorumları oku" : 'Read our reviews on Google'}
+          </a>
+          <a
+            href="https://g.page/r/CcbQoQMYPX4ZEBM/review"
+            className="btn"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ padding: '1rem 2rem', borderRadius: '8px', fontWeight: 'bold', textDecoration: 'none', border: '1px solid var(--accent-gold)', background: 'transparent' }}
+          >
+            {locale === 'tr' ? 'Yorum yazın' : 'Leave a review'}
+          </a>
+        </div>
       </Reveal>
 
       {/* SEO Internal Linking: Recent Faults */}

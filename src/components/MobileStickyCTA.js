@@ -93,28 +93,6 @@ export default function MobileStickyCTA() {
           <span style={{ fontSize: '1.1rem' }}>🚨</span>
           <span>Çekici</span>
         </a>
-
-        <Link 
-          href={`/${locale}/sanal-usta`} 
-          style={{
-            backgroundColor: '#b45309',
-            color: 'white',
-            padding: '10px 0',
-            borderRadius: '12px',
-            fontWeight: 'bold',
-            fontSize: '0.85rem',
-            textDecoration: 'none',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '5px',
-            boxShadow: '0 4px 10px rgba(180, 83, 9, 0.4)',
-            border: '1px solid rgba(255, 255, 255, 0.2)'
-          }}
-        >
-          <span style={{ fontSize: '1.1rem' }}>🤖</span>
-          <span>Sanal Usta</span>
-        </Link>
       </div>
     </div>
   );

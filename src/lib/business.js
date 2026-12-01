@@ -12,7 +12,7 @@ export const businessData = {
   telephone: "+905548812021",
   priceRange: "₺₺-₺₺₺",
   address: {
-    streetAddress: "Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1",
+    streetAddress: "Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2",
     addressLocality: "Fethiye",
     addressRegion: "Muğla",
     postalCode: "48300",
@@ -80,7 +80,7 @@ export const businessData = {
   ],
   experience: {
     years: 50,
-    details: "Kurucumuzun 50 yıllık, 2. kuşak ustalarımızın 20 yıllık uzmanlığıyla Fethiye'de hizmet vermekteyiz."
+    details: "1986'dan beri babadan oğula devreden tecrübeyle Fethiye'de hizmet vermekteyiz."
   },
   // GBP Q&A ile birebir aynı tutulmalı (NAP/içerik tutarlılığı — AI bulunurluk sinyali)
   faq: [
