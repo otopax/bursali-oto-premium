@@ -61,7 +61,7 @@ export default async function PorscheMercedesPage({ params }) {
 
           <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Neler Yapıyoruz?</h2>
           <ul style={{ listStyleType: 'disc', marginLeft: '2rem', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
-            <li>Ağır mekanik onarım ve motor revizyonu (1 Yıl Garantili)</li>
+            <li>Ağır mekanik onarım ve motor revizyonu (garanti koşulları yazılı)</li>
             <li>Havalı süspansiyon (Air Suspension) arıza onarımı ve değişimi</li>
             <li>Orijinal yedek parça temini ve değişimi</li>
             <li>Elektronik beyin programlama ve kodlama</li>

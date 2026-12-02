@@ -4,11 +4,11 @@ export async function generateMetadata({ params }) {
   const { locale } = await params;
 
   const titles = {
-    tr: 'Fethiye Otomatik Şanzıman Tamiri & Revizyonu | 1 Yıl Garantili',
+    tr: 'Fethiye Otomatik Şanzıman Tamiri & Revizyonu | Yazılı Garanti Koşullarıyla',
     en: 'Fethiye Automatic Transmission Repair & Rebuild | Guaranteed',
-    ru: 'Ремонт и Ревизия АКПП в Фетхие | Гарантия 1 Год | Bursali Auto',
-    uk: 'Ремонт та Ревізія АКПП у Фетхіє | Гарантія 1 Рік | Bursali Auto',
-    ar: 'إصلاح وتجديد ناقل الحركة الأوتوماتيكي في فتحية | ضمان لمدة عام',
+    ru: 'Ремонт и Ревизия АКПП в Фетхие | Гарантия письменно | Bursali Auto',
+    uk: 'Ремонт та Ревізія АКПП у Фетхіє | Гарантія письмово | Bursali Auto',
+    ar: 'إصلاح وتجديد ناقل الحركة الأوتوماتيكي في فتحية | ضمان مكتوب',
   };
 
   const descriptions = {

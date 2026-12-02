@@ -90,7 +90,7 @@ export const businessData = {
     },
     {
       question: "Arıza tespitini nasıl yapıyorsunuz? Orijinal cihazınız var mı?",
-      answer: "Evet. Markaya özel lisanslı orijinal arıza tespit cihazları (Porsche PIWIS, Audi/VW ODIS, Mercedes Xentry, BMW ISTA) kullanarak noktasal hata tespiti yapıyoruz."
+      answer: "Evet. Porsche PIWIS, Audi/VW ODIS, Mercedes Xentry, BMW ISTA gibi marka diagnostik yazılımlarıyla önce arızayı tespit ediyoruz."
     },
     {
       question: "Otomatik şanzıman tamiri yapıyor musunuz?",
