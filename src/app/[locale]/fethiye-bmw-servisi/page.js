@@ -5,7 +5,7 @@ export async function generateMetadata({ params }) {
   const { locale } = await params;
 
   const titles = {
-    tr: 'Fethiye BMW Özel Servisi | Orijinal ISTA Cihazı ile Bakım & Tamir',
+    tr: 'Fethiye BMW Özel Servisi | BMW ISTA Cihazı ile Bakım & Tamir',
     en: 'Fethiye BMW Specialist Auto Repair | ISTA Diagnostic Service',
     ru: 'Специализированный автосервис BMW в Фетхие | Bursali Auto Repair',
     uk: 'Спеціалізований автосервіс BMW у Фетхіє | Bursali Auto Repair',
@@ -13,11 +13,11 @@ export async function generateMetadata({ params }) {
   };
 
   const descriptions = {
-    tr: 'Fethiye\'de BMW araçlarınız için lisanslı ISTA yazılımı ile bilgisayarlı arıza tespiti, motor/şanzıman revizyonu ve 1 yıl garantili servis.',
-    en: 'Specialized BMW repair in Fethiye using official ISTA software. Transmission rebuild, heavy maintenance and 1 year repair guarantee.',
-    ru: 'Профессиональный ремонт и диагностика BMW в Фетхие на официальном оборудовании ISTA.',
-    uk: 'Професійний ремонт та діагностика BMW у Фетхіє на офіційному обладнанні ISTA.',
-    ar: 'خدمة صيانة واختبار BMW في فتحية باستخدام أجهزة التشخيص الأصلية مع ضمان لمدة عام.',
+    tr: 'Fethiye\'de BMW araçlarınız için BMW ISTA yazılımı ile bilgisayarlı arıza tespiti, motor/şanzıman revizyonu ve yazılı garanti koşullarıyla servis.',
+    en: 'Specialized BMW repair in Fethiye using BMW ISTA software. Transmission rebuild, heavy maintenance and repair with written warranty terms.',
+    ru: 'Профессиональный ремонт и диагностика BMW в Фетхие на оборудовании BMW ISTA.',
+    uk: 'Професійний ремонт та діагностика BMW у Фетхіє на обладнанні BMW ISTA.',
+    ar: 'خدمة صيانة واختبار BMW في فتحية باستخدام برنامج BMW ISTA مع ضمان مكتوب وفق شروط الضمان.',
   };
 
   return buildSEOContract({
@@ -47,17 +47,17 @@ export default async function BmwServisiPage({ params }) {
           
           <div className="answer-first-block" style={{ backgroundColor: 'rgba(255, 215, 0, 0.05)', padding: '1.5rem', borderRadius: '8px', borderLeft: '4px solid var(--gold)', marginBottom: '2rem' }}>
             <p style={{ fontSize: '1.2rem', lineHeight: '1.6', margin: 0 }}>
-              <strong>Evet, Fethiye'de BMW araçlara özel, orijinal ISTA cihazı ile hizmet veriyoruz.</strong> Bursalı Oto Servis olarak BMW'nin N ve B serisi motorlarındaki kronik sorunlar, ZF şanzıman arızaları ve elektronik beyin problemlerini yetkili servis hassasiyetinde çözüyoruz.
+              <strong>Evet, Fethiye'de BMW araçlara özel, BMW ISTA cihazı ile hizmet veriyoruz.</strong> Bursalı Oto Servis olarak BMW'nin N ve B serisi motorlarındaki kronik sorunlar, ZF şanzıman arızaları ve elektronik beyin problemlerini çözüyoruz.
             </p>
           </div>
 
           <p style={{ fontSize: '1.2rem', lineHeight: '1.8', marginBottom: '2rem' }}>
-            BMW marka aracınızı sıradan sanayi yöntemlerine teslim etmeyin. Fethiye'de <strong>orijinal ISTA arıza tespit cihazı</strong> ile aracınızdaki sorunu "deneme-yanılma" yapmadan doğrudan buluyor, %100 orijinal yedek parça ve 1 yıl onarım garantisi ile teslim ediyoruz.
+            BMW marka aracınızı sıradan sanayi yöntemlerine teslim etmeyin. Fethiye'de <strong>BMW ISTA arıza tespit cihazı</strong> ile aracınızdaki sorunu "deneme-yanılma" yapmadan doğrudan buluyor, parça seçimini sizinle yapıp garanti koşullarını yazılı olarak belirterek teslim ediyoruz.
           </p>
 
           <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Hizmet Kapsamımız</h2>
           <ul style={{ listStyleType: 'disc', marginLeft: '2rem', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
-            <li>BMW Orijinal ISTA ile Diagnostik ve Programlama</li>
+            <li>BMW ISTA ile Diagnostik ve Programlama</li>
             <li>ZF Otomatik Şanzıman Yağ Değişimi ve Mekatronik Tamiri</li>
             <li>N13, N20, B38, B48 Motor Revizyonu ve Triger Zinciri Değişimi</li>
             <li>Vanos ve Valvetronic Arızaları Onarımı</li>
@@ -82,7 +82,7 @@ export default async function BmwServisiPage({ params }) {
               "@context": "https://schema.org",
               "@type": "AutoRepair",
               "name": "Bursalı Oto Servis - BMW Departmanı",
-              "description": "Fethiye BMW Özel Servisi. Orijinal ISTA cihazıyla arıza tespiti ve garantili onarım.",
+              "description": "Fethiye BMW Özel Servisi. BMW ISTA cihazıyla arıza tespiti ve yazılı garanti koşullarıyla onarım.",
               "priceRange": "$$$",
               "address": {
                 "@type": "PostalAddress",

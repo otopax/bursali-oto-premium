@@ -5,7 +5,7 @@ export async function generateMetadata({ params }) {
   const { locale } = await params;
 
   const titles = {
-    tr: 'Fethiye Mercedes Özel Servisi | Star Diagnosis ile Garantili Tamir',
+    tr: 'Fethiye Mercedes Özel Servisi | Mercedes XENTRY ile Arıza Tespiti ve Tamir',
     en: 'Fethiye Mercedes-Benz Specialist Repair | Star Diagnosis',
     ru: 'Специализированный автосервис Mercedes в Фетхие | Bursali Auto',
     uk: 'Спеціалізований автосервіс Mercedes у Фетхіє | Bursali Auto',
@@ -13,11 +13,11 @@ export async function generateMetadata({ params }) {
   };
 
   const descriptions = {
-    tr: 'Fethiye\'de Mercedes-Benz otomobil ve Vito/Sprinter hafif ticari araçlarınız için Star Diagnosis ile nokta atışı bilgisayarlı arıza tespiti.',
-    en: 'Mercedes-Benz car and Vito/Sprinter fleet specialist service in Fethiye. Official Star Diagnosis fault code lookup and engine rebuild.',
-    ru: 'Ремонт легковых и коммерческих Mercedes-Benz в Фетхие на оригинальном оборудовании Star Diagnosis.',
-    uk: 'Ремонт легкових та комерційних Mercedes-Benz у Фетхіє на оригінальному обладнанні Star Diagnosis.',
-    ar: 'خدمة صيانة مرسيدس بنز وسيارات نقل فايتو وسبρινتر في فتحية بأعلى مستويات الجودة.',
+    tr: 'Fethiye\'de Mercedes-Benz otomobil ve Vito/Sprinter hafif ticari araçlarınız için Star Diagnosis ile bilgisayarlı arıza tespiti.',
+    en: 'Mercedes-Benz car and Vito/Sprinter fleet specialist service in Fethiye. Star Diagnosis fault code lookup and engine rebuild.',
+    ru: 'Ремонт легковых и коммерческих Mercedes-Benz в Фетхие с диагностикой Star Diagnosis.',
+    uk: 'Ремонт легкових та комерційних Mercedes-Benz у Фетхіє з діагностикою Star Diagnosis.',
+    ar: 'خدمة صيانة مرسيدس بنز وسيارات نقل فايتو وسبرينتر في فتحية مع تشخيص Star Diagnosis.',
   };
 
   return buildSEOContract({
@@ -47,17 +47,17 @@ export default async function MercedesServisiPage({ params }) {
           
           <div className="answer-first-block" style={{ backgroundColor: 'rgba(255, 215, 0, 0.05)', padding: '1.5rem', borderRadius: '8px', borderLeft: '4px solid var(--gold)', marginBottom: '2rem' }}>
             <p style={{ fontSize: '1.2rem', lineHeight: '1.6', margin: 0 }}>
-              <strong>Evet, Fethiye'de Mercedes-Benz araçlara orijinal Star Diagnosis (XENTRY) cihazı ile özel servis hizmeti sağlıyoruz.</strong> A, B, C, E, S serisi tüm binek araçların yanı sıra Vito, Sprinter gibi ticari grupların ağır bakım, motor rektifiye ve elektronik beyin onarımlarını garantili yapıyoruz.
+              <strong>Evet, Fethiye'de Mercedes-Benz araçlara Mercedes XENTRY (Star Diagnosis) ile özel servis hizmeti sağlıyoruz.</strong> A, B, C, E, S serisi tüm binek araçların yanı sıra Vito, Sprinter gibi ticari grupların ağır bakım, motor rektifiye ve elektronik beyin onarımlarını yazılı garanti koşullarıyla yapıyoruz.
             </p>
           </div>
 
           <p style={{ fontSize: '1.2rem', lineHeight: '1.8', marginBottom: '2rem' }}>
-            Bursalı Oto Servis olarak 40 yıllık tecrübemizi Mercedes-Benz'in üstün mühendisliğiyle buluşturuyoruz. Aracınızdaki elektriksel, mekanik veya şanzımanla ilgili en karmaşık arızaları, "deneme-yanılma" yapmadan doğrudan buluyor, %100 orijinal yedek parça ve 1 yıl onarım garantisi ile çözüyoruz.
+            Bursalı Oto Servis olarak 40 yıllık tecrübemizi Mercedes-Benz'in üstün mühendisliğiyle buluşturuyoruz. Aracınızdaki elektriksel, mekanik veya şanzımanla ilgili arızaları önce cihazla tespit ediyor, parça seçimini sizinle yapıp garanti koşullarını yazılı olarak belirterek çözüyoruz.
           </p>
 
           <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Hizmetlerimiz</h2>
           <ul style={{ listStyleType: 'disc', marginLeft: '2rem', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
-            <li>Mercedes XENTRY (Star Diagnosis) ile Orijinal Bilgisayarlı Arıza Tespiti</li>
+            <li>Mercedes XENTRY (Star Diagnosis) ile Bilgisayarlı Arıza Tespiti</li>
             <li>7G-Tronic ve 9G-Tronic Otomatik Şanzıman Bakımı ve Revizyonu</li>
             <li>Airmatic (Havalı Süspansiyon) Arıza Onarımı ve Kalibrasyonu</li>
             <li>OM ve M Serisi Motor Revizyonları</li>
@@ -83,7 +83,7 @@ export default async function MercedesServisiPage({ params }) {
               "@context": "https://schema.org",
               "@type": "AutoRepair",
               "name": "Bursalı Oto Servis - Mercedes Departmanı",
-              "description": "Fethiye Mercedes Özel Servisi. Orijinal XENTRY cihazıyla arıza tespiti ve garantili onarım.",
+              "description": "Fethiye Mercedes Özel Servisi. Mercedes XENTRY ile arıza tespiti ve yazılı garanti koşullarıyla onarım.",
               "priceRange": "$$$",
               "address": {
                 "@type": "PostalAddress",

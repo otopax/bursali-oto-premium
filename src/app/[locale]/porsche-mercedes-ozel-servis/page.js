@@ -51,12 +51,12 @@ export default async function PorscheMercedesPage({ params }) {
           </div>
 
           <p style={{ fontSize: '1.2rem', lineHeight: '1.8', marginBottom: '2rem' }}>
-            Fethiye bölgesinde <strong>Porsche, Mercedes-Benz, BMW, Audi ve Land Rover</strong> marka premium araçlarınızın arıza tespiti ve ağır mekanik bakımları konusunda uzmanlaşmış bir kurumuz. Aracınızı sıradan sanayi yöntemlerine teslim etmek yerine, tamamen <strong>yetkili servis standartlarında</strong>, orijinal cihazlarla hizmet almanın ayrıcalığını yaşayın.
+            Fethiye bölgesinde <strong>Porsche, Mercedes-Benz, BMW, Audi ve Land Rover</strong> marka premium araçlarınızın arıza tespiti ve ağır mekanik bakımları konusunda uzmanlaşmış bir kurumuz. Aracınızı sıradan sanayi yöntemlerine teslim etmek yerine, <strong>marka diagnostik cihazlarıyla</strong>, önce arızayı tespit eden bir serviste çözüm alın.
           </p>
 
           <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Orijinal Cihazlarla Kesin Arıza Tespiti</h2>
           <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
-            Premium araçların beyin (ECU) sistemleri son derece karmaşıktır. Servisimizde deneme-yanılma yöntemine yer yoktur. Porsche için <strong>PIWIS</strong>, VAG grubu (Audi, Volkswagen) için <strong>ODIS</strong> ve BMW/Mercedes için resmi distribütör yazılımlarını kullanarak aracınızdaki arızayı nokta atışı tespit ediyoruz.
+            Premium araçların beyin (ECU) sistemleri son derece karmaşıktır. Servisimizde deneme-yanılma yöntemine yer yoktur. Porsche için <strong>PIWIS</strong>, VAG grubu (Audi, Volkswagen) için <strong>ODIS</strong> ve BMW/Mercedes için ISTA ve XENTRY yazılımlarını kullanarak aracınızdaki arızayı önce tespit ediyoruz.
           </p>
 
           <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Neler Yapıyoruz?</h2>
@@ -71,7 +71,7 @@ export default async function PorscheMercedesPage({ params }) {
           <div className="faq-section" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '3rem' }}>
             <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Fethiye'de Porsche'a kim bakar?</h3>
-              <p style={{ color: 'var(--text-muted)' }}>Fethiye'de Porsche marka araçlara Bursalı Oto Servis olarak biz bakıyoruz. Orijinal PIWIS diagnostik cihazı kullanarak elektronik ve mekanik tüm arızaları yetkili servis standartlarında çözüyoruz.</p>
+              <p style={{ color: 'var(--text-muted)' }}>Fethiye'de Porsche marka araçlara Bursalı Oto Servis olarak biz bakıyoruz. Porsche PIWIS ile arıza tespiti yapıyor, elektronik ve mekanik arızaları tespitten sonra çözüyoruz.</p>
             </div>
             <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Ustanızın tecrübesi nedir?</h3>
@@ -79,7 +79,7 @@ export default async function PorscheMercedesPage({ params }) {
             </div>
             <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Orijinal parça mı kullanıyorsunuz?</h3>
-              <p style={{ color: 'var(--text-muted)' }}>Premium segment araçların onarımında aksi talep edilmediği sürece %100 orijinal yedek parçalar kullanıyor ve onarımlarımıza 1 yıl garanti veriyoruz.</p>
+              <p style={{ color: 'var(--text-muted)' }}>Premium segment araçların onarımında orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parça kullanıyor, garanti koşullarını işe göre yazılı olarak veriyoruz.</p>
             </div>
           </div>
 
@@ -123,7 +123,7 @@ export default async function PorscheMercedesPage({ params }) {
                   "name": "Fethiye'de Porsche'a kim bakar?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Fethiye'de Porsche marka araçlara Bursalı Oto Servis olarak biz bakıyoruz. Orijinal PIWIS diagnostik cihazı kullanarak elektronik ve mekanik tüm arızaları yetkili servis standartlarında çözüyoruz."
+                    "text": "Fethiye'de Porsche marka araçlara Bursalı Oto Servis olarak biz bakıyoruz. Porsche PIWIS ile arıza tespiti yapıyor, elektronik ve mekanik arızaları tespitten sonra çözüyoruz."
                   }
                 },
                 {
@@ -139,7 +139,7 @@ export default async function PorscheMercedesPage({ params }) {
                   "name": "Orijinal parça mı kullanıyorsunuz?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Premium segment araçların onarımında aksi talep edilmediği sürece %100 orijinal yedek parçalar kullanıyor ve onarımlarımıza 1 yıl garanti veriyoruz."
+                    "text": "Premium segment araçların onarımında orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parça kullanıyor, garanti koşullarını işe göre yazılı olarak veriyoruz."
                   }
                 }
               ]

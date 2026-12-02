@@ -34,7 +34,7 @@ export default async function ArizaKodlariIndexPage({ params }) {
           Araç Arıza Kodları ve Teşhis Kataloğu
         </h1>
         <p style={{ fontSize: '1.2rem', color: '#94a3b8', maxWidth: '800px', margin: '0 auto' }}>
-          Aracınızın gösterge panelinde veya diyagnoz cihazında çıkan arıza kodunu seçerek detaylı nedenlerine ve orijinal servis çözümlerine ulaşabilirsiniz.
+          Aracınızın gösterge panelinde veya diyagnoz cihazında çıkan arıza kodunu seçerek detaylı nedenlerine ve çözüm yollarına ulaşabilirsiniz.
         </p>
       </div>
 

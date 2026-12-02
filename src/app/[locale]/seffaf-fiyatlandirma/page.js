@@ -13,11 +13,11 @@ export async function generateMetadata({ params }) {
   };
 
   const descriptions = {
-    tr: 'Fethiye premium oto servis fiyatları. Sürpriz maliyet olmadan %100 şeffaf işçilik ve orijinal yedek parça garantisi.',
-    en: 'Transparent auto service pricing in Fethiye with zero hidden fees and 100% genuine parts warranty.',
-    ru: 'Прозрачные цены на автосервис в Фетхие без скрытых платежей и с гарантией оригинальных запчастей.',
-    uk: 'Прозорі ціни на автосервіс у Фетхіє без прихованих платежів та з гарантією оригінальних запчастин.',
-    ar: 'أسعار خدمات السيارات الشفافة في فتحية بدون رسوم خفية وضمان قطع غيار أصلية 100%.',
+    tr: 'Fethiye premium oto servis fiyatları. Sürpriz maliyet olmadan şeffaf işçilik; işlem öncesi yazılı teklif, garanti koşulları yazılı.',
+    en: 'Transparent auto service pricing in Fethiye with no hidden fees. Written quote before any work; warranty terms in writing.',
+    ru: 'Прозрачные цены на автосервис в Фетхие без скрытых платежей. Письменная смета до работ, условия гарантии письменно.',
+    uk: 'Прозорі ціни на автосервіс у Фетхіє без прихованих платежів. Письмовий кошторис до робіт, умови гарантії письмово.',
+    ar: 'أسعار خدمات السيارات الشفافة في فتحية بدون رسوم خفية، مع عرض سعر مكتوب وشروط ضمان مكتوبة.',
   };
 
   return {
@@ -36,7 +36,7 @@ export default async function TransparentPricingPage({ params }) {
       {/* Header Section */}
       <section style={{ textAlign: 'center', padding: '2rem 1rem', marginBottom: '3rem' }}>
         <span className="badge" style={{ marginBottom: '1rem', display: 'inline-block', background: 'rgba(212, 175, 55, 0.1)', color: 'var(--accent-gold)' }}>
-          {locale === 'tr' ? '%100 Şeffaflık Garantisi' : '100% Transparency Guarantee'}
+          {locale === 'tr' ? 'Şeffaflık Taahhüdümüz' : 'Our Transparency Commitment'}
         </span>
         {(() => {
           const h1Titles = {
@@ -66,7 +66,7 @@ export default async function TransparentPricingPage({ params }) {
         <p style={{ maxWidth: '800px', margin: '0 auto', color: '#94a3b8', fontSize: '1.2rem', lineHeight: '1.6' }}>
           {locale === 'tr' 
             ? 'Premium aracınızın bakımı sürpriz olmamalı. İşleme başlamadan önce kullanılacak orijinal parçaları ve işçilik maliyetini kuruşu kuruşuna onayınıza sunuyoruz.' 
-            : 'Servicing your luxury vehicle shouldn’t come with surprises. We provide an exact breakdown of genuine parts and labor costs for your approval before any work begins.'}
+            : 'Servicing your luxury vehicle shouldn’t come with surprises. We provide an exact breakdown of parts and labor costs for your approval before any work begins.'}
         </p>
       </section>
 
@@ -137,7 +137,7 @@ export default async function TransparentPricingPage({ params }) {
               {locale === 'tr' ? 'İşlem sonrası garanti veriyor musunuz?' : 'Do you provide a warranty after the repair?'}
             </h3>
             <p style={{ color: '#cbd5e1' }}>
-              {locale === 'tr' ? 'Evet, Fethiye Sanayi Sitesindeki servisimizde yaptığımız tüm mekanik ve elektronik onarımlar orijinal parça garantisiyle birlikte 1 yıl boyunca bizim güvencemizdedir.' : 'Yes, all mechanical and electronic repairs performed at our service center in Fethiye come with a 1-year warranty on original parts and labor.'}
+              {locale === 'tr' ? 'Evet. Garanti kapsamı ve süresi yapılan işe göre değişir; teslimde yazılı olarak verilir.' : 'Yes. Warranty scope and duration vary by job and are provided in writing at delivery.'}
             </p>
           </div>
         </div>
@@ -188,7 +188,7 @@ export default async function TransparentPricingPage({ params }) {
                 "name": locale === 'tr' ? 'İşlem sonrası garanti veriyor musunuz?' : 'Do you provide a warranty after the repair?',
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": locale === 'tr' ? 'Evet, Fethiye Sanayi Sitesindeki servisimizde yaptığımız tüm mekanik ve elektronik onarımlar orijinal parça garantisiyle birlikte 1 yıl boyunca bizim güvencemizdedir.' : 'Yes, all mechanical and electronic repairs performed at our service center in Fethiye come with a 1-year warranty on original parts and labor.'
+                  "text": locale === 'tr' ? 'Evet. Garanti kapsamı ve süresi yapılan işe göre değişir; teslimde yazılı olarak verilir.' : 'Yes. Warranty scope and duration vary by job and are provided in writing at delivery.'
                 }
               }
             ]

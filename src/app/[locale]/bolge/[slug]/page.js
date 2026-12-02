@@ -20,8 +20,8 @@ export async function generateMetadata({ params }) {
   const brand = brandRaw.charAt(0).toUpperCase() + brandRaw.slice(1);
   const district = districtRaw.charAt(0).toUpperCase() + districtRaw.slice(1).replace('cek', 'çek').replace('olu', 'ölü'); // Simple tr char fix
 
-  const title = `${district} ${brand} Özel Servisi | Garantili Bakım & Tamir`;
-  const description = `Fethiye ${district} bölgesinde profesyonel ${brand} servisi. Orijinal diagnostik cihazlarla ${brand} marka aracınız için bilgisayarlı arıza tespiti ve garantili onarım.`;
+  const title = `${district} ${brand} Özel Servisi | Bakım & Tamir`;
+  const description = `Fethiye ${district} bölgesinde profesyonel ${brand} servisi. Marka diagnostik cihazlarıyla ${brand} marka aracınız için bilgisayarlı arıza tespiti ve onarım; garanti koşulları yazılı belirtilir.`;
 
   const isTier1 = SEO_PRIORITY.isTier1(slug);
 
@@ -60,7 +60,7 @@ export default async function ProgrammaticSeoPage({ params }) {
     "@context": "https://schema.org",
     "@type": "AutoRepair",
     "name": `${district} ${brand} Özel Servisi - Bursalı Oto`,
-    "description": `${district} bölgesinde orijinal cihazlarla profesyonel ${brand} tamir ve bakım hizmetleri.`,
+    "description": `${district} bölgesinde marka diagnostik cihazlarıyla profesyonel ${brand} tamir ve bakım hizmetleri.`,
     "telephone": "+905548812021",
     "address": {
       "@type": "PostalAddress",
@@ -102,7 +102,7 @@ export default async function ProgrammaticSeoPage({ params }) {
           {district} <span style={{ color: 'var(--accent-gold)' }}>{brand} {serviceLabel[locale] || serviceLabel.tr}</span>
         </h1>
         <p style={{ fontSize: '1.25rem', color: '#94a3b8', maxWidth: '800px', margin: '0 auto', marginBottom: '3rem' }}>
-          Aracınız {district} çevresinde arıza mı yaptı veya bakıma mı ihtiyacı var? Profesyonel ekibimiz ve orijinal {brand} diagnostik cihazlarımızla yanınızdayız.
+          Aracınız {district} çevresinde arıza mı yaptı veya bakıma mı ihtiyacı var? Profesyonel ekibimiz ve {brand} marka diagnostik cihazlarımızla yanınızdayız.
         </p>
 
         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -120,17 +120,17 @@ export default async function ProgrammaticSeoPage({ params }) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="glass-panel p-8 text-center border border-white/5 rounded-2xl">
             <div className="text-4xl mb-4">💻</div>
-            <h3 className="text-xl font-bold mb-3 text-white">Orijinal Cihazla Arıza Tespiti</h3>
+            <h3 className="text-xl font-bold mb-3 text-white">Marka Cihazıyla Arıza Tespiti</h3>
             <p className="text-gray-400 text-sm leading-relaxed">
-              {brand} marka aracınıza tam uyumlu (PIWIS, ODIS vb.) lisanslı yazılımlarımızla nokta atışı teşhis koyuyoruz. Deneme yanılma yapmıyoruz.
+              {brand} marka aracınıza uyumlu marka yazılımlarıyla (PIWIS, ODIS vb.) önce arızayı tespit ediyor, sonra çözüm öneriyoruz.
             </p>
           </div>
           <div className="glass-panel p-8 text-center border border-white/5 rounded-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">POPÜLER</div>
             <div className="text-4xl mb-4">⚙️</div>
-            <h3 className="text-xl font-bold mb-3 text-white">Orijinal Yedek Parça</h3>
+            <h3 className="text-xl font-bold mb-3 text-white">Parça Seçimi</h3>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Aracınızın değerini ve performansını korumak için %100 orijinal veya garantili OEM yedek parçalar kullanıyoruz.
+              Aracınızın değerini ve performansını korumak için orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parçalar kullanıyor, hangisini neden önerdiğimizi söylüyoruz.
             </p>
           </div>
           <div className="glass-panel p-8 text-center border border-white/5 rounded-2xl">

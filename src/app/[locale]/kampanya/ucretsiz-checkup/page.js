@@ -55,7 +55,7 @@ export default function CampaignPage() {
             <div className="p-6">
               <div className="text-4xl mb-4">🖥️</div>
               <h4 className="text-lg font-bold text-[var(--accent-gold)] mb-2">Markaya Özel Cihazlar</h4>
-              <p className="text-gray-400 text-sm">BMW, Mercedes, Porsche ve VAG grubu için sanayi tipi değil, fabrika lisanslı cihazlar kullanıyoruz.</p>
+              <p className="text-gray-400 text-sm">BMW, Mercedes, Porsche ve VAG grubu için marka diagnostik cihazlarıyla arıza tespiti yapıyoruz.</p>
             </div>
             <div className="p-6">
               <div className="text-4xl mb-4">💰</div>
@@ -64,8 +64,8 @@ export default function CampaignPage() {
             </div>
             <div className="p-6">
               <div className="text-4xl mb-4">⚙️</div>
-              <h4 className="text-lg font-bold text-[var(--accent-gold)] mb-2">%100 Garantili Çözüm</h4>
-              <p className="text-gray-400 text-sm">Deneme yanılma ile değil, nokta atışı çözümle aracınızın arızasını tek seferde gideriyoruz.</p>
+              <h4 className="text-lg font-bold text-[var(--accent-gold)] mb-2">Önce Tespit, Sonra Çözüm</h4>
+              <p className="text-gray-400 text-sm">Deneme yanılma yerine önce cihazla tespit yapıyor, garanti koşullarını işe göre yazılı olarak veriyoruz.</p>
             </div>
           </div>
         </div>

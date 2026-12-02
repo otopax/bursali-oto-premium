@@ -12,11 +12,11 @@ export async function generateMetadata({ params }) {
   };
 
   const descriptions = {
-    tr: 'DSG, ZF, Aisin, Powershift otomatik şanzımanlarda vuruntu, kaydırma ve mekatronik arızalarına 1 yıl garantili revizyon çözümü.',
-    en: 'Guaranteed DSG, ZF, Aisin automatic transmission repair, valve body testing and mechatronic rebuild in Fethiye.',
-    ru: 'Гарантированный ремонт АКПП DSG, ZF, Aisin в Фетхие. Диагностика гидроблока и мехатроника.',
-    uk: 'Гарантований ремонт АКПП DSG, ZF, Aisin у Фетхіє. Діагностика гідроблоку та мехатроніка.',
-    ar: 'خدمة إصلاح ناقل الحركة الأوتوماتيكي DSG و ZF و Aisin في فتحية مع ضمان لمدة عام.',
+    tr: 'DSG, ZF, Aisin, Powershift otomatik şanzımanlarda vuruntu, kaydırma ve mekatronik arızalarına yazılı garanti koşullarıyla revizyon çözümü.',
+    en: 'DSG, ZF, Aisin automatic transmission repair, valve body testing and mechatronic rebuild in Fethiye with written warranty terms.',
+    ru: 'Ремонт АКПП DSG, ZF, Aisin в Фетхие. Диагностика гидроблока и мехатроника, условия гарантии письменно.',
+    uk: 'Ремонт АКПП DSG, ZF, Aisin у Фетхіє. Діагностика гідроблоку та мехатроніка, умови гарантії письмово.',
+    ar: 'خدمة إصلاح ناقل الحركة الأوتوماتيكي DSG و ZF و Aisin في فتحية مع شروط ضمان مكتوبة.',
   };
 
   return buildSEOContract({
@@ -51,7 +51,7 @@ export default async function TransmissionPage({ params }) {
           </div>
 
           <p style={{ fontSize: '1.2rem', lineHeight: '1.8', marginBottom: '2rem' }}>
-            Volvo (Aisin), VW Grubu (DSG), BMW (ZF) ve Mercedes-Benz araçlarınızın en kritik parçası olan otomatik şanzımanları, mikronluk hassasiyetle ve <strong>%100 garantili</strong> olarak revize ediyoruz. Vites geçişlerinde vuruntu, titreme veya ses varsa uzman kadromuza güvenebilirsiniz.
+            Volvo (Aisin), VW Grubu (DSG), BMW (ZF) ve Mercedes-Benz araçlarınızın en kritik parçası olan otomatik şanzımanları, dikkatle ve <strong>yazılı garanti koşullarıyla</strong> revize ediyoruz. Vites geçişlerinde vuruntu, titreme veya ses varsa uzman kadromuza güvenebilirsiniz.
           </p>
 
           <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Uzmanlık Alanlarımız</h2>
@@ -74,7 +74,7 @@ export default async function TransmissionPage({ params }) {
             </div>
             <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Şanzıman onarımı ne kadar sürer ve garantili midir?</h3>
-              <p style={{ color: 'var(--text-muted)' }}>Mekatronik revizyonları genellikle 1-2 iş günü, tam şanzıman revizyonları ise parça teminine göre 3-5 iş günü sürebilmektedir. Tüm şanzıman onarımlarımız 1 yıl garantilidir.</p>
+              <p style={{ color: 'var(--text-muted)' }}>Mekatronik revizyonları genellikle 1-2 iş günü, tam şanzıman revizyonları ise parça teminine göre 3-5 iş günü sürebilmektedir. Garanti kapsamı ve süresi işe göre değişir ve yazılı olarak verilir.</p>
             </div>
           </div>
 
@@ -123,7 +123,7 @@ export default async function TransmissionPage({ params }) {
                   "name": "Şanzıman onarımı ne kadar sürer ve garantili midir?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Mekatronik revizyonları genellikle 1-2 iş günü, tam şanzıman revizyonları ise parça teminine göre 3-5 iş günü sürebilmektedir. Tüm şanzıman onarımlarımız 1 yıl garantilidir."
+                    "text": "Mekatronik revizyonları genellikle 1-2 iş günü, tam şanzıman revizyonları ise parça teminine göre 3-5 iş günü sürebilmektedir. Garanti kapsamı ve süresi işe göre değişir ve yazılı olarak verilir."
                   }
                 }
               ]

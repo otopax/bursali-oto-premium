@@ -16,11 +16,11 @@ export async function generateMetadata({ params }) {
   };
 
   const descriptions = {
-    tr: `Fethiye'de ${brandName} marka aracınız için bilgisayarlı arıza tespiti, motor/şanzıman bakımı ve 1 yıl garantili onarım.`,
-    en: `Specialized ${brandName} auto repair in Fethiye using official diagnostic tools. 1 year repair guarantee.`,
-    ru: `Профессиональный ремонт ${brandName} в Фетхие на оригинальном оборудовании с гарантией 1 год.`,
-    uk: `Професійний ремонт ${brandName} у Фетхіє на оригінальному обладнанні з гарантією 1 рік.`,
-    ar: `خدمة صيانة وإصلاح سيارات ${brandName} في فتحية بأحدث الأجهزة مع ضمان لمدة عام.`,
+    tr: `Fethiye'de ${brandName} marka aracınız için bilgisayarlı arıza tespiti, motor/şanzıman bakımı ve yazılı garanti koşullarıyla onarım.`,
+    en: `Specialized ${brandName} auto repair in Fethiye using brand diagnostic tools. Warranty terms provided in writing.`,
+    ru: `Профессиональный ремонт ${brandName} в Фетхие с диагностикой на оборудовании бренда. Условия гарантии выдаются письменно.`,
+    uk: `Професійний ремонт ${brandName} у Фетхіє з діагностикою на обладнанні бренду. Умови гарантії надаються письмово.`,
+    ar: `خدمة صيانة وإصلاح سيارات ${brandName} في فتحية بأجهزة التشخيص الخاصة بالعلامة مع شروط ضمان مكتوبة.`,
   };
 
   return buildSEOContract({

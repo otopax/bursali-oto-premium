@@ -57,7 +57,7 @@ export default async function FethiyeBrandServicePage({ params }) {
           </div>
           <div style={{ background: '#111', padding: '2rem', borderRadius: '8px', border: '1px solid #333' }}>
             <h3 style={{ color: '#fff', marginBottom: '1rem' }}>Arıza Tespiti ve Onarımı</h3>
-            <p style={{ color: '#aaa' }}>Araç kataloğumuzdaki binlerce hata kodu tecrübesiyle, {TitleBrand} aracınızdaki elektriksel ve mekanik arızaları nokta atışı tespit edip onarıyoruz.</p>
+            <p style={{ color: '#aaa' }}>Araç kataloğumuzdaki binlerce hata kodu tecrübesiyle, {TitleBrand} aracınızdaki elektriksel ve mekanik arızaları önce cihazla tespit edip sonra onarıyoruz.</p>
           </div>
         </div>
 

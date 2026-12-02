@@ -8,10 +8,10 @@ export default function TrustBadges({ locale }) {
           <path d="M9 12l2 2 4-4"/>
         </svg>
       ),
-      title: locale === 'tr' ? '1 Yıl Garanti' : '1-Year Warranty',
-      description: locale === 'tr' 
-        ? 'Tüm mekanik onarımlarda ve yedek parçalarda yasal garanti' 
-        : 'Legal guarantee on all mechanical repairs and spare parts',
+      title: locale === 'tr' ? 'Yazılı Garanti Koşulları' : 'Written Warranty Terms',
+      description: locale === 'tr'
+        ? 'Garanti kapsamı ve süresi işe göre değişir; teslimde yazılı olarak verilir'
+        : 'Warranty scope and duration vary by job and are provided in writing at delivery',
     },
     {
       id: 'parts',
@@ -22,10 +22,10 @@ export default function TrustBadges({ locale }) {
           <path d="M2 12h20"/>
         </svg>
       ),
-      title: locale === 'tr' ? '%100 Orijinal Parça' : '100% Genuine Parts',
+      title: locale === 'tr' ? 'Parça Seçimi Şeffaf' : 'Transparent Parts Choice',
       description: locale === 'tr'
-        ? 'Sadece OEM ve lisanslı birinci kalite yedek parça kullanımı'
-        : 'Exclusive use of OEM and licensed first-quality spare parts',
+        ? 'Orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parça; seçimi sizinle yaparız'
+        : 'Original or near-original parts of proven reliability; we choose them together with you',
     },
     {
       id: 'pricing',

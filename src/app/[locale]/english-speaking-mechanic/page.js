@@ -59,7 +59,7 @@ export default async function EnglishSpeakingMechanicPage({ params }) {
             <li><strong>24/7 Towing & Roadside Assistance:</strong> Stranded? Send us your location via WhatsApp and we will pick you up anywhere in Fethiye or surrounding areas.</li>
             <li><strong>Transparent Pricing:</strong> No "tourist prices." We provide a clear quote and wait for your approval before starting any repair.</li>
             <li><strong>Luxury Car Experts:</strong> We specialize in European luxury cars including BMW, Mercedes-Benz, Audi, Porsche, Volvo, and Range Rover.</li>
-            <li><strong>Computerized Diagnostics:</strong> We use original OEM diagnostic tools to find the exact issue without guesswork.</li>
+            <li><strong>Computerized Diagnostics:</strong> We use brand diagnostic tools to find the exact issue without guesswork.</li>
           </ul>
 
           <h2 style={{ marginBottom: '1.5rem', color: 'var(--gold)', marginTop: '2rem' }}>Frequently Asked Questions</h2>
@@ -70,11 +70,11 @@ export default async function EnglishSpeakingMechanicPage({ params }) {
             </div>
             <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>How fast can your tow truck arrive?</h3>
-              <p style={{ color: 'var(--text-muted)' }}>Once we receive your location, our tow truck departs immediately. We have 3 tow trucks in our fleet, so there are no extra waiting times. Arrival time depends on distance.</p>
+              <p style={{ color: 'var(--text-muted)' }}>Once we receive your location, our tow truck departs immediately. Our 24/7 tow service covers Fethiye and surrounding areas. Arrival time depends on distance and traffic.</p>
             </div>
             <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Can you repair luxury cars like Porsche, BMW, or Mercedes?</h3>
-              <p style={{ color: 'var(--text-muted)' }}>Absolutely. As a father-to-son business since 1986, we specialize in premium European brands using original diagnostic tools like PIWIS and ODIS.</p>
+              <p style={{ color: 'var(--text-muted)' }}>Absolutely. As a father-to-son business since 1986, we specialize in premium European brands using brand diagnostic tools like PIWIS and ODIS.</p>
             </div>
           </div>
 
@@ -113,7 +113,7 @@ export default async function EnglishSpeakingMechanicPage({ params }) {
                   "name": "How fast can your tow truck arrive?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Once we receive your location, our tow truck departs immediately. We have 3 tow trucks in our fleet, so there are no extra waiting times. Arrival time depends on distance."
+                    "text": "Once we receive your location, our tow truck departs immediately. Our 24/7 tow service covers Fethiye and surrounding areas. Arrival time depends on distance and traffic."
                   }
                 },
                 {
@@ -121,7 +121,7 @@ export default async function EnglishSpeakingMechanicPage({ params }) {
                   "name": "Can you repair luxury cars like Porsche, BMW, or Mercedes?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Absolutely. As a father-to-son business since 1986, we specialize in premium European brands using original diagnostic tools like PIWIS and ODIS."
+                    "text": "Absolutely. As a father-to-son business since 1986, we specialize in premium European brands using brand diagnostic tools like PIWIS and ODIS."
                   }
                 }
               ]

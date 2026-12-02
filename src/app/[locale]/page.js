@@ -31,9 +31,9 @@ export async function generateMetadata({ params }) {
   const descriptions = {
     tr: '1986\'dan beri Fethiye\'de BMW, Mercedes, Audi, Porsche ve VW servisi. Önce teşhis, sonra yazılı teklif. 7/24 çekici: 0554 881 20 21.',
     en: 'English-speaking car service in Fethiye since 1986: BMW, Mercedes, Audi, Porsche, VW. Diagnosis first, written quote before any work. 24/7 tow.',
-    ru: 'Ремонт премиум автомобилей в Фетхие. Официальная диагностика PIWIS, ODIS, ISTA, XENTRY. 24/7 эвакуатор.',
-    uk: 'Ремонт преміум автомобілів у Фетхіє. Офіційна діагностика PIWIS, ODIS, ISTA, XENTRY. 24/7 евакуатор.',
-    ar: 'خدمة صيانة وإصلاح السيارات الفاخرة في فتحية بأجهزة التشخيص الأصلية. سحب 24/7.',
+    ru: 'Ремонт премиум автомобилей в Фетхие. Диагностика на оборудовании PIWIS, ODIS, ISTA, XENTRY. Эвакуатор 24/7.',
+    uk: 'Ремонт преміум автомобілів у Фетхіє. Діагностика на обладнанні PIWIS, ODIS, ISTA, XENTRY. Евакуатор 24/7.',
+    ar: 'خدمة صيانة وإصلاح السيارات الفاخرة في فتحية بأجهزة التشخيص الخاصة بكل علامة. سحب 24/7.',
   };
 
   return buildSEOContract({
@@ -329,12 +329,12 @@ export default async function Home({ params }) {
 
           <div className="glass-panel" style={{ padding: '2rem' }}>
             <h3 style={{ marginBottom: '1rem', color: 'var(--text-light)', fontSize: '1.3rem' }}>Orijinal parça garantisi veriyor musunuz?</h3>
-            <p style={{ marginBottom: 0 }}>Kesinlikle. Premium segment Alman araçlarında (Audi, Volkswagen, Mercedes, BMW, Porsche) motor ve şanzıman revizyonları dahil olmak üzere yapılan tüm işlemlerde %100 orijinal (OEM) yedek parçalar kullanmaktayız. Aracınızın fabrika standartlarından ödün vermiyoruz.</p>
+            <p style={{ marginBottom: 0 }}>Kesinlikle. Premium segment Alman araçlarında (Audi, Volkswagen, Mercedes, BMW, Porsche) motor ve şanzıman revizyonları dahil yapılan işlemlerde orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parçalar kullanıyoruz. Hangi parçayı neden önerdiğimizi söyler, seçimi sizinle yaparız.</p>
           </div>
 
           <div className="glass-panel" style={{ padding: '2rem' }}>
             <h3 style={{ marginBottom: '1rem', color: 'var(--text-light)', fontSize: '1.3rem' }}>Arıza tespiti için hangi cihazları kullanıyorsunuz?</h3>
-            <p style={{ marginBottom: 0 }}>Bursalı Oto Servis olarak &quot;deneme yanılma&quot; yöntemini tamamen reddediyoruz. Porsche araçlar için orijinal PIWIS cihazı, Volkswagen grubu (Audi, Seat, Skoda, VW) için ODIS cihazı ve diğer premium markalar için lisanslı yazılımlar kullanarak noktasal arıza tespiti (Diagnostic) yapıyoruz.</p>
+            <p style={{ marginBottom: 0 }}>Bursalı Oto Servis olarak &quot;deneme yanılma&quot; yöntemini tamamen reddediyoruz. Porsche için PIWIS, Volkswagen grubu (Audi, Seat, Skoda, VW) için ODIS ve diğer premium markalar için marka diagnostik yazılımları kullanarak önce arızayı tespit ediyoruz.</p>
           </div>
 
         </div>
@@ -396,7 +396,7 @@ export default async function Home({ params }) {
                 "name": "Orijinal parça garantisi veriyor musunuz?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Kesinlikle. Premium segment Alman araçlarında (Audi, Volkswagen, Mercedes, BMW, Porsche) motor ve şanzıman revizyonları dahil olmak üzere yapılan tüm işlemlerde %100 orijinal (OEM) yedek parçalar kullanmaktayız. Aracınızın fabrika standartlarından ödün vermiyoruz."
+                  "text": "Kesinlikle. Premium segment Alman araçlarında (Audi, Volkswagen, Mercedes, BMW, Porsche) motor ve şanzıman revizyonları dahil yapılan işlemlerde orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parçalar kullanıyoruz. Hangi parçayı neden önerdiğimizi söyler, seçimi sizinle yaparız."
                 }
               },
               {
@@ -404,7 +404,7 @@ export default async function Home({ params }) {
                 "name": "Arıza tespiti için hangi cihazları kullanıyorsunuz?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Bursalı Oto Servis olarak 'deneme yanılma' yöntemini tamamen reddediyoruz. Porsche araçlar için orijinal PIWIS cihazı, Volkswagen grubu (Audi, Seat, Skoda, VW) için ODIS cihazı ve diğer premium markalar için lisanslı yazılımlar kullanarak noktasal arıza tespiti (Diagnostic) yapıyoruz."
+                  "text": "Bursalı Oto Servis olarak 'deneme yanılma' yöntemini tamamen reddediyoruz. Porsche için PIWIS, Volkswagen grubu (Audi, Seat, Skoda, VW) için ODIS ve diğer premium markalar için marka diagnostik yazılımları kullanarak önce arızayı tespit ediyoruz."
                 }
               }
             ]

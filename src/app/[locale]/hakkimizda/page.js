@@ -64,20 +64,20 @@ export default async function AboutPage({ params }) {
 
           <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Hikayemiz ve Uzmanlığımız</h2>
           <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
-            1986'dan beri süren bir aile mesleği olan oto tamirciliğini, ikinci kuşak olarak profesyonel, dijital ve şeffaf bir zemine taşıdık. Eski usul "deneme-yanılma" mantığına son vererek, Fethiye'de premium araçların (Porsche, BMW, Mercedes, Audi) ihtiyaç duyduğu yetkili servis standartlarını bağımsız bir serviste sunmaya başladık.
+            1986'dan beri süren bir aile mesleği olan oto tamirciliğini, ikinci kuşak olarak profesyonel, dijital ve şeffaf bir zemine taşıdık. Eski usul "deneme-yanılma" mantığına son vererek, Fethiye'de premium araçların (Porsche, BMW, Mercedes, Audi) ihtiyaç duyduğu marka diagnostik cihazlarıyla arıza tespitini bağımsız bir serviste sunmaya başladık.
           </p>
 
           <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Kullandığımız Ekipmanlar</h2>
           <ul style={{ listStyleType: 'disc', marginLeft: '2rem', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
             <li><strong>PIWIS:</strong> Porsche araçlara özel orijinal marka arıza tespit cihazı.</li>
-            <li><strong>ODIS:</strong> VAG Grubu (Volkswagen, Audi, Seat, Skoda) lisanslı diagnostik sistem.</li>
+            <li><strong>ODIS:</strong> VAG Grubu (Volkswagen, Audi, Seat, Skoda) marka diagnostik sistemi.</li>
             <li><strong>BMW ISTA / Mercedes XENTRY:</strong> Kesin tespit sağlayan orijinal programlar.</li>
-            <li><strong>Dinamik Şanzıman Makinesi:</strong> Otomatik şanzıman yağ değişimlerinde %100 tam dolum sağlayan son teknoloji ünite.</li>
+            <li><strong>Dinamik Şanzıman Makinesi:</strong> Otomatik şanzıman yağ değişimlerinde tam dolum için kullandığımız ünite.</li>
           </ul>
 
           <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Garanti Politikamız ve Şeffaflık</h2>
           <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
-            Kullanılan tüm mekanik ve elektronik parçalar orijinal (OEM) olup, yapılan tüm onarımlara <strong>1 yıl servis garantisi</strong> vermekteyiz. Fiyatlandırmamız %100 şeffaftır; aracınıza yapılacak işlemler ve tutarı önceden yazılı olarak sunulur, siz onaylamadan işlem başlamaz.
+            Orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parça kullanır, hangisini neden önerdiğimizi söyleriz. <strong>Garanti koşulları işe göre değişir</strong> ve yazılı olarak verilir. Fiyatlandırmamız şeffaftır; aracınıza yapılacak işlemler ve tutarı önceden yazılı olarak sunulur, siz onaylamadan işlem başlamaz.
           </p>
 
           <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Hizmet Bölgelerimiz (7/24 Çekici ile)</h2>
