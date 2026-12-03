@@ -66,6 +66,11 @@ const nextConfig = {
         destination: 'https://www.bursaliotoservis.com/:path*',
         permanent: true,
       },
+      // Yapay zekâ teşhis sayfası yapım aşamasında: geçici yönlendirme
+      { source: '/:locale(tr|en|ru|uk|ar)/sanal-usta', destination: '/:locale', permanent: false },
+      { source: '/:locale(tr|en|ru|uk|ar)/kampanya', destination: '/:locale', permanent: false },
+      // Eski adres yapıları
+      { source: '/:locale(tr|en|ru|uk|ar)/ariza-cozumleri/:marka/:rest*', destination: '/:locale/kutuphane/:marka', permanent: false },
       // 404 & Login Regressions 301 Redirects
       {
         source: '/:locale(tr|en|ru|uk|ar)/hizmetler',

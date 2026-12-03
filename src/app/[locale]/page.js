@@ -184,8 +184,8 @@ export default async function Home({ params }) {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2rem', marginTop: '2rem', textAlign: 'left', width: '100%' }}>
               <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
-                  <h3 style={{ color: 'var(--accent-gold)' }}>🇬🇧 English</h3>
-                  <p>Wait in our air-conditioned lounge. No "tourist traps", 100% transparent pricing.</p>
+                  <h3 lang="en" style={{ color: 'var(--accent-gold)' }}>🇬🇧 English</h3>
+                  <p>We explain the fault in English, give you a written quote and start only with your approval.</p>
                 </div>
                 <a href="https://wa.me/905548812021?text=Hello!%20My%20car%20broke%20down.%20I%20need%20a%20tow%20truck%20%2F%20urgent%20help!" className="btn btn-primary" style={{ display: 'block', width: '100%', textAlign: 'center', padding: '0.8rem', marginTop: '1rem' }} target="_blank" rel="noopener noreferrer" title="English Support">
                   🚨 Get Urgent Help
@@ -194,7 +194,7 @@ export default async function Home({ params }) {
               <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
                   <h3 style={{ color: 'var(--accent-gold)' }}>🇷🇺 Русский</h3>
-                  <p>Честные цены без наценок для иностранцев. Оригинальные запчасти.</p>
+                  <p>Объясняем неисправность по-русски, даём письменную смету и начинаем работу только с вашего согласия.</p>
                 </div>
                 <a href="https://wa.me/905548812021?text=Здравствуйте!%20Моя%20машина%20сломалась.%20Мне%20нужен%20эвакуатор%20%2F%20срочная%20помощь!" className="btn btn-primary" style={{ display: 'block', width: '100%', textAlign: 'center', padding: '0.8rem', marginTop: '1rem' }} target="_blank" rel="noopener noreferrer" title="Russian Support">
                   🚨 Срочная помощь
@@ -203,7 +203,7 @@ export default async function Home({ params }) {
               <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
                   <h3 style={{ color: 'var(--accent-gold)' }}>🇦🇪 عربي</h3>
-                  <p>خدمة كبار الشخصيات (VIP). السرية التامة وخدمة استلام السيارة.</p>
+                  <p>نشرح العطل بالعربية، ونقدم عرض سعر مكتوباً، ولا نبدأ العمل إلا بموافقتك.</p>
                 </div>
                 <a href="https://wa.me/905548812021?text=مرحباً،%20أحتاج%20إلى%20مساعدة%20عاجلة!" className="btn btn-primary" style={{ display: 'block', width: '100%', textAlign: 'center', padding: '0.8rem', marginTop: '1rem' }} target="_blank" rel="noopener noreferrer" title="Arabic Support">
                   🚨 مساعدة عاجلة
@@ -212,7 +212,7 @@ export default async function Home({ params }) {
               <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
                   <h3 style={{ color: 'var(--accent-gold)' }}>🇺🇦 Українська</h3>
-                  <p>Чесні послуги та якісний ремонт. Гарантія на всі виконані роботи.</p>
+                  <p>Пояснюємо несправність українською, даємо письмовий кошторис і починаємо роботу лише за вашою згодою.</p>
                 </div>
                 <a href="https://wa.me/905548812021?text=Добрий%20день!%20Моя%20машина%20зламалася.%20Мені%20потрібна%20допомога!" className="btn btn-primary" style={{ display: 'block', width: '100%', textAlign: 'center', padding: '0.8rem', marginTop: '1rem' }} target="_blank" rel="noopener noreferrer" title="Ukrainian Support">
                   🚨 Термінова допомога
@@ -324,7 +324,7 @@ export default async function Home({ params }) {
           
           <div className="glass-panel" style={{ padding: '2rem' }}>
             <h3 style={{ marginBottom: '1rem', color: 'var(--text-light)', fontSize: '1.3rem' }}>Fethiye&apos;de arıza yapan premium aracım için nasıl çekici çağırabilirim?</h3>
-            <p style={{ marginBottom: 0 }}>Sadece iletişim numaramızdan (veya WhatsApp üzerinden) konum atmanız yeterlidir. 7/24 aktif olan premium oto kurtarma aracımızla, aracınızın markası ne olursa olsun (BMW, Porsche, Mercedes vb.) sıfır hasar riskiyle bulunduğunuz noktadan alıyor ve kameralı güvenli otoparkımıza çekiyoruz.</p>
+            <p style={{ marginBottom: 0 }}>Sadece iletişim numaramızdan (veya WhatsApp üzerinden) konum atmanız yeterlidir. 7/24 aktif olan oto kurtarma aracımızla, aracınızın markası ne olursa olsun (BMW, Porsche, Mercedes vb.) bulunduğunuz noktadan alıyor ve kameralı güvenli otoparkımıza çekiyoruz.</p>
           </div>
 
           <div className="glass-panel" style={{ padding: '2rem' }}>
@@ -388,7 +388,7 @@ export default async function Home({ params }) {
                 "name": "Fethiye'de arıza yapan premium aracım için nasıl çekici çağırabilirim?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Sadece iletişim numaramızdan (veya WhatsApp üzerinden) konum atmanız yeterlidir. 7/24 aktif olan premium oto kurtarma aracımızla, aracınızın markası ne olursa olsun (BMW, Porsche, Mercedes vb.) sıfır hasar riskiyle bulunduğunuz noktadan alıyor ve kameralı güvenli otoparkımıza çekiyoruz."
+                  "text": "Sadece iletişim numaramızdan (veya WhatsApp üzerinden) konum atmanız yeterlidir. 7/24 aktif olan oto kurtarma aracımızla, aracınızın markası ne olursa olsun (BMW, Porsche, Mercedes vb.) bulunduğunuz noktadan alıyor ve kameralı güvenli otoparkımıza çekiyoruz."
                 }
               },
               {

@@ -10,11 +10,14 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
-  return {
+  const description = 'Arıza çözümleri, kronik sorunlar ve tüm araç marka, model ve motor seçeneklerini içeren kapsamlı otomotiv bilgi kütüphanemiz.';
+  // Başlık ve açıklama buildSEOContract'a verilir; böylece sözleşme başlığı ezmez.
+  return buildSEOContract({
+    locale,
+    path: '/kutuphane',
     title: 'Kütüphane & Araç Kataloğu | Bursalı Oto Servis',
-    description: 'Arıza çözümleri, kronik sorunlar ve tüm araç marka, model ve motor seçeneklerini içeren kapsamlı otomotiv bilgi kütüphanemiz.',
-    ...buildSEOContract({ locale, path: '/kutuphane', title: 'Kütüphane', description: 'Araç Kataloğu ve Onarım Makaleleri' })
-  };
+    description,
+  });
 }
 
 const PRIORITY_BRANDS = [

@@ -100,12 +100,12 @@ export default async function MaintenanceResultPage({ params }) {
         <div className="bg-gradient-to-r from-[var(--accent-gold)]/20 to-transparent p-8 rounded-2xl border border-[var(--accent-gold)]/30 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h3 className="text-2xl font-bold text-white mb-2">Bu bakımı yaptırmanız mı gerekiyor?</h3>
-            <p className="text-gray-300">Yapay zeka asistanımız Sanal Usta ile hemen maliyet hesabı yapın veya doğrudan randevu alın.</p>
+            <p className="text-gray-300">Aracınızın modelini ve kilometresini WhatsApp’tan yazın, yazılı teklif verelim.</p>
           </div>
           <div className="flex gap-4 shrink-0">
-            <Link href={`/${locale}/sanal-usta`} className="btn btn-gold py-3 px-6 rounded-xl font-bold text-black">
-              Sanal Usta'ya Sor
-            </Link>
+            <a href="https://wa.me/905548812021" target="_blank" rel="noopener noreferrer" className="btn btn-gold py-3 px-6 rounded-xl font-bold text-black">
+              WhatsApp'tan Yazın
+            </a>
             <a href="tel:+905548812021" className="btn btn-outline py-3 px-6 rounded-xl font-bold">
               Hemen Ara
             </a>

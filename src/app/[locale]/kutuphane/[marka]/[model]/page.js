@@ -1,6 +1,6 @@
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { buildSEOContract } from '@/lib/seo/canonical';
 import { getBrandTree, getModels, getGenerations, getEngines, vtSlug } from '@/lib/vehicleTree';
 
@@ -9,26 +9,28 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }) {
   const { locale, marka, model } = await params;
   const brandTree = await getBrandTree(marka);
-  
+
   if (!brandTree) {
     return { title: 'Bulunamadı | Bursalı Oto Servis' };
   }
-  
+
   const models = await getModels(marka);
   const targetModel = models.find(m => vtSlug(m.name) === model);
-  
+
   if (!targetModel) {
     return { title: 'Bulunamadı | Bursalı Oto Servis' };
   }
-  
+
   const brandName = brandTree.make;
   const modelName = targetModel.name;
-  
-  return {
-    title: `${brandName} ${modelName} Teknik Verileri ve Arıza Çözümleri | Bursalı Oto Servis`,
-    description: `${brandName} ${modelName} için kasa kodları, yıllar, motor seçenekleri ve kronik arızalar rehberi.`,
-    ...buildSEOContract({ locale, path: `/kutuphane/${marka}/${model}`, title: `${brandName} ${modelName}`, description: `Teknik Veriler` })
-  };
+
+  // Başlık ve açıklama buildSEOContract'a verilir; böylece sözleşme başlığı ezmez.
+  return buildSEOContract({
+    locale,
+    path: `/kutuphane/${marka}/${model}`,
+    title: `${brandName} ${modelName} Teknik Veriler | Bursalı Oto Servis`,
+    description: `${brandName} ${modelName} için kasa kodları, üretim yılları ve motor seçenekleri teknik veri sayfası.`,
+  });
 }
 
 export default async function ModelLibraryPage({ params }) {
@@ -41,8 +43,9 @@ export default async function ModelLibraryPage({ params }) {
   const brandName = brandTree.make;
   const models = await getModels(marka);
   const targetModel = models.find(m => vtSlug(m.name) === model);
-  
-  if (!targetModel) notFound();
+
+  // Marka var, model yok: kalıcı olarak marka sayfasına yönlendir
+  if (!targetModel) permanentRedirect(`/${locale}/kutuphane/${marka}`);
 
   const modelName = targetModel.name;
   const generations = await getGenerations(marka, targetModel.modelGroupId);
@@ -97,7 +100,7 @@ export default async function ModelLibraryPage({ params }) {
                     {gen.enginesData.length} Motor Seçeneği
                   </div>
                 </div>
-                
+
                 <div className="p-6">
                   {gen.enginesData.length > 0 ? (
                     <div className="overflow-x-auto">

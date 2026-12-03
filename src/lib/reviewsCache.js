@@ -99,15 +99,7 @@ export async function getReviewsWithCache(placeId = process.env.GBP_PLACE_ID, ap
       return memoryCache.get(cacheKey).data;
     }
 
-    // Fallback default structured review if API & Redis are down
-    return [
-      {
-        author_name: "Ergün Baysal",
-        profile_photo_url: "https://lh3.googleusercontent.com/a-/ALV-Ujv...",
-        rating: 5,
-        text: "Almanya'dan Fethiye'ye geldim ve arabam arıza verdi. İbrahim ustaya gittim ve sorunum çözüldü. Gerçek bir usta.",
-        relative_time_description: "1 ay önce"
-      }
-    ];
+    // API ve Redis erişilemezse uydurma yorum yerine boş dizi döner
+    return [];
   }
 }

@@ -8,8 +8,8 @@ export async function generateMetadata({ params }) {
   const { locale } = await params;
   return {
     title: 'Fethiye Oto Servis & Tamir | Bursalı Oto',
-    description: 'Fethiye ve çevresinde premium araçlarınız için profesyonel oto servis, bakım ve tamir hizmetleri. BMW, Mercedes, Audi ve daha fazlası.',
-    ...buildSEOContract({ locale, path: '/fethiye', title: 'Fethiye Oto Servis & Tamir', description: 'Fethiye premium araç servisi.' })
+    description: 'Fethiye, Göcek, Ölüdeniz ve Kalkan bölgelerinde BMW, Mercedes, Audi, Porsche ve Volvo araçlara bakım ve tamir hizmeti veren Bursalı Oto Servis.',
+    ...buildSEOContract({ locale, path: '/fethiye', title: 'Fethiye Oto Servis & Tamir | Bursalı Oto', description: 'Fethiye, Göcek, Ölüdeniz ve Kalkan bölgelerinde BMW, Mercedes, Audi, Porsche ve Volvo araçlara bakım ve tamir hizmeti veren Bursalı Oto Servis.' })
   };
 }
 

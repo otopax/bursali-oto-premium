@@ -41,25 +41,11 @@ export default async function MaintenanceCenterPage({ params }) {
       link: `/${locale}/bakim-merkezi/bmw/60000` // Örnek link, UI'da seçilebilir hale gelecek
     },
     {
-      id: 'vin-decoder',
-      title: 'VIN Decoder',
-      desc: 'Şasi numarasını girin, aracınızın fabrika çıkış verilerini ve kronik arızalarını görün.',
-      icon: '🔍',
-      link: `/${locale}/sanal-usta`
-    },
-    {
       id: 'obd-checker',
       title: 'OBD Arıza Kodu Sorgulama',
       desc: 'P0171, P0420 gibi hata kodlarının ne anlama geldiğini ve çözümünü bulun.',
       icon: '💻',
       link: `/${locale}/arac-katalogu`
-    },
-    {
-      id: 'sanal-usta',
-      title: 'Yapay Zeka Sanal Usta',
-      desc: 'Şikayetinizi yazın, yapay zeka saniyeler içinde teşhis koysun.',
-      icon: '🤖',
-      link: `/${locale}/sanal-usta`
     }
   ];
 
@@ -72,7 +58,7 @@ export default async function MaintenanceCenterPage({ params }) {
           </span>
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">Otomotiv Bilgi Merkezi</h1>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Aracınızla ilgili ihtiyacınız olan tüm hesaplama ve teşhis araçları tek bir yerde. Fethiye'nin en teknolojik servisine hoş geldiniz.
+            Aracınızla ilgili ihtiyacınız olan tüm hesaplama ve teşhis araçları tek bir yerde. 
           </p>
         </div>
 

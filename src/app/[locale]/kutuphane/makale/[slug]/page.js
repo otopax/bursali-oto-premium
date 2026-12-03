@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getArticleFromAnywhere } from '@/lib/mdxUtils';
 import MDXRenderer from '@/components/MDXRenderer';
 import { buildSEOContract } from '@/lib/seo/canonical';
+import { getBrands, vtSlug } from '@/lib/vehicleTree';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,21 +49,83 @@ const CALL_CTA_LABELS = {
   },
 };
 
+// Marka etiketinden kütüphane marka slug'ına eşleme takma adları
+const BRAND_ALIASES = { mercedes: 'mercedes-benz' };
+
+// Açıklamada kullanılmayacak iddia kalıpları (garanti, orijinal parça, yetkili servis, premium, yapay zeka, fiyat/süre)
+const UNSAFE_CLAIM_RE = /garanti|orijinal|yetkili|premium|yapay zeka|fiyat|maliyet|\bsüre|\bTL\b|₺|€|\$/i;
+
+// Marka etiketini gerçek marka slug'ına eşler; birleşik/genel etiketler kütüphane ana sayfasına gider.
+async function resolveBrandHref(locale, brand) {
+  const base = `/${locale}/kutuphane`;
+  if (!brand || brand.includes('/')) return base;
+  const slug = vtSlug(brand);
+  const mapped = BRAND_ALIASES[slug] || slug;
+  const brands = await getBrands();
+  return brands.some((b) => b.slug === mapped) ? `${base}/${mapped}` : base;
+}
+
+function cutAtWord(str, maxLen) {
+  if (str.length <= maxLen) return str;
+  const cut = str.slice(0, maxLen);
+  const idx = cut.lastIndexOf(' ');
+  return (idx > 0 ? cut.slice(0, idx) : cut).trim();
+}
+
+function cleanMdxText(md) {
+  return (md || '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+/gm, '')
+    .replace(/[*_`~]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Açıklama: frontmatter > MDX'in ilk anlamlı cümleleri (en fazla 155 karakter) > nötr yedek cümle (en az 70 karakter)
+function buildArticleDescription(frontmatter, content, title) {
+  const explicit = (frontmatter.description || frontmatter.excerpt || '').toString().trim();
+  if (explicit) return cutAtWord(explicit, 155);
+
+  const sentences = cleanMdxText(content)
+    .split(/(?<=[.!?])\s+/)
+    .filter((s) => s.length > 0 && !UNSAFE_CLAIM_RE.test(s));
+
+  let text = '';
+  for (const s of sentences) {
+    const next = text ? `${text} ${s}` : s;
+    if (next.length > 155) break;
+    text = next;
+  }
+  if (!text && sentences.length > 0) text = sentences[0];
+  text = cutAtWord(text, 155);
+
+  if (text.length < 70) {
+    text = cutAtWord(`${title} hakkında arıza belirtileri, olası nedenler ve onarım yaklaşımı.`, 155);
+  }
+  return text;
+}
+
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
   const article = getArticleFromAnywhere(slug);
-  
+
   if (!article) {
     return { title: 'Makale Bulunamadı | Bursalı Oto Servis' };
   }
-  
-  const { title, description, excerpt, brand } = article.frontmatter;
-  
-  return {
-    title: `${title} | Bursalı Oto Servis`,
-    description: description || excerpt || `${title} hakkında detaylı onarım rehberi.`,
-    ...buildSEOContract({ locale, path: `/kutuphane/makale/${slug}`, title, description: description || excerpt })
-  };
+
+  const { title } = article.frontmatter;
+  const pageTitle = `${title} | Bursalı Oto Servis`;
+
+  // Başlık ve açıklama buildSEOContract'a verilir; böylece sözleşme başlığı ezmez.
+  return buildSEOContract({
+    locale,
+    path: `/kutuphane/makale/${slug}`,
+    title: pageTitle,
+    description: buildArticleDescription(article.frontmatter, article.content, title),
+  });
 }
 
 export default async function ArticlePage({ params }) {
@@ -76,6 +139,7 @@ export default async function ArticlePage({ params }) {
   }
 
   const { title, date, brand, model, riskLevel, estimatedTime, estimatedCost, potentialCauses } = article.frontmatter;
+  const brandHref = await resolveBrandHref(locale, brand);
 
   return (
     <main className="min-h-screen pt-[120px] pb-24 bg-gradient-to-b from-dark-900 to-black">
@@ -86,7 +150,7 @@ export default async function ArticlePage({ params }) {
           <span>/</span>
           {brand && (
             <>
-              <Link href={`/${locale}/kutuphane/${brand.toLowerCase()}`} className="hover:text-accent-gold transition-colors">
+              <Link href={brandHref} className="hover:text-accent-gold transition-colors">
                 {brand}
               </Link>
               <span>/</span>

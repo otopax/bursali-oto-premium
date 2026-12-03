@@ -30,6 +30,11 @@ const privilegedPrefixes = [
 ];
 
 export async function middleware(request) {
+  // Herkese açık yapay zekâ uçları yayına hazır olana kadar kapalı (AI_PUBLIC_ENABLED=true ile açılır)
+  if (process.env.AI_PUBLIC_ENABLED !== 'true' && /^\/api\/(chat|ai\/ask|vision|vin-decode)(\/|$)/.test(request.nextUrl.pathname)) {
+    return new NextResponse(JSON.stringify({ error: 'Bu özellik henüz yayında değil.' }), { status: 503, headers: { 'content-type': 'application/json' } });
+  }
+
   const nonce = crypto.randomUUID().replace(/-/g, '');
   
   // 1. Trace ID for observability & Anti-Spoofing: Strip client identity headers
@@ -295,7 +300,7 @@ export async function middleware(request) {
 
     const csp = `
       default-src 'self';
-      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com;
+      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com https://www.google-analytics.com https://challenges.cloudflare.com;
       style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
       img-src 'self' blob: data: https:;
       font-src 'self' data: https://fonts.gstatic.com;

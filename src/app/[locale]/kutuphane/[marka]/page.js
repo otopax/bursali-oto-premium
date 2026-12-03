@@ -2,7 +2,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { buildSEOContract } from '@/lib/seo/canonical';
-import { getBrandTree, getModels } from '@/lib/vehicleTree';
+import { getBrandTree, getModels , vtSlug } from '@/lib/vehicleTree';
 import { getArticlesByBrand } from '@/lib/mdxUtils';
 
 export const dynamic = 'force-dynamic';
@@ -16,12 +16,14 @@ export async function generateMetadata({ params }) {
   }
   
   const brandName = brandTree.make;
-  
-  return {
-    title: `${brandName} Arıza Çözümleri & Araç Kataloğu | Bursalı Oto Servis`,
+
+  // Başlık ve açıklama buildSEOContract'a verilir; böylece sözleşme başlığı ezmez.
+  return buildSEOContract({
+    locale,
+    path: `/kutuphane/${marka}`,
+    title: `${brandName} Kütüphanesi | Bursalı Oto Servis`,
     description: `${brandName} marka araçlar için kronik sorunlar, arıza kodları ve model-motor bazlı teknik bilgiler kütüphanesi.`,
-    ...buildSEOContract({ locale, path: `/kutuphane/${marka}`, title: `${brandName} Kütüphanesi`, description: `${brandName} Kataloğu` })
-  };
+  });
 }
 
 export default async function BrandLibraryPage({ params }) {

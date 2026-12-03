@@ -53,7 +53,7 @@ function LoginForm() {
           ? 'Hatalı e-posta veya şifre.' 
           : result.error);
       } else {
-        const callbackUrl = searchParams.get('callbackUrl') || '/tr/sanal-usta';
+        const callbackUrl = searchParams.get('callbackUrl') || '/tr/vip-garaj';
         router.push(callbackUrl);
         router.refresh();
       }
@@ -165,17 +165,17 @@ export default function LoginPage() {
             
             <div style={styles.featureList}>
               <div style={styles.featureItem}>
-                <span style={styles.featureIcon}>🤖</span>
+                <span style={styles.featureIcon}>🚗</span>
                 <div>
-                  <strong style={styles.featureTitle}>Sanal Usta AI</strong>
-                  <p style={styles.featureDesc}>Yapay zekâ destekli arıza teşhisi</p>
+                  <strong style={styles.featureTitle}>Araç Geçmişi</strong>
+                  <p style={styles.featureDesc}>Servis kayıtlarınız tek yerde</p>
                 </div>
               </div>
               <div style={styles.featureItem}>
                 <span style={styles.featureIcon}>📊</span>
                 <div>
                   <strong style={styles.featureTitle}>Teknik Kütüphane</strong>
-                  <p style={styles.featureDesc}>40.000+ arıza kodu ve çözüm</p>
+                  <p style={styles.featureDesc}>Arıza kodları ve çözüm rehberleri</p>
                 </div>
               </div>
               <div style={styles.featureItem}>

@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma';
-import { container } from '@/application/di/container';
-import { articles } from '@/lib/articles';
+import { getBrands, getModels, vtSlug } from '@/lib/vehicleTree';
+import { getAllArticles } from '@/lib/mdxUtils';
 import { SEO_PRIORITY } from '@/data/seo-oncelik';
 
 /**
@@ -18,7 +18,6 @@ const STATIC_PATHS = [
   '', // ana sayfa
   '/arac-katalogu',
   '/sigorta-kutuphanesi',
-  '/teknik-kutuphane',
   '/kutuphane',
   // SEO landing pages
   '/fethiye-7-24-oto-cekici',
@@ -120,35 +119,47 @@ export default async function sitemap() {
     });
   });
 
-  // 3) Blog yazıları × 5 dil
+  // 3) Blog yazıları: src/content/blog klasörü yok; /blog/<slug> sayfaları 404 verdiği için sitemap'e eklenmez.
+
+  // 4) Kütüphane marka/model sayfaları (kaynak: vehicleTree, sayfanın kullandığı veri).
+  // Yalnızca nesil verisi olan modeller: boş modeller sayfada "bulunamadı" gösterir, eklenmez.
+  // arac-katalogu adresleri eklenmez; next.config yönlendirmesi kütüphane adreslerine gider.
   try {
-    articles.forEach((article) => {
-      const lastMod = article.date ? new Date(article.date) : now;
-      entries.push(...expandLocales(`/blog/${article.slug}`, {
-        changeFrequency: 'monthly',
-        priority: 0.7,
-        lastModified: lastMod,
-      }));
-    });
+    const brands = await getBrands();
+    for (const brand of brands) {
+      entries.push(...expandLocales(`/kutuphane/${brand.slug}`, { changeFrequency: 'weekly', priority: 0.8, lastModified: now }));
+
+      const seen = new Set();
+      const models = await getModels(brand.slug);
+      models
+        .filter((m) => m.generationCount > 0)
+        .forEach((m) => {
+          const modelSlug = vtSlug(m.name);
+          if (!modelSlug || seen.has(modelSlug)) return;
+          seen.add(modelSlug);
+          entries.push(...expandLocales(`/kutuphane/${brand.slug}/${modelSlug}`, { changeFrequency: 'weekly', priority: 0.75, lastModified: now }));
+        });
+    }
   } catch (e) {
-    console.warn('[Sitemap] Blog yüklenemedi:', e.message);
+    console.warn('[Sitemap] Kütüphane verisi yüklenemedi:', e.message);
   }
 
-  // 4) Araç Kataloğu (GraphProvider)
+  // 4b) Türkçe kütüphane makaleleri (src/content/library, yalnız tr)
   try {
-    const hierarchy = await container.graphProvider.buildTree();
-    
-    Object.entries(hierarchy).forEach(([marka, data]) => {
-      entries.push(...expandLocales(`/arac-katalogu/${marka}`, { changeFrequency: 'weekly', priority: 0.9, lastModified: now }));
-      entries.push(...expandLocales(`/kutuphane/${marka}`, { changeFrequency: 'weekly', priority: 0.8, lastModified: now }));
-      
-      Object.keys(data.models).forEach(model => {
-        entries.push(...expandLocales(`/arac-katalogu/${marka}/${model}`, { changeFrequency: 'weekly', priority: 0.85, lastModified: now }));
-        entries.push(...expandLocales(`/kutuphane/${marka}/${model}`, { changeFrequency: 'weekly', priority: 0.75, lastModified: now }));
+    getAllArticles()
+      .filter((a) => a.type === 'library')
+      .forEach((a) => {
+        const raw = a.frontmatter?.updated || a.frontmatter?.date;
+        const parsed = raw ? new Date(raw) : now;
+        entries.push({
+          url: `${BASE_URL}/tr/kutuphane/makale/${a.slug}`,
+          lastModified: Number.isNaN(parsed.getTime()) ? now : parsed,
+          changeFrequency: 'monthly',
+          priority: 0.7,
+        });
       });
-    });
   } catch (e) {
-    console.warn('[Sitemap] Araç kataloğu yüklenemedi:', e.message);
+    console.warn('[Sitemap] Kütüphane makaleleri yüklenemedi:', e.message);
   }
 
   // 5) Motor Kodları

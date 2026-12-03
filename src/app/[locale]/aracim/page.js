@@ -113,7 +113,7 @@ export default async function AracimDashboard() {
               </div>
 
               <div className="flex gap-3 mt-4">
-                <a href={`/sanal-usta?vin=${vehicle.vin}`} className="btn btn-gold flex-1 text-center py-2 text-sm">Sanal Ustaya Sor</a>
+                <a href="https://wa.me/905548812021" target="_blank" rel="noopener noreferrer" className="btn btn-gold flex-1 text-center py-2 text-sm">WhatsApp&apos;tan Yazın</a>
                 <button className="btn btn-outline flex-1 py-2 text-sm">Randevu Al</button>
               </div>
             </div>

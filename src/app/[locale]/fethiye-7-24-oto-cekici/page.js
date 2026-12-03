@@ -61,7 +61,7 @@ export default async function TowingPage({ params }) {
             <li>Trafik kazası sonrası güvenli araç taşıma</li>
             <li>Motor arızası, şanzıman kilitlenmesi veya elektronik hatalar</li>
             <li>Akü bitmesi ve yerinde akü takviyesi</li>
-            <li>Premium ve alçak araçların (Air süspansiyonlu) sıfır hasarla transferi</li>
+            <li>Premium ve alçak araçların (Air süspansiyonlu) özenle taşınması</li>
           </ul>
 
           <h2 style={{ marginBottom: '1.5rem', color: 'var(--gold)', marginTop: '2rem' }}>Sıkça Sorulan Sorular (SSS)</h2>
@@ -76,7 +76,7 @@ export default async function TowingPage({ params }) {
             </div>
             <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Alçak (Air Süspansiyonlu) veya premium araçları çekebilir misiniz?</h3>
-              <p style={{ color: 'var(--text-muted)' }}>Kesinlikle. Porsche, BMW, Mercedes gibi altı yere yakın veya premium segment araçlar için sıfır hasar garantisiyle çalışan özel platformlu çekicilerimiz mevcuttur.</p>
+              <p style={{ color: 'var(--text-muted)' }}>Evet. Aradığınızda aracın modelini, yüksekliğini ve süspansiyon durumunu söyleyin; taşımayı buna göre planlıyoruz.</p>
             </div>
           </div>
 
@@ -132,7 +132,7 @@ export default async function TowingPage({ params }) {
                   "name": "Alçak (Air Süspansiyonlu) veya premium araçları çekebilir misiniz?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Kesinlikle. Porsche, BMW, Mercedes gibi altı yere yakın veya premium segment araçlar için sıfır hasar garantisiyle çalışan özel platformlu çekicilerimiz mevcuttur."
+                    "text": "Evet. Aradığınızda aracın modelini, yüksekliğini ve süspansiyon durumunu söyleyin; taşımayı buna göre planlıyoruz."
                   }
                 }
               ]

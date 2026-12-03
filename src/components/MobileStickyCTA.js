@@ -44,7 +44,7 @@ export default function MobileStickyCTA() {
     }}>
       <div style={{
         display: 'grid',
-        gridTemplateColumns: '1fr 1fr 1.2fr',
+        gridTemplateColumns: '1fr 1fr',
         gap: '8px',
         maxWidth: '500px',
         margin: '0 auto',

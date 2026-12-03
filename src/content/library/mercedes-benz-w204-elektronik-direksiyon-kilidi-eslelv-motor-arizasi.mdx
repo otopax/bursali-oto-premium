@@ -21,14 +21,14 @@ Bu kronik sorunun kök nedeni, ESL modülünün içindeki minik 12 voltluk DC el
 ## Çözüm ve Onarım Süreci
 Bu arıza yaşandığında araç olduğu yerde kilitli kalır ve çekiciyle alınması bile zorlaşır çünkü direksiyon düz veya istenen konumda değildir. Direksiyon düz değilse, aracı çekiciye yüklemek başlı başına bir operasyona dönüşür.
 
-Onarım için iki farklı ve kesin çözüm yöntemi bulunmaktadır:
+Onarım için iki farklı çözüm yöntemi bulunmaktadır:
 
 1. **Mekanik Motorun Değişimi (Orijinale Sadık Kalma):** 
    - Direksiyon kolonu komple sökülür. (Bu aşama, kilitli kalmış bir direksiyon kolonunda oldukça zahmetlidir.)
    - Kilitli haldeki ESL modülü özel aparatlarla veya kesilerek güvenli bir şekilde kolon üzerinden ayrılır.
    - Modülün içi açılarak, arızalanan o küçük DC elektrik motoru orijinal ve kaliteli yeni bir motor ile değiştirilir. Dişli mekanizmaları temizlenir, yağlanır ve modül tekrar toplanıp araca takılır. Bu işlem modülün beynine zarar gelmemişse uygulanır.
 
-2. **Emülatör (Simulator) Uygulaması (Kalıcı ve Kesin Çözüm):**
+2. **Emülatör (Simulator) Uygulaması (Kalıcı Çözüm):**
    - W204 sahiplerinin bir daha asla bu sorunla karşılaşmamak için en çok tercih ettiği yöntemdir.
    - ESL modülü tamamen araçtan çıkartılır. Yerine, anahtardan gelen şifreli sinyali alıp EZS (kontak) ünitesine "Direksiyon kilidi başarıyla açıldı" sahte sinyalini gönderen elektronik bir çip/devre (Emülatör) kodlanarak takılır.
    - Bu sayede araçta bir daha fiziksel bir direksiyon kilitleme motoru bulunmaz. Motor bozulma ihtimali ortadan kalktığı için bu arıza ömür boyu çözülmüş olur. Aracın güvenliği hala elektronik anahtarın kriptolu yapısı ile sağlanmaktadır.

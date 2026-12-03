@@ -22,37 +22,8 @@ export default function Reviews() {
         }
       } catch (e) {}
       
-      // Controlled fallback if API credentials/endpoint is offline
-      setReviews([
-        {
-          author_name: "Ergün Baysal",
-          profile_photo_url: null,
-          rating: 5,
-          text: "Almanya'dan Fethiye'ye geldim ve arabam arıza verdi. İbrahim ustaya gittim ve sorunum çözüldü. Gerçek bir usta.",
-          relative_time_description: "1 ay önce"
-        },
-        {
-          author_name: "Brian Se",
-          profile_photo_url: null,
-          rating: 5,
-          text: "Volvo'muzla ilgili bize çok yardımcı oldular. Berlin'den sevgilerle...",
-          relative_time_description: "2 ay önce"
-        },
-        {
-          author_name: "Hasan CiL",
-          profile_photo_url: null,
-          rating: 5,
-          text: "Mercedes W204 aracımın arızasını titizlikle çözdüler. Fethiye'de güvenilir adres.",
-          relative_time_description: "3 ay önce"
-        },
-        {
-          author_name: "Олена (Olena)",
-          profile_photo_url: null,
-          rating: 5,
-          text: "Excellent car service! Quality, speed of repair and great service. Mechanics are true professionals.",
-          relative_time_description: "4 ay önce"
-        }
-      ]);
+      // API hatası veya boş yanıt: uydurma yorum gösterilmez
+      setReviews([]);
       setLoading(false);
     }
 
@@ -69,6 +40,11 @@ export default function Reviews() {
     const stars = Math.min(5, Math.max(1, rating || 5));
     return '★'.repeat(stars) + '☆'.repeat(5 - stars);
   };
+
+  // Yorum yoksa (API hatası dahil) bileşen hiçbir şey göstermez
+  if (!loading && reviews.length === 0) {
+    return null;
+  }
 
   if (loading) {
     return (

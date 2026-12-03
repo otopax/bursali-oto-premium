@@ -2,134 +2,78 @@
 import { useState, Suspense } from 'react';
 import { useSearchParams, useParams } from 'next/navigation';
 
+const REVIEW_URL = 'https://g.page/r/CcbQoQMYPX4ZEBM/review';
+
+const T = {
+  tr: { title: 'Hizmetimizi Değerlendirin', intro: 'Servis deneyiminiz bizim için değerli. Bir puan seçin; isterseniz not bırakın.', note: 'Notunuz (isteğe bağlı)', send: 'Bize Gönder', sending: 'Gönderiliyor...', thanks: 'Teşekkürler', saved: 'Geri bildiriminizi aldık.', google: "Google'da yorum yazın", or: 'Google yorumu her müşterimize açıktır.', error: 'Bir hata oluştu, lütfen daha sonra tekrar deneyin.', star: 'yıldız' },
+  en: { title: 'Rate Our Service', intro: 'Your experience matters to us. Pick a rating and leave a note if you like.', note: 'Your note (optional)', send: 'Send to us', sending: 'Sending...', thanks: 'Thank you', saved: 'We received your feedback.', google: 'Write a Google review', or: 'The Google review is open to every customer.', error: 'Something went wrong, please try again later.', star: 'stars' },
+  ru: { title: 'Оцените наш сервис', intro: 'Ваш опыт важен для нас. Выберите оценку и при желании оставьте комментарий.', note: 'Комментарий (по желанию)', send: 'Отправить нам', sending: 'Отправка...', thanks: 'Спасибо', saved: 'Мы получили ваш отзыв.', google: 'Оставить отзыв в Google', or: 'Отзыв в Google доступен каждому клиенту.', error: 'Произошла ошибка, попробуйте позже.', star: 'звёзд' },
+  uk: { title: 'Оцініть наш сервіс', intro: 'Ваш досвід важливий для нас. Оберіть оцінку та за бажанням залиште коментар.', note: 'Коментар (за бажанням)', send: 'Надіслати нам', sending: 'Надсилання...', thanks: 'Дякуємо', saved: 'Ми отримали ваш відгук.', google: 'Залишити відгук у Google', or: 'Відгук у Google доступний кожному клієнту.', error: 'Сталася помилка, спробуйте пізніше.', star: 'зірок' },
+  ar: { title: 'قيّم خدمتنا', intro: 'تجربتك تهمنا. اختر تقييماً واترك ملاحظة إن أردت.', note: 'ملاحظتك (اختياري)', send: 'أرسل إلينا', sending: 'جارٍ الإرسال...', thanks: 'شكراً لك', saved: 'وصلتنا ملاحظاتك.', google: 'اكتب تقييماً على Google', or: 'تقييم Google متاح لجميع العملاء.', error: 'حدث خطأ، يرجى المحاولة لاحقاً.', star: 'نجوم' },
+};
+
+const box = { maxWidth: 480, margin: '0 auto', padding: '2rem 1.5rem', textAlign: 'center' };
+const googleLink = { display: 'block', padding: '0.9rem 1rem', borderRadius: 10, border: '1px solid var(--accent-gold, #d4af37)', color: 'var(--accent-gold, #d4af37)', fontWeight: 700, textDecoration: 'none', marginTop: '1rem' };
+
 function ReviewForm() {
   const searchParams = useSearchParams();
   const params = useParams();
-  const locale = params?.locale || 'tr';
-
-  const workOrderId = searchParams.get('wid') || '';
-  const tenantId = searchParams.get('tid') || '';
-
-  const h1TitlesFeedback = {
-    tr: 'Hizmetimizi Değerlendirin',
-    en: 'Rate Our Service',
-    ru: 'Оцените Наш Сервис',
-    uk: 'Оцініть Наш Сервіс',
-    ar: 'قيم خدمتنا',
-  };
-
-  const h1TitlesThanks = {
-    tr: 'Teşekkürler',
-    en: 'Thank You',
-    ru: 'Спасибо',
-    uk: 'Дякуємо',
-    ar: 'شكراً لك',
-  };
-
+  const t = T[params?.locale] || T.tr;
   const [rating, setRating] = useState(0);
-  const [hoverRating, setHoverRating] = useState(0);
   const [comment, setComment] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [resultMessage, setResultMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const [failed, setFailed] = useState(false);
 
-  const submitReview = async () => {
-    if (rating === 0) return;
-
-    setIsSubmitting(true);
+  const submit = async () => {
+    setBusy(true);
+    setFailed(false);
     try {
       const res = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ workOrderId, tenantId, rating, comment })
+        body: JSON.stringify({ workOrderId: searchParams.get('wid') || '', tenantId: searchParams.get('tid') || '', rating, comment }),
       });
-      const data = await res.json();
-
-      if (data.redirectUrl) {
-        window.location.href = data.redirectUrl;
-      } else {
-        setResultMessage(data.message || 'Geri bildiriminiz için teşekkürler.');
-      }
-    } catch (err) {
-      console.error(err);
-      setResultMessage('Bir hata oluştu, lütfen daha sonra tekrar deneyin.');
+      if (!res.ok) throw new Error(String(res.status));
+      setDone(true);
+    } catch {
+      setFailed(true);
     } finally {
-      setIsSubmitting(false);
+      setBusy(false);
     }
   };
 
-  if (resultMessage) {
-    return (
-      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
-        <div className="bg-white p-8 rounded-xl shadow-lg max-w-md w-full text-center">
-          <div className="text-4xl mb-4">🙏</div>
-          <h1 className="text-2xl font-bold text-slate-800 mb-2">{h1TitlesThanks[locale] || h1TitlesThanks.tr}</h1>
-          <p className="text-slate-600">{resultMessage}</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
-      <div className="bg-white p-8 rounded-xl shadow-lg max-w-md w-full text-center">
-        <img
-          src="/images/logo.png"
-          alt="Bursalı Oto"
-          className="h-16 mx-auto mb-6"
-          onError={(e) => { e.target.style.display = 'none'; }}
-        />
-        <h1 className="text-2xl font-bold text-slate-800 mb-2">{h1TitlesFeedback[locale] || h1TitlesFeedback.tr}</h1>
-        <p className="text-slate-600 mb-6">
-          Servis deneyiminiz bizim için çok değerli. Lütfen aşağıdaki yıldızlardan birine tıklayarak bizi değerlendirin.
-        </p>
-
-        <div className="flex justify-center gap-2 mb-6" onMouseLeave={() => setHoverRating(0)}>
-          {[1, 2, 3, 4, 5].map((star) => (
-            <button
-              key={star}
-              className={`text-5xl transition-colors duration-200 ${
-                (hoverRating || rating) >= star ? 'text-yellow-400' : 'text-slate-200'
-              }`}
-              onMouseEnter={() => setHoverRating(star)}
-              onClick={() => setRating(star)}
-            >
-              ★
+    <main style={{ minHeight: '100vh', paddingTop: 110, paddingBottom: 100 }}>
+      <div className="glass-panel" style={box}>
+        <h1 style={{ color: 'var(--accent-gold, #d4af37)', fontSize: '1.8rem', marginBottom: '0.75rem' }}>{done ? t.thanks : t.title}</h1>
+        <p style={{ marginBottom: '1.25rem', lineHeight: 1.6 }}>{done ? t.saved : t.intro}</p>
+        {!done && (
+          <>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.4rem', marginBottom: '1.25rem' }}>
+              {[1, 2, 3, 4, 5].map((star) => (
+                <button key={star} type="button" aria-label={star + ' ' + t.star} aria-pressed={rating === star} onClick={() => setRating(star)}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '2.8rem', lineHeight: 1, padding: '0.2rem', color: rating >= star ? '#facc15' : '#52525b' }}>★</button>
+              ))}
+            </div>
+            <textarea rows={4} placeholder={t.note} aria-label={t.note} value={comment} onChange={(e) => setComment(e.target.value)}
+              style={{ width: '100%', padding: '0.75rem', borderRadius: 10, border: '1px solid #3f3f46', background: '#18181b', color: '#fff', marginBottom: '1rem', font: 'inherit' }} />
+            <button type="button" className="btn btn-gold" disabled={!rating || busy} onClick={submit} style={{ width: '100%', opacity: !rating || busy ? 0.5 : 1 }}>
+              {busy ? t.sending : t.send}
             </button>
-          ))}
-        </div>
-
-        {rating > 0 && rating <= 3 && (
-          <div className="mb-6 text-left transition-all duration-300 ease-in-out">
-            <label className="block text-sm font-medium text-slate-700 mb-2">
-              Sizi tam olarak memnun edemediğimiz için üzgünüz. Neyi daha iyi yapabilirdik?
-            </label>
-            <textarea
-              className="w-full border border-slate-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
-              rows="4"
-              placeholder="Görüşlerinizi bizimle paylaşın..."
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
-            ></textarea>
-          </div>
+            {failed && <p role="alert" style={{ color: '#f87171', marginTop: '0.75rem' }}>{t.error}</p>}
+          </>
         )}
-
-        {rating > 0 && (
-          <button
-            onClick={submitReview}
-            disabled={isSubmitting}
-            className="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition duration-200 disabled:opacity-70"
-          >
-            {isSubmitting ? 'Gönderiliyor...' : 'Değerlendirmeyi Gönder'}
-          </button>
-        )}
+        <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" style={googleLink}>{t.google}</a>
+        <p style={{ fontSize: '0.85rem', opacity: 0.7, marginTop: '0.5rem' }}>{t.or}</p>
       </div>
-    </div>
+    </main>
   );
 }
 
 export default function ReviewPage() {
   return (
-    <Suspense fallback={<div>Yükleniyor...</div>}>
+    <Suspense fallback={null}>
       <ReviewForm />
     </Suspense>
   );

@@ -47,7 +47,7 @@ export default async function OludenizYolYardimPage({ params }) {
           
           <div className="answer-first-block" style={{ backgroundColor: 'rgba(255, 215, 0, 0.05)', padding: '1.5rem', borderRadius: '8px', borderLeft: '4px solid var(--gold)', marginBottom: '2rem' }}>
             <p style={{ fontSize: '1.2rem', lineHeight: '1.6', margin: 0 }}>
-              <strong>Ölüdeniz, Hisarönü, Ovacık veya Kayaköy'de yolda mı kaldınız?</strong> Endişelenmeyin. Sadece WhatsApp üzerinden konumunuzu gönderin, sıfır hasar riski taşıyan özel kameralı çekicilerimiz ile 15-20 dakika içinde yanınızda olalım.
+              <strong>Ölüdeniz, Hisarönü, Ovacık veya Kayaköy'de yolda mı kaldınız?</strong> Endişelenmeyin. Sadece WhatsApp üzerinden konumunuzu gönderin, çekicimiz yola çıksın; tahmini varış süresini mesafe ve trafiğe göre telefonda söyleyelim.
             </p>
           </div>
 
@@ -57,8 +57,8 @@ export default async function OludenizYolYardimPage({ params }) {
 
           <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Neden Bizi Seçmelisiniz?</h2>
           <ul style={{ listStyleType: 'disc', marginLeft: '2rem', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
-            <li><strong>Hızlı Yanıt:</strong> Ölüdeniz ve çevresine maksimum 20-30 dakika içinde ulaşım.</li>
-            <li><strong>Sıfır Hasar Garantisi:</strong> Premium araçlara özel "kaldırma/yükleme" sistemi ile aracınız çizilmeden çekilir.</li>
+            <li><strong>Net Bilgi:</strong> Tahmini varış süresini aradığınızda söylüyoruz.</li>
+            <li><strong>Özenli Yükleme:</strong> Aracın modeline göre yükleme yöntemini planlıyoruz.</li>
             <li><strong>Şeffaf Fiyat:</strong> Yabancı turistlere veya acil durumlara özel fahiş fiyat uygulanmaz. (No Tourist Traps)</li>
             <li><strong>Güvenli Park:</strong> Aracınız 7/24 güvenlik kameralarıyla izlenen servis alanımıza alınır.</li>
           </ul>
