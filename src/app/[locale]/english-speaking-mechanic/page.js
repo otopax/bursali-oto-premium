@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
   };
 
   const descriptions = {
-    tr: 'Fethiye bölgesinde yabancı misafirlerimiz ve turistler için İngilizce konuşan uzman ekibimizle premium garantili oto servis.',
+    tr: 'Fethiye bölgesinde yabancı misafirlerimiz ve turistler için İngilizce konuşan ekibimizle oto servis.',
     en: 'Looking for an English-speaking auto mechanic in Fethiye? Premium car repair, 24/7 towing, and transparent pricing for tourists & expats.',
     ru: 'Англоговорящий автомеханик в Фетхие. Премиальный автосервис для туристов и экспатов с гарантией.',
     uk: 'Англомовний автомеханік у Фетхіє. Преміальний автосервіс для туристів та експатів з гарантією.',

@@ -73,7 +73,7 @@ export default async function ServiceSeoPage({ params }) {
             <li>Bilgisayarlı Şanzıman Beyni (TCM) Testi</li>
             <li>Orijinal Vana Gövdesi (Valve Body) Onarımı</li>
             <li>Tork Konvertör Revizyonu ve Balans Ayarı</li>
-            <li>Garantili Montaj ve Uzun Yol Testi</li>
+            <li>Montaj ve Uzun Yol Testi</li>
           </ul>
         </div>
       </section>

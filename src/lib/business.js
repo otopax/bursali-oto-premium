@@ -5,7 +5,7 @@
 export const businessData = {
   name: "Bursalı Oto Servis Fethiye | Premium Araç ve Motor Uzmanı",
   alternateName: "Bursalı Oto Servis",
-  description: "Fethiye premium oto servis. PIWIS ve ODIS ile garantili BMW, Mercedes, Porsche tamiri. 7/24 VIP yol yardım ve orijinal yedek parça güvencesi.",
+  description: "Fethiye premium oto servis. PIWIS ve ODIS ile BMW, Mercedes, Porsche tamiri. 7/24 yol yardımı ve yazılı teklif.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bursaliotoservis.com'),
   logo: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bursaliotoservis.com'}/bg.png`,
   image: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bursaliotoservis.com'}/bg.png`,
@@ -55,7 +55,7 @@ export const businessData = {
     },
     {
       name: "Otomatik Şanzıman Tamiri ve Revizyonu",
-      description: "DSG, ZF ve Aisin şanzımanlarda garantili tamir."
+      description: "DSG, ZF ve Aisin şanzımanlarda tamir."
     },
     {
       name: "Porsche, Mercedes, BMW, Audi Özel Servis",
@@ -63,7 +63,7 @@ export const businessData = {
     },
     {
       name: "Motor Arızası Teşhisi ve Revizyonu",
-      description: "Orijinal yedek parça ile garantili motor yenileme."
+      description: "Orijinal veya orijinale yakın parça ile motor yenileme."
     },
     {
       name: "Klima Bakımı ve Gaz Dolumu",
@@ -94,7 +94,7 @@ export const businessData = {
     },
     {
       question: "Otomatik şanzıman tamiri yapıyor musunuz?",
-      answer: "Kesinlikle. DSG, S-Tronic, PDK ve ZF şanzımanların mekatronik kart tamiri, kavrama (debriyaj) değişimi ve tam revizyon işlemlerini servisimizde garantili olarak gerçekleştiriyoruz."
+      answer: "Kesinlikle. DSG, S-Tronic, PDK ve ZF şanzımanların mekatronik kart tamiri, kavrama (debriyaj) değişimi ve tam revizyon işlemlerini servisimizde gerçekleştiriyoruz."
     },
     {
       question: "Do you have English speaking staff? Do you help tourists?",

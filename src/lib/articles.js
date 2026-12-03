@@ -69,7 +69,7 @@ export const articles = [
     id: 4,
     slug: 'vw-touareg-25-tdi-motor-revizyonu',
     title: 'VW Touareg 2.5 TDI Motor Arıza Teşhisi ve Komple Revizyon',
-    excerpt: 'Volkswagen Touareg 2.5 TDI (R5) motorlarında görülen kronik turbo arızası, su eksiltme ve eksantrik aşınması sorunlarının garantili komple motor revizyonu.',
+    excerpt: 'Volkswagen Touareg 2.5 TDI (R5) motorlarında görülen kronik turbo arızası, su eksiltme ve eksantrik aşınması sorunlarının komple motor revizyonu.',
     content: `
       <h2>VW Touareg 2.5 TDI R5 Motorların Kronik Sorunları Nelerdir?</h2>
       <img src="/arac-katalogu/touareg/touareg-1.png" alt="VW Touareg 2.5 TDI Motor" style="width: 100%; border-radius: 12px; margin: 1.5rem 0;" />

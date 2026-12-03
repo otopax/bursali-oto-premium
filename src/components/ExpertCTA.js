@@ -67,7 +67,7 @@ export default function ExpertCTA({ brand, reviewCount }) {
             Uzmanından Destek Alın
           </h3>
           <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem', fontSize: '1.05rem', lineHeight: '1.6', maxWidth: '800px' }}>
-            20 yıllık Alman otomobilleri tecrübemiz ve orijinal arıza tespit cihazlarımızla {brand ? brand + ' ' : ''}aracınızın sorununu Fethiye'deki profesyonel servisimizde garantili olarak çözüyoruz.
+            20 yıllık Alman otomobilleri tecrübemiz ve marka arıza tespit cihazlarımızla {brand ? brand + ' ' : ''}aracınızın sorununu Fethiye'deki profesyonel servisimizde çözüyoruz.
           </p>
           
           <div style={{ 
@@ -77,7 +77,7 @@ export default function ExpertCTA({ brand, reviewCount }) {
             marginBottom: '2rem' 
           }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.95rem', color: '#d1d5db', fontWeight: '500' }}>
-              <FaCheckCircle color="var(--accent-gold)" size={16} /> Garantili Onarım
+              <FaCheckCircle color="var(--accent-gold)" size={16} /> Yazılı Teklif
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.95rem', color: '#d1d5db', fontWeight: '500' }}>
               <FaCheckCircle color="var(--accent-gold)" size={16} /> Orijinal Teşhis (Xentry/ISTA/PIWIS)

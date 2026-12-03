@@ -4,7 +4,9 @@ import Image from 'next/image';
 
 export default function BrandLogo({ brand }) {
   const [error, setError] = useState(false);
-  const domain = (brand?.slug || '').replace('-benz', '') + '.com';
+  // Google favicon servisi bazı alan adlarında küre simgesi döndürüyor
+  const DOMAIN_OVERRIDES = { bmw: 'bmw.de', 'land-rover': 'landrover.com' };
+  const domain = DOMAIN_OVERRIDES[brand?.slug] || (brand?.slug || '').replace('-benz', '') + '.com';
 
   if (error) {
     return (

@@ -35,7 +35,7 @@ export async function POST(req) {
     Kurallar:
     1. Metin çok uzun olmasın (max 3-4 paragraf).
     2. Müşteri adını (Gizlilik gereği) KULLANMA.
-    3. Fethiye, premium servis, orijinal cihaz, garantili onarım vurguları yap.
+    3. Fethiye, marka cihazıyla teşhis ve yazılı teklif vurguları yap. Garanti, orijinal parça, yetkili servis veya premium üstünlük iddiası yazma.
     4. Emojiler kullan.
     5. Gönderinin sonuna alakalı hashtagler ekle (Örn: #FethiyeBMWServisi #FethiyeOtoTamir #AudiQ5 vs.)
     6. Sondaki iletişim bilgisi olarak şu formatı kullan: 📍 Yeni Sanayi Sitesi, Fethiye 📞 0554 881 20 21

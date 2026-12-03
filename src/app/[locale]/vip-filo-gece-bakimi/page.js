@@ -52,7 +52,7 @@ export default function VipFleetPage() {
               <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Ticari Filolara Özel Hizmetlerimiz</h2>
               <ul style={{ listStyleType: 'disc', marginLeft: '2rem', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
                 <li><strong>Gece Vardiyası Bakımı:</strong> Araçlarınız gündüz para kazansın, gece biz bakımını yapalım.</li>
-                <li><strong>DPF ve Partikül Filtre Temizliği:</strong> Sürekli klima açık rölantide bekleyen VIP araçların en büyük sorunu olan DPF tıkanıklıklarını garantili çözüyoruz.</li>
+                <li><strong>DPF ve Partikül Filtre Temizliği:</strong> Sürekli klima açık rölantide bekleyen VIP araçların en büyük sorunu olan DPF tıkanıklıklarını çözüyoruz.</li>
                 <li><strong>Şanzıman ve Yürüyen Aksam:</strong> Yüksek kilometre yapan ticari araçların ağır mekanik revizyonları (Baskı balata, kavrama, volant değişimi).</li>
                 <li><strong>Periyodik Bakım:</strong> Orijinal veya kaliteli yan sanayi (OEM) filtre ve onaylı yağlar ile uzun ömürlü motor bakımı.</li>
               </ul>

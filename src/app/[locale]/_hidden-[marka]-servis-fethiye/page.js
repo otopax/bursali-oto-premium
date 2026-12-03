@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
     locale,
     path: `/${marka}-servis-fethiye`,
     title: `Fethiye ${capitalizedMarka} Servis | Uzman Bakım & Orijinal Tamir`,
-    description: `Fethiye ve bölgesinde ${capitalizedMarka} aracınız için garantili bakım, şanzıman tamiri ve orijinal diagnostik arıza tespiti.`,
+    description: `Fethiye ve bölgesinde ${capitalizedMarka} aracınız için bakım, şanzıman tamiri ve marka cihazlarıyla arıza tespiti.`,
   });
 }
 
@@ -76,7 +76,7 @@ export default async function BrandServicePage({ params }) {
           </h1>
           <p className="text-xl text-[var(--text-muted)] max-w-3xl mx-auto leading-relaxed">
             {capitalizedMarka} aracınızın sahip olduğu üst düzey mühendisliği anlayan, fabrika standartlarında 
-            bilgisayarlı orijinal arıza tespiti ve garantili onarım yapan Fethiye'deki tek adres.
+            bilgisayarlı arıza tespiti ve onarım yapan Fethiye'deki tek adres.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <a href={`/${locale}/sanal-usta`} className="btn btn-gold text-lg py-3 px-8">
