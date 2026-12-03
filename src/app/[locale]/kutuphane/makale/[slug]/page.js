@@ -121,6 +121,7 @@ export default async function ArticlePage({ params }) {
           </h1>
 
           {/* Metadata Grid */}
+          {(riskLevel || estimatedTime || estimatedCost || potentialCauses) && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 bg-white/5 border border-white/10 rounded-2xl">
             {riskLevel && (
               <div>
@@ -149,6 +150,7 @@ export default async function ArticlePage({ params }) {
               </div>
             )}
           </div>
+          )}
         </header>
 
         {/* MDX Content */}
