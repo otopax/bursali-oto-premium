@@ -21,7 +21,7 @@ Yazılımsal olarak; sistem güncellemelerindeki aksaklıklar veya yazılımın 
 
 ## Çözüm ve Onarım Süreci
 
-MMI ünitesinin tamiri, uzmanlık ve ileri düzey elektronik laboratuvar ekipmanları gerektiren bir süreçtir. İlk aşamada, ODIS veya VCDS gibi orijinal diyagnostik cihazlarıyla arızanın yazılımsal mı yoksa donanımsal mı olduğu teşhis edilir. Eğer sorun sadece yazılımın çökmesiyse, özel boot modları üzerinden üniteye yeniden yazılım yüklemesi (flashing) yapılarak sistem kurtarılabilir.
+MMI ünitesinin tamiri, uzmanlık ve ileri düzey elektronik laboratuvar ekipmanları gerektiren bir süreçtir. İlk aşamada, ODIS veya VCDS gibi marka cihazlarıyla arızanın yazılımsal mı yoksa donanımsal mı olduğu teşhis edilir. Eğer sorun sadece yazılımın çökmesiyse, özel boot modları üzerinden üniteye yeniden yazılım yüklemesi (flashing) yapılarak sistem kurtarılabilir.
 
 Ancak sorun donanımsalsa (ki genellikle böyledir), torpido gözündeki MMI ünitesi özel aparatlarla sökülür. Ünitenin anakartı mikroskop altında incelenir. EMMC bellek arızalıysa, içerisindeki hayati veriler (aracın şasi numarası, bileşen koruması vb.) gelişmiş programlayıcılar ile okunarak yeni ve yüksek kaliteli bir bellek çipine aktarılır. Eğer işlemci lehimlerinde sorun varsa, BGA Rework istasyonunda reballing (yeniden lehim toplama ve dizme) işlemi uygulanır. Anakartın onarımı mümkün değilse, çıkma veya sıfır bir MIB ünitesi takılır; ancak bu durumda hırsızlığı önleme amacıyla devreye giren "Bileşen Koruması" (Component Protection) özelliğinin ODIS online bağlantısı ile yetkili sunucular üzerinden kaldırılması ve aracın donanımına göre yeniden kodlanması şarttır.
 

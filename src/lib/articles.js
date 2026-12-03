@@ -3,7 +3,7 @@ export const articles = [
     id: 1,
     slug: 'bmw-f30-tahrik-uyarisi-cozumu',
     title: 'BMW F30 Tahrik Uyarısı: Neden Olur ve Nasıl Çözülür?',
-    excerpt: 'BMW F30 kasa kodlu araçlarda sıkça karşılaşılan "Tahrik" (Drivetrain) uyarısının kronik sebepleri ve orijinal diagnostic cihazlarıyla kalıcı onarım yöntemleri.',
+    excerpt: 'BMW F30 kasa kodlu araçlarda sıkça karşılaşılan "Tahrik" (Drivetrain) uyarısının kronik sebepleri ve marka cihazlarıyla onarım yöntemleri.',
     content: `
       <h2>BMW F30 Tahrik Uyarısı Nedir?</h2>
       <p>BMW F30 kasa araçlarda ekranda aniden beliren "Tahrik (Drivetrain): Tam motor gücü yok" uyarısı, aracın kendini korumaya aldığı anlamına gelir. Araç çekişten düşer, gaz yemez ve turbo devreden çıkabilir.</p>
@@ -26,11 +26,11 @@ export const articles = [
   {
     id: 2,
     slug: 'porsche-pdk-sanziman-vuruntu-tamiri',
-    title: 'Porsche PDK Şanzıman Vuruntusu Kesin Çözümü',
+    title: 'Porsche PDK Şanzıman Vuruntusu: Nedenleri ve Çözümü',
     excerpt: 'Porsche Panamera, Macan ve Cayenne modellerinde görülen PDK şanzıman vites geçiş vuruntularının mekatronik ve yazılımsal tamir süreci.',
     content: `
       <h2>PDK Şanzıman Vuruntusu Neden Başlar?</h2>
-      <p>Porsche'nin ünlü çift kavramalı PDK şanzımanı, dünyadaki en hızlı ve en sağlam şanzımanlardan biridir. Ancak özellikle 100.000 km sonrasında, vites geçişlerinde (özellikle 1'den 2'ye geçerken veya durmaya yakınken) vuruntu ve sarsıntı hissi başlayabilir.</p>
+      <p>Porsche'nin ünlü çift kavramalı PDK şanzımanı, hızlı ve dayanıklı bilinen şanzımanlardan biridir. Ancak özellikle 100.000 km sonrasında, vites geçişlerinde (özellikle 1'den 2'ye geçerken veya durmaya yakınken) vuruntu ve sarsıntı hissi başlayabilir.</p>
 
       <h2>Olası Sebepler</h2>
       <ul>
@@ -39,8 +39,8 @@ export const articles = [
         <li><strong>Yazılımsal Kalibrasyon (Adaptasyon) Kaybı:</strong> Kavrama noktalarının zamanla aşınarak elektronik hafızadan sapması.</li>
       </ul>
 
-      <h2>Klinik Hassasiyetinde Onarım (PIWIS Kullanımı)</h2>
-      <p>Bursalı Oto Servis olarak Porsche araçlara özel <strong>PIWIS orijinal diagnostic bilgisayarı</strong> kullanmaktayız. Vuruntu şikayetiyle gelen aracınızda öncelikle PIWIS ile PDK adaptasyon testlerini yapıyoruz. Sorun sadece yazılımsal ise kalibrasyon ile çözüyoruz. Eğer mekatronik arızası ise, şanzımanı tamamen değiştirmek gibi astronomik maliyetler yerine, sadece arızalı valf grubunu orijinal yedek parça ile revize ediyoruz.</p>
+      <h2>Titiz Onarım (PIWIS Kullanımı)</h2>
+      <p>Bursalı Oto Servis olarak Porsche araçlara özel <strong>PIWIS marka cihazı</strong> kullanmaktayız. Vuruntu şikayetiyle gelen aracınızda öncelikle PIWIS ile PDK adaptasyon testlerini yapıyoruz. Sorun sadece yazılımsal ise kalibrasyon ile çözüyoruz. Eğer mekatronik arızası ise, şanzımanı tamamen değiştirmek gibi astronomik maliyetler yerine, sadece arızalı valf grubunu orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parça ile revize ediyoruz.</p>
     `,
     date: '2026-06-26',
     category: 'Porsche',
@@ -58,8 +58,8 @@ export const articles = [
       <h2>Neden AdBlue Sistemini İptal Ettirmemelisiniz?</h2>
       <p>Piyasada birçok servis, sorunu çözmek yerine aracın beynine (ECU) müdahale ederek AdBlue sistemini yazılım ile tamamen iptal etmektedir. <strong>Bu işlem aracınızın motor haritasını bozar, DPF (Dizel Partikül Filtresi) tıkanıklığına yol açar ve aracınızın muayeneden kalmasına sebep olur. Premium bir araca yazılım korsanlığı yapmak, uzun vadede çok daha büyük motor arızalarına kapı aralar.</strong></p>
 
-      <h2>Orijinal ve Kalıcı Çözüm</h2>
-      <p>Bursalı Oto Servis'te AdBlue sistemini iptal etmiyoruz, tamir ediyoruz! Orijinal cihazlarımızla sorunun Nox sensöründen mi, AdBlue pompasından mı yoksa sadece enjektör tıkanıklığından mı kaynaklandığını tespit ediyoruz. Sadece arızalı bileşeni (genellikle Nox sensörü veya ısıtıcı) orijinal parçayla değiştirerek, aracınızın orijinalliğini ve motor ömrünü koruyoruz.</p>
+      <h2>Çözüm</h2>
+      <p>Bursalı Oto Servis'te AdBlue sistemini iptal etmiyoruz, tamir ediyoruz! Marka cihazlarımızla sorunun Nox sensöründen mi, AdBlue pompasından mı yoksa sadece enjektör tıkanıklığından mı kaynaklandığını tespit ediyoruz. Sadece arızalı bileşeni (genellikle Nox sensörü veya ısıtıcı) orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parçayla değiştirerek, aracınızın orijinalliğini ve motor ömrünü koruyoruz.</p>
     `,
     date: '2026-06-27',
     category: 'Mercedes',
@@ -88,7 +88,7 @@ export const articles = [
         <img src="/arac-katalogu/touareg/touareg-4.png" alt="VW Touareg Turbo Revizyonu" style="width: 100%; border-radius: 12px;" />
         <img src="/arac-katalogu/touareg/touareg-5.png" alt="VW Touareg Şanzıman İndirme" style="width: 100%; border-radius: 12px;" />
       </div>
-      <p>Fotoğraflarda da görebileceğiniz üzere, ağır hasar almış veya yatak sarmış Touareg motorlarını <strong>komple şanzıman ile birlikte indirerek</strong> klinik bir ortamda dağıtıyoruz. VAG grubu (Volkswagen/Audi) araçlar için özel olan <strong>ODIS diagnostik yazılımı</strong> ve orijinal sente/dişli kilitleme aparatları kullanılarak motoru sıfırdan topluyoruz. Piston, segman, eksantrik ve turbo revizyonlarında yalnızca OEM (Orijinal) parçalar kullanarak aracınıza ikinci bir hayat veriyoruz.</p>
+      <p>Fotoğraflarda da görebileceğiniz üzere, ağır hasar almış veya yatak sarmış Touareg motorlarını <strong>komple şanzıman ile birlikte indirerek</strong> temiz bir ortamda dağıtıyoruz. VAG grubu (Volkswagen/Audi) araçlar için özel olan <strong>ODIS diagnostik yazılımı</strong> ve özel sente/dişli kilitleme aparatları kullanılarak motoru sıfırdan topluyoruz. Piston, segman, eksantrik ve turbo revizyonlarında yalnızca orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parçalar kullanarak aracınıza ikinci bir hayat veriyoruz.</p>
     `,
     date: '2026-06-27',
     category: 'Volkswagen',

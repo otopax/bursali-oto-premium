@@ -17,12 +17,14 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function AracimDashboard() {
+export default async function AracimDashboard({ params }) {
+  const { locale } = await params;
+  const loginPath = `/${locale}/login?callbackUrl=/${locale}/aracim`;
   const session = await auth();
 
   if (!session || !can(session?.user, 'Vehicle.Read')) {
     // Redirect to login if not authenticated or not authorized
-    redirect("/api/auth/signin");
+    redirect(loginPath);
   }
 
   // Fetch user data and their vehicles
@@ -39,7 +41,7 @@ export default async function AracimDashboard() {
   });
 
   if (!customer) {
-    redirect("/api/auth/signin");
+    redirect(loginPath);
   }
 
   return (
