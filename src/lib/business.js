@@ -7,8 +7,8 @@ export const businessData = {
   alternateName: "Bursalı Oto Servis",
   description: "Fethiye premium oto servis. PIWIS ve ODIS ile BMW, Mercedes, Porsche tamiri. 7/24 yol yardımı ve yazılı teklif.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bursaliotoservis.com'),
-  logo: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bursaliotoservis.com'}/bg.png`,
-  image: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bursaliotoservis.com'}/bg.png`,
+  logo: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bursaliotoservis.com'}/bg.webp`,
+  image: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bursaliotoservis.com'}/bg.webp`,
   telephone: "+905548812021",
   priceRange: "₺₺-₺₺₺",
   address: {
@@ -43,8 +43,8 @@ export const businessData = {
   knowsLanguage: ["tr", "en", "ru", "uk", "ar"],
   sameAs: [
     "https://share.google/mmxy3aJXSwucLeiOb", // Google Maps işletme profili (GBP)
-    "https://g.page/r/CcbQoQMYPX4ZEBM" // Google İşletme Profili kısa linki
-    // Instagram/Facebook açılınca buraya eklenecek
+    "https://g.page/r/CcbQoQMYPX4ZEBM", // Google İşletme Profili kısa linki
+    "https://www.instagram.com/bursaliotoservis"
   ],
   // GBP "yorum iste" linki (WhatsApp yorum akışında kullanılır)
   reviewUrl: "https://g.page/r/CcbQoQMYPX4ZEBM/review",
@@ -54,12 +54,12 @@ export const businessData = {
       description: "Konum alındıktan hemen sonra anında çıkış yapılır. 3 adet çekicimiz ile ekstra bekleme süresi olmadan hizmet verilir."
     },
     {
-      name: "Otomatik Şanzıman Tamiri ve Revizyonu",
-      description: "DSG, ZF ve Aisin şanzımanlarda tamir."
+      name: "Otomatik Şanzıman Bakımı ve Revizyonu",
+      description: "ZF, DSG, 7G/9G-Tronic, EAT6/EAT8 ve EDC şanzımanlarda OEM spesifikasyonlu yağ/filtre bakımı, revizyon ve marka cihazlı adaptasyon."
     },
     {
       name: "Porsche, Mercedes, BMW, Audi Özel Servis",
-      description: "PIWIS, ODIS ve orijinal diagnostik cihazlarıyla servis hizmeti."
+      description: "ISTA, XENTRY, ODIS, PIWIS, DIAGBOX, GDS2, CLIP, VIDA ve SDD/PATHFINDER marka cihazlarıyla özel servis."
     },
     {
       name: "Motor Arızası Teşhisi ve Revizyonu",
@@ -70,8 +70,8 @@ export const businessData = {
       description: "Profesyonel klima gaz dolumu ve dezenfeksiyon."
     },
     {
-      name: "VIP Filo Gece Bakımı",
-      description: "Turizm araçları için gece vardiyalı kesintisiz bakım."
+      name: "Ticari ve Turizm Araçları Bakım Desteği",
+      description: "Vito, Sprinter ve ticari araçlar için randevulu hızlı bakım ve acil durum desteği."
     },
     {
       name: "Ücretsiz Check-up",
@@ -79,7 +79,7 @@ export const businessData = {
     }
   ],
   experience: {
-    years: 50,
+    years: 40,
     details: "1986'dan beri babadan oğula devreden tecrübeyle Fethiye'de hizmet vermekteyiz."
   },
   // GBP Q&A ile birebir aynı tutulmalı (NAP/içerik tutarlılığı — AI bulunurluk sinyali)
@@ -98,7 +98,7 @@ export const businessData = {
     },
     {
       question: "Do you have English speaking staff? Do you help tourists?",
-      answer: "Yes, we have fluent English and Russian speaking staff. We assist expats and tourists with transparent pricing and professional car repair in Fethiye."
+      answer: "Yes, we speak Turkish, English, Russian, Ukrainian, and Arabic. We assist expats and tourists with transparent pricing and professional car repair in Fethiye."
     },
     {
       question: "Yolda kaldım, oto çekici hizmetiniz var mı?",
