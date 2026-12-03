@@ -76,7 +76,7 @@ export default async function BrandServicePage({ params }) {
           </h1>
           <p className="text-xl text-[var(--text-muted)] max-w-3xl mx-auto leading-relaxed">
             {capitalizedMarka} aracınızın sahip olduğu üst düzey mühendisliği anlayan, fabrika standartlarında 
-            bilgisayarlı arıza tespiti ve onarım yapan Fethiye'deki tek adres.
+            bilgisayarlı arıza tespiti ve onarım yapan Fethiye'deki servis.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <a href={`/${locale}/sanal-usta`} className="btn btn-gold text-lg py-3 px-8">
