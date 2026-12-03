@@ -71,7 +71,7 @@ export default async function BrandLibraryPage({ params }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {models.map((model) => (
                 <Link
-                  href={`/${locale}/kutuphane/${marka}/${encodeURIComponent(model.name.toLowerCase().replace(/\s+/g, '-'))}`}
+                  href={`/${locale}/kutuphane/${marka}/${vtSlug(model.name)}`}
                   key={model.modelGroupId}
                   className="group flex flex-col p-5 bg-white/5 border border-white/10 rounded-xl hover:bg-accent-gold/10 hover:border-accent-gold/30 transition-all duration-300"
                 >
