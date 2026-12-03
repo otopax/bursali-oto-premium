@@ -47,8 +47,9 @@ const privilegedPrefixes = [
 ];
 
 export async function middleware(request) {
-  const reqHost = (request.headers.get('host') || '').toLowerCase();
-  if (reqHost.endsWith('.up.railway.app') && !request.nextUrl.pathname.startsWith('/api/health')) {
+  const effectiveHost = (request.headers.get('x-forwarded-host') || request.headers.get('host') || '').split(',')[0].trim().toLowerCase();
+  const isDirectRailway = !request.headers.get('cf-ray') && effectiveHost.endsWith('.up.railway.app');
+  if (isDirectRailway && !request.nextUrl.pathname.startsWith('/api/health')) {
     if (!request.nextUrl.pathname.startsWith('/api/')) {
       const targetUrl = new URL(`https://www.bursaliotoservis.com${request.nextUrl.pathname}${request.nextUrl.search}`);
       const redirectRes = NextResponse.redirect(targetUrl, 301);
@@ -346,7 +347,7 @@ export async function middleware(request) {
     } else {
       response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600');
     }
-    if (reqHost.endsWith('.up.railway.app')) {
+    if (isDirectRailway) {
       response.headers.set('X-Robots-Tag', 'noindex, nofollow');
     }
     response.headers.set('x-correlation-id', correlationId);
