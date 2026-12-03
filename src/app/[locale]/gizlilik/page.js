@@ -28,12 +28,12 @@ export default async function GizlilikPage({ params }) {
   return (
     <main className="container" style={{ maxWidth: '820px', padding: '2.5rem 1.25rem', lineHeight: 1.7 }}>
       <h1 style={{ marginBottom: '1rem' }}>{h1Titles[locale] || h1Titles.tr}</h1>
-      <p style={{ opacity: 0.7, fontSize: '0.9rem' }}>Son güncelleme: [TARİH]</p>
+      <p style={{ opacity: 0.7, fontSize: '0.9rem' }}>Son güncelleme: 2026</p>
 
       <h2>1. Veri Sorumlusu</h2>
       <p>
-        [TİCARİ UNVAN] ("Bursalı Oto Servis"), [ADRES] adresinde faaliyet gösterir.
-        İletişim: [E-POSTA] · [TELEFON] · KEP: [KEP ADRESİ].
+        Bursalı Oto Servis, Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2, 48300 Fethiye / Muğla adresinde faaliyet gösterir.
+        İletişim: +90 554 881 20 21 · 0252 614 15 86.
       </p>
 
       <h2>2. Toplanan Veriler</h2>
@@ -65,8 +65,7 @@ export default async function GizlilikPage({ params }) {
 
       <h2>5. Saklama Süresi</h2>
       <p>
-        Kişisel veriler, ilgili mevzuatın öngördüğü süreler (örn. ticari ve vergi
-        mevzuatı gereği [X] yıl) boyunca saklanır; amaç ortadan kalktığında silinir
+        Kişisel veriler, ilgili mevzuatın öngördüğü süreler (TTK ve VUK kapsamındaki ticari ve fatura kayıtları için 10 yıl) boyunca saklanır; amaç ortadan kalktığında silinir
         veya anonimleştirilir.
       </p>
 

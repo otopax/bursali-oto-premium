@@ -16,10 +16,8 @@ export async function generateMetadata({ params }) {
 
 export default async function VeriSilmeTalebiPage({ params }) {
   const { locale } = await params;
-  const basvuruMail = '[KVKK_BASVURU_EPOSTA]'; // örn. kvkk@bursaliotoservis.com
-  const konu = encodeURIComponent('KVKK Veri Silme / Başvuru Talebi');
-  const govde = encodeURIComponent(
-    'Ad-Soyad:\nTelefon:\nAraç Plakası:\nTalebiniz (erişim / düzeltme / silme):\n'
+  const waMesaj = encodeURIComponent(
+    'KVKK Veri Silme / Başvuru Talebi\nAd-Soyad:\nTelefon:\nAraç Plakası:\nTalebiniz (erişim / düzeltme / silme):'
   );
 
   const h1Titles = {
@@ -48,9 +46,11 @@ export default async function VeriSilmeTalebiPage({ params }) {
         <li>Talebiniz: erişim / düzeltme / silme / işlemeye itiraz</li>
       </ul>
 
-      <p style={{ marginTop: '1.5rem' }}>
+      <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1.5rem' }}>
         <a
-          href={`mailto:${basvuruMail}?subject=${konu}&body=${govde}`}
+          href={`https://wa.me/905548812021?text=${waMesaj}`}
+          target="_blank"
+          rel="noopener noreferrer"
           style={{
             display: 'inline-block',
             padding: '0.7rem 1.3rem',
@@ -61,13 +61,27 @@ export default async function VeriSilmeTalebiPage({ params }) {
             textDecoration: 'none',
           }}
         >
-          E-posta ile Başvur
+          WhatsApp ile KVKK Başvurusu Yap
         </a>
-      </p>
+        <a
+          href="tel:+905548812021"
+          style={{
+            display: 'inline-block',
+            padding: '0.7rem 1.3rem',
+            borderRadius: '9px',
+            fontWeight: 600,
+            border: '1px solid #d4af37',
+            color: '#d4af37',
+            textDecoration: 'none',
+          }}
+        >
+          Telefon: +90 554 881 20 21
+        </a>
+      </div>
 
       <p style={{ marginTop: '1.5rem', opacity: 0.8, fontSize: '0.9rem' }}>
-        Alternatif olarak başvurunuzu [ADRES] adresine yazılı olarak veya [KEP ADRESİ]
-        KEP adresine iletebilirsiniz. Ayrıntılar için{' '}
+        Alternatif olarak başvurunuzu Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2, 48300 Fethiye / Muğla
+        adresimize şahsen veya yazılı olarak iletebilirsiniz. Ayrıntılar için{' '}
         <a href={`/${locale}/kvkk`} style={{ color: '#d4af37', textDecoration: 'underline' }}>
           KVKK Aydınlatma Metni
         </a>

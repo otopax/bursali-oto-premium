@@ -38,7 +38,7 @@ export default async function ModelPage({ params }) {
           {brandName} {modelName}
         </h1>
         <p style={{ fontSize: '1.2rem', color: '#94a3b8', maxWidth: '800px', margin: '0 auto' }}>
-          Araç elektroniği şemaları ve yetkili servis tamir kılavuzları.
+          Araç elektroniği şemaları ve teknik tamir kılavuzları.
         </p>
       </div>
 

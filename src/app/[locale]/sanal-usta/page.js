@@ -9,26 +9,18 @@ import { useParams } from 'next/navigation';
 // Marka → yaygın modeller (otomatik öneri / datalist için)
 const BRAND_MODELS = {
   'BMW': ['1 Serisi','2 Serisi','3 Serisi','4 Serisi','5 Serisi','6 Serisi','7 Serisi','X1','X3','X4','X5','X6','E90','F30','G20','G30'],
-  'Mercedes-Benz': ['A Serisi','B Serisi','C Serisi','E Serisi','S Serisi','CLA','GLA','GLB','GLC','GLE','Vito','Sprinter','W204','W205','W212','W213'],
+  'Mercedes-Benz': ['A Serisi','B Serisi','C Serisi','E Serisi','S Serisi','CLA','GLA','GLB','GLC','GLE','W204','W205','W212','W213'],
   'Audi': ['A1','A3','A4','A5','A6','A7','A8','Q2','Q3','Q5','Q7','Q8','TT'],
-  'Volkswagen': ['Polo','Golf','Passat','Jetta','Tiguan','Touareg','Caddy','Transporter','Arteon','T-Roc'],
+  'Volkswagen': ['Polo','Golf','Passat','Jetta','Tiguan','Touareg','Arteon','T-Roc'],
   'Porsche': ['911','Cayenne','Macan','Panamera','Cayman','Boxster','Taycan'],
   'Volvo': ['S60','S90','V40','V60','XC40','XC60','XC90'],
-  'Ford': ['Fiesta','Focus','Mondeo','Kuga','Puma','Transit','Ranger','Tourneo'],
-  'Renault': ['Clio','Megane','Symbol','Talisman','Captur','Kadjar','Fluence','Taliant'],
-  'Fiat': ['Egea','Panda','500','Doblo','Linea','Punto','Fiorino'],
+  'Land Rover': ['Range Rover','Range Rover Sport','Velar','Evoque','Discovery','Defender'],
+  'Renault': ['Clio','Megane','Talisman','Captur','Kadjar','Austral'],
   'Opel': ['Corsa','Astra','Insignia','Mokka','Grandland','Crossland'],
-  'Peugeot': ['208','301','308','2008','3008','5008','Partner','Rifter'],
-  'Citroen': ['C3','C4','C5','Berlingo','C-Elysee'],
-  'Toyota': ['Corolla','Yaris','C-HR','RAV4','Auris','Hilux','Camry'],
-  'Honda': ['Civic','Jazz','CR-V','City','HR-V'],
-  'Hyundai': ['i10','i20','i30','Tucson','Accent','Elantra','Bayon'],
+  'Peugeot': ['208','308','2008','3008','5008','408'],
+  'Citroen': ['C3','C4','C5 Aircross'],
   'Skoda': ['Fabia','Octavia','Superb','Kodiaq','Scala','Kamiq'],
   'Seat': ['Ibiza','Leon','Arona','Ateca'],
-  'Nissan': ['Micra','Qashqai','Juke','X-Trail'],
-  'Dacia': ['Sandero','Duster','Logan','Lodgy','Jogger'],
-  'Kia': ['Rio','Ceed','Sportage','Stonic','Picanto'],
-  'Volkswagen Ticari': ['Transporter','Caddy','Crafter','Amarok'],
 };
 const CAR_BRANDS = Object.keys(BRAND_MODELS);
 

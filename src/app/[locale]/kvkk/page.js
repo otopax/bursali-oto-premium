@@ -32,9 +32,9 @@ export default async function KvkkPage({ params }) {
 
       <h2>1. Veri Sorumlusunun Kimliği</h2>
       <p>
-        [TİCARİ UNVAN], [ADRES] (bundan sonra "Bursalı Oto Servis"), veri sorumlusu
+        Bursalı Oto Servis (Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2, 48300 Fethiye / Muğla), veri sorumlusu
         sıfatıyla kişisel verilerinizi aşağıda açıklanan çerçevede işler.
-        İletişim: [E-POSTA] · [TELEFON] · KEP: [KEP ADRESİ].
+        İletişim: +90 554 881 20 21 · 0252 614 15 86.
       </p>
 
       <h2>2. İşlenen Kişisel Veriler</h2>
@@ -62,8 +62,10 @@ export default async function KvkkPage({ params }) {
       <h2>5. Aktarım</h2>
       <p>
         Veriler; yasal yükümlülükler kapsamında yetkili kamu kurumlarına ve hizmet
-        aldığımız tedarikçilere (barındırma, analitik: Google) mevzuata uygun şekilde
-        aktarılabilir. [Yurt dışı aktarım varsa burada belirtilmelidir.]
+        aldığımız tedarikçilere (barındırma, güvenlik/CDN ve analitik) mevzuata uygun şekilde
+        aktarılabilir. Web barındırma, güvenlik/CDN (Cloudflare) ve yalnızca açık rızanızla
+        etkinleştirilen site analitiği (Google Analytics) altyapıları kapsamında yurt dışı sunuculara
+        mevzuata uygun aktarım söz konusu olabilir.
       </p>
 
       <h2>6. Haklarınız (KVKK m.11)</h2>

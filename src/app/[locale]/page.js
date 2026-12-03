@@ -10,11 +10,134 @@ import dynamic from 'next/dynamic';
 import { arizaUrl } from '@/lib/urls';
 
 const MapFacade = dynamic(() => import('@/components/MapFacade'), { 
-  loading: () => <div style={{ height: '320px', background: '#2a2a2a', borderRadius: '16px' }}>Harita yükleniyor...</div>
+  loading: () => <div style={{ height: '320px', background: '#2a2a2a', borderRadius: '16px' }}>...</div>
 });
 const Gallery = dynamic(() => import('@/components/Gallery'), {
   loading: () => <div style={{ height: '200px' }} />
 });
+
+const HOME_EXTRA = {
+  tr: {
+    brandLine: 'Alman ve Avrupa marka araçlarda (BMW, Mercedes-Benz, Audi, Porsche, Volkswagen, Land Rover, Volvo, SEAT, Škoda, Opel, Peugeot, Citroën, Renault) marka teşhis cihazlarıyla periyodik bakım, şanzıman ve mekanik servis hizmeti sunuyoruz.',
+    addressLabel: 'Adres:',
+    hoursLabel: 'Çalışma Saatleri:',
+    btnPorsche: 'Porsche & Mercedes Özel Servis',
+    btnEnglish: 'English Speaking Mechanic',
+    btnTow: '7/24 Acil Oto Çekici',
+    btnPricing: 'Şeffaf Fiyatlandırma',
+    btnGearbox: 'Otomatik Şanzıman Tamiri',
+    faqs: [
+      {
+        q: "Fethiye'de arıza yapan aracım için nasıl çekici çağırabilirim?",
+        a: "Sadece iletişim numaramızdan veya WhatsApp üzerinden konum atmanız yeterlidir. Bünyemizdeki 3 adet çekici ile 7/24 aktif oto kurtarma desteği sağlıyor, aracınızı güvenle servisimize veya belirlediğiniz adrese ulaştırıyoruz.",
+      },
+      {
+        q: 'Parça seçimi ve fiyatlandırma nasıl ilerliyor?',
+        a: 'Motor, mekanik ve otomatik şanzıman işlemlerinde OEM spesifikasyonuna uygun veya güvenilirliği kanıtlanmış parça ve yağ seçeneklerini işlem öncesinde yazılı teklif olarak sunar, yalnızca onayınızla işe başlarız.',
+      },
+      {
+        q: 'Arıza tespiti için hangi cihazları kullanıyorsunuz?',
+        a: 'Deneme-yanılma yöntemi yerine atölyemizdeki BMW ISTA, Mercedes XENTRY, VAG ODIS, Porsche PIWIS, DIAGBOX, GDS2, CLIP, VIDA ve SDD/PATHFINDER marka cihazlarıyla önce arızayı noktasal tespit ediyoruz.',
+      },
+    ],
+  },
+  en: {
+    brandLine: 'We provide brand-diagnostic maintenance, automatic gearbox care, and mechanical repairs for BMW, Mercedes-Benz, Audi, Porsche, Volkswagen, Land Rover, Volvo, SEAT, Škoda, Opel, Peugeot, Citroën, and Renault.',
+    addressLabel: 'Address:',
+    hoursLabel: 'Working Hours:',
+    btnPorsche: 'Porsche & Mercedes Specialist',
+    btnEnglish: 'English Speaking Mechanic',
+    btnTow: '24/7 Emergency Tow Truck',
+    btnPricing: 'Transparent Pricing',
+    btnGearbox: 'Automatic Transmission Repair',
+    faqs: [
+      {
+        q: 'How can I call a tow truck if my car breaks down around Fethiye?',
+        a: 'Just call +90 554 881 20 21 or share your location pin on WhatsApp. With our own fleet of 3 recovery trucks operating 24/7, we recover your car safely across Fethiye, Göcek, Ölüdeniz, Dalaman, Kaş, and Kalkan.',
+      },
+      {
+        q: 'How do parts selection and pricing work?',
+        a: 'Before any engine, mechanical, or gearbox work starts, we diagnose the fault first and share an upfront written quote outlining OEM-spec fluid and part options. Nothing starts without your approval.',
+      },
+      {
+        q: 'Which diagnostic systems do you use in your workshop?',
+        a: 'We avoid guesswork and inspect vehicles using dedicated brand systems in our workshop: BMW ISTA, Mercedes XENTRY, VAG ODIS, Porsche PIWIS, DIAGBOX, GDS2, CLIP, VIDA, and SDD/PATHFINDER.',
+      },
+    ],
+  },
+  ru: {
+    brandLine: 'Мы выполняем диагностику, ТО, ремонт АКПП и механических узлов для BMW, Mercedes-Benz, Audi, Porsche, Volkswagen, Land Rover, Volvo, SEAT, Škoda, Opel, Peugeot, Citroën и Renault.',
+    addressLabel: 'Адрес:',
+    hoursLabel: 'Часы работы:',
+    btnPorsche: 'Сервис Porsche и Mercedes',
+    btnEnglish: 'English Speaking Mechanic',
+    btnTow: 'Эвакуатор 24/7',
+    btnPricing: 'Прозрачные цены',
+    btnGearbox: 'Ремонт АКПП',
+    faqs: [
+      {
+        q: 'Как вызвать эвакуатор при поломке в районе Фетхие?',
+        a: 'Достаточно позвонить по номеру +90 554 881 20 21 или отправить геолокацию в WhatsApp. У нас собственный парк из 3 эвакуаторов 24/7 по маршрутам Фетхие, Гёчек, Олюдениз, Даламан, Каш и Калкан.',
+      },
+      {
+        q: 'Как подбираются запчасти и согласовывается цена?',
+        a: 'Сначала проводим марочную диагностику, затем даём письменную смету с вариантами масел и запчастей по допускам OEM и приступаем к работе только после вашего подтверждения.',
+      },
+      {
+        q: 'Какое диагностическое оборудование используется в сервисе?',
+        a: 'Вместо метода проб и ошибок мы работаем с марочными системами BMW ISTA, Mercedes XENTRY, VAG ODIS, Porsche PIWIS, DIAGBOX, GDS2, CLIP, VIDA и SDD/PATHFINDER.',
+      },
+    ],
+  },
+  uk: {
+    brandLine: 'Виконуємо діагностику, планове ТО, ремонт АКПП та механічних вузлів для BMW, Mercedes-Benz, Audi, Porsche, Volkswagen, Land Rover, Volvo, SEAT, Škoda, Opel, Peugeot, Citroën і Renault.',
+    addressLabel: 'Адреса:',
+    hoursLabel: 'Години роботи:',
+    btnPorsche: 'Сервіс Porsche та Mercedes',
+    btnEnglish: 'English Speaking Mechanic',
+    btnTow: 'Евакуатор 24/7',
+    btnPricing: 'Прозорі ціни',
+    btnGearbox: 'Ремонт АКПП',
+    faqs: [
+      {
+        q: 'Як викликати евакуатор у районі Фетхіє?',
+        a: 'Зателефонуйте на +90 554 881 20 21 або надішліть геолокацію в WhatsApp. Наш власний парк із 3 евакуаторів працює 24/7 у Фетхіє, Гечеку, Олюденізі, Даламані, Каші та Калкані.',
+      },
+      {
+        q: 'Як відбувається підбір запчастин і погодження ціни?',
+        a: 'Після діагностики ми надаємо письмовий кошторис із варіантами деталей та олив за допусками OEM і розпочинаємо ремонт лише після вашого погодження.',
+      },
+      {
+        q: 'Яке діагностичне обладнання використовується у майстерні?',
+        a: 'Замість вгадування ми використовуємо маркові системи BMW ISTA, Mercedes XENTRY, VAG ODIS, Porsche PIWIS, DIAGBOX, GDS2, CLIP, VIDA та SDD/PATHFINDER.',
+      },
+    ],
+  },
+  ar: {
+    brandLine: 'نقدم خدمات الفحص المخصص، الصيانة الدورية، وإصلاح نواقل الحركة والمحركات لسيارات BMW ومرسيدس وآودي وبورشه وفولكس فاغن ولاند روفر وفولفو وسيات وسكودا وأوبل وبيجو وسيتروين ورينو.',
+    addressLabel: 'العنوان:',
+    hoursLabel: 'ساعات العمل:',
+    btnPorsche: 'صيانة بورشه ومرسيدس',
+    btnEnglish: 'English Speaking Mechanic',
+    btnTow: 'سطحة طوارئ 24/7',
+    btnPricing: 'تسعير شفاف',
+    btnGearbox: 'صيانة القير الأوتوماتيك',
+    faqs: [
+      {
+        q: 'كيف أطلب سطحة عند تعطل سيارتي في فتحية؟',
+        a: 'يكفي الاتصال على +90 554 881 20 21 أو إرسال موقعك عبر واتساب. ينطلق فريقنا بأسطوله المكوّن من 3 سطحات على مدار الساعة في فتحية وغوجيك وأولودينيز ودالامان وكاش وكالكان.',
+      },
+      {
+        q: 'كيف يتم اختيار القطع وتحديد التكلفة؟',
+        a: 'نفحص السيارة أولاً بأجهزة الماركة ثم نقدم عرض سعر مكتوباً يوضح خيارات القطع والزيوت المطابقة لمعايير OEM، ولا نبدأ أي عمل إلا بعد موافقتك.',
+      },
+      {
+        q: 'ما أجهزة الفحص المتوفرة في ورشتكم؟',
+        a: 'نعتمد على الأجهزة المخصصة لكل علامة: BMW ISTA وMercedes XENTRY وVAG ODIS وPorsche PIWIS وDIAGBOX وGDS2 وCLIP وVIDA وSDD/PATHFINDER.',
+      },
+    ],
+  },
+};
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -48,6 +171,7 @@ export default async function Home({ params }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('HomePage');
+  const hx = HOME_EXTRA[locale] || HOME_EXTRA.tr;
   const recentFaults = (await container.getSortedPostsUseCase.execute(locale, 'faults')).slice(0, 4);
 
   return (
@@ -139,7 +263,7 @@ export default async function Home({ params }) {
           {t('servicesDesc')}
         </p>
         <p style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 3rem auto', color: '#94a3b8', fontSize: '0.95rem' }}>
-          Alman premium markaların (BMW, Mercedes, Audi, Porsche, Volkswagen) yanı sıra Jaguar, Land Rover, Volvo ve Tesla gibi diğer seçkin ve yenilikçi otomobil gruplarına da üst düzey periyodik bakım, teşhis ve mekanik servis hizmetleri sunmaktayız.
+          {hx.brandLine}
         </p>
 
         <div className="grid">
@@ -162,7 +286,7 @@ export default async function Home({ params }) {
           </div>
 
           {/* Card 3: 24/7 Recovery */}
-          <div id="cekici" className="glass-panel service-card">
+          <div id="yol-yardim" className="glass-panel service-card">
             <div className="service-icon">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
             </div>
@@ -260,7 +384,7 @@ export default async function Home({ params }) {
               <h2 style={{ marginBottom: '0.5rem' }}>{t('faultsTitle')}</h2>
               <p style={{ color: 'var(--text-muted)', margin: 0 }}>{t('faultsDesc')}</p>
             </div>
-            <Link href={`/${locale}/arac-katalogu`} className="btn btn-gold" aria-label="Tüm Arıza Çözümlerini Gör" title="Tüm Arıza Çözümlerini Gör" style={{ padding: '0.8rem 1.5rem', background: 'transparent', border: '1px solid var(--accent-gold)' }}>
+            <Link href={`/${locale}/kutuphane`} className="btn btn-gold" aria-label={t('faultsBtn')} title={t('faultsBtn')} style={{ padding: '0.8rem 1.5rem', background: 'transparent', border: '1px solid var(--accent-gold)' }}>
               {t('faultsBtn')}
             </Link>
           </div>
@@ -282,11 +406,11 @@ export default async function Home({ params }) {
       <Reveal delay={1} className="services-section container">
         <h2 style={{ textAlign: 'center', marginBottom: '2rem' }}>{t('specialServicesTitle')}</h2>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center', marginBottom: '3rem' }}>
-          <Link href={`/${locale}/porsche-mercedes-ozel-servis`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title="Porsche & Premium Araç Servisi">Porsche & Premium Araç Servisi</Link>
-          <Link href={`/${locale}/english-speaking-mechanic`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title="English Speaking Mechanic Fethiye">English Speaking Mechanic</Link>
-          <Link href={`/${locale}/fethiye-7-24-oto-cekici`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title="Fethiye 7/24 Acil Oto Çekici">7/24 Acil Oto Çekici</Link>
-          <Link href={`/${locale}/seffaf-fiyatlandirma`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title="Şeffaf Fiyatlandırma">{locale === 'tr' ? 'Şeffaf Fiyatlandırma' : locale === 'ru' ? 'Прозрачные цены' : locale === 'uk' ? 'Прозорі ціни' : locale === 'ar' ? 'تسعير شفاف' : 'Transparent Pricing'}</Link>
-          <Link href={`/${locale}/otomatik-sanziman-tamiri`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title="Otomatik Şanzıman Tamiri Fethiye">Otomatik Şanzıman Tamiri</Link>
+          <Link href={`/${locale}/porsche-mercedes-ozel-servis`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title={hx.btnPorsche}>{hx.btnPorsche}</Link>
+          <Link href={`/${locale}/english-speaking-mechanic`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title={hx.btnEnglish}>{hx.btnEnglish}</Link>
+          <Link href={`/${locale}/fethiye-7-24-oto-cekici`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title={hx.btnTow}>{hx.btnTow}</Link>
+          <Link href={`/${locale}/seffaf-fiyatlandirma`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title={hx.btnPricing}>{hx.btnPricing}</Link>
+          <Link href={`/${locale}/otomatik-sanziman-tamiri`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title={hx.btnGearbox}>{hx.btnGearbox}</Link>
         </div>
       </Reveal>
 
@@ -301,12 +425,12 @@ export default async function Home({ params }) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
           <div className="glass-panel">
             <h3 style={{ color: 'var(--accent-gold)' }}>{t('contactInfoTitle')}</h3>
-            <p><strong>Adres:</strong> {t('contactAddress')}</p>
+            <p><strong>{hx.addressLabel}</strong> {t('contactAddress')}</p>
             <p><strong>{t('contactPhone1')}</strong> <a href="tel:+905548812021" style={{ color: '#93c5fd', textDecoration: 'underline', textUnderlineOffset: '3px' }}>+90 554 881 20 21</a></p>
             <p><strong>{t('contactPhone2')}</strong> <a href="tel:+902526141586" style={{ color: 'var(--text-light)' }}>0252 614 15 86</a></p>
-            <p><strong>Çalışma Saatleri:</strong> {t('contactHours')}</p>
+            <p><strong>{hx.hoursLabel}</strong> {t('contactHours')}</p>
             <div style={{ marginTop: '2rem' }}>
-              <a href="https://wa.me/905548812021" className="btn btn-gold" style={{ display: 'block', textAlign: 'center' }} target="_blank" rel="noopener noreferrer" title="WhatsApp ile İletişim Kurun">
+              <a href="https://wa.me/905548812021" className="btn btn-gold" style={{ display: 'block', textAlign: 'center' }} target="_blank" rel="noopener noreferrer" title={t('contactWhatsappBtn')}>
                 {t('contactWhatsappBtn')}
               </a>
             </div>
@@ -321,22 +445,12 @@ export default async function Home({ params }) {
       <Reveal className="services-section container" style={{ paddingTop: '1rem', paddingBottom: '3rem' }}>
         <h2 style={{ textAlign: 'center', marginBottom: '3rem', fontSize: '2.5rem' }}>{t('faqTitle')}</h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', maxWidth: '800px', margin: '0 auto' }}>
-          
-          <div className="glass-panel" style={{ padding: '2rem' }}>
-            <h3 style={{ marginBottom: '1rem', color: 'var(--text-light)', fontSize: '1.3rem' }}>Fethiye&apos;de arıza yapan premium aracım için nasıl çekici çağırabilirim?</h3>
-            <p style={{ marginBottom: 0 }}>Sadece iletişim numaramızdan (veya WhatsApp üzerinden) konum atmanız yeterlidir. 7/24 aktif olan oto kurtarma aracımızla, aracınızın markası ne olursa olsun (BMW, Porsche, Mercedes vb.) bulunduğunuz noktadan alıyor ve kameralı güvenli otoparkımıza çekiyoruz.</p>
-          </div>
-
-          <div className="glass-panel" style={{ padding: '2rem' }}>
-            <h3 style={{ marginBottom: '1rem', color: 'var(--text-light)', fontSize: '1.3rem' }}>Orijinal parça garantisi veriyor musunuz?</h3>
-            <p style={{ marginBottom: 0 }}>Kesinlikle. Premium segment Alman araçlarında (Audi, Volkswagen, Mercedes, BMW, Porsche) motor ve şanzıman revizyonları dahil yapılan işlemlerde orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parçalar kullanıyoruz. Hangi parçayı neden önerdiğimizi söyler, seçimi sizinle yaparız.</p>
-          </div>
-
-          <div className="glass-panel" style={{ padding: '2rem' }}>
-            <h3 style={{ marginBottom: '1rem', color: 'var(--text-light)', fontSize: '1.3rem' }}>Arıza tespiti için hangi cihazları kullanıyorsunuz?</h3>
-            <p style={{ marginBottom: 0 }}>Bursalı Oto Servis olarak &quot;deneme yanılma&quot; yöntemini tamamen reddediyoruz. Porsche için PIWIS, Volkswagen grubu (Audi, Seat, Skoda, VW) için ODIS ve diğer premium markalar için marka diagnostik yazılımları kullanarak önce arızayı tespit ediyoruz.</p>
-          </div>
-
+          {hx.faqs.map((item, idx) => (
+            <div key={idx} className="glass-panel" style={{ padding: '2rem' }}>
+              <h3 style={{ marginBottom: '1rem', color: 'var(--text-light)', fontSize: '1.3rem' }}>{item.q}</h3>
+              <p style={{ marginBottom: 0 }}>{item.a}</p>
+            </div>
+          ))}
         </div>
       </Reveal>
 
@@ -357,9 +471,9 @@ export default async function Home({ params }) {
           <p>{t('footerAddress')}</p>
           
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', margin: '1.5rem 0', flexWrap: 'wrap' }}>
-            <Link href={`/${locale}/hakkimizda`} title="Hakkımızda" style={{ color: 'var(--text-light)', textDecoration: 'none', padding: '12px 0', minWidth: '48px', display: 'inline-block' }}>{t('footerAbout')}</Link>
-            <Link href={`/${locale}/seffaf-fiyatlandirma`} title="Şeffaf Fiyatlandırma" style={{ color: 'var(--text-light)', textDecoration: 'none', padding: '12px 0', minWidth: '48px', display: 'inline-block' }}>{t('footerPricing')}</Link>
-            <Link href={`/${locale}/arac-katalogu`} title="Arıza Çözümleri" style={{ color: 'var(--text-light)', textDecoration: 'none', padding: '12px 0', minWidth: '48px', display: 'inline-block' }}>{t('footerFaults')}</Link>
+            <Link href={`/${locale}/hakkimizda`} title={t('footerAbout')} style={{ color: 'var(--text-light)', textDecoration: 'none', padding: '12px 0', minWidth: '48px', display: 'inline-block' }}>{t('footerAbout')}</Link>
+            <Link href={`/${locale}/seffaf-fiyatlandirma`} title={t('footerPricing')} style={{ color: 'var(--text-light)', textDecoration: 'none', padding: '12px 0', minWidth: '48px', display: 'inline-block' }}>{t('footerPricing')}</Link>
+            <Link href={`/${locale}/kutuphane`} title={t('footerFaults')} style={{ color: 'var(--text-light)', textDecoration: 'none', padding: '12px 0', minWidth: '48px', display: 'inline-block' }}>{t('footerFaults')}</Link>
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', margin: '1.5rem 0', flexWrap: 'wrap' }}>
@@ -382,32 +496,14 @@ export default async function Home({ params }) {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Fethiye'de arıza yapan premium aracım için nasıl çekici çağırabilirim?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Sadece iletişim numaramızdan (veya WhatsApp üzerinden) konum atmanız yeterlidir. 7/24 aktif olan oto kurtarma aracımızla, aracınızın markası ne olursa olsun (BMW, Porsche, Mercedes vb.) bulunduğunuz noktadan alıyor ve kameralı güvenli otoparkımıza çekiyoruz."
-                }
+            "mainEntity": hx.faqs.map((item) => ({
+              "@type": "Question",
+              "name": item.q,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": item.a,
               },
-              {
-                "@type": "Question",
-                "name": "Orijinal parça garantisi veriyor musunuz?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Kesinlikle. Premium segment Alman araçlarında (Audi, Volkswagen, Mercedes, BMW, Porsche) motor ve şanzıman revizyonları dahil yapılan işlemlerde orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parçalar kullanıyoruz. Hangi parçayı neden önerdiğimizi söyler, seçimi sizinle yaparız."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Arıza tespiti için hangi cihazları kullanıyorsunuz?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Bursalı Oto Servis olarak 'deneme yanılma' yöntemini tamamen reddediyoruz. Porsche için PIWIS, Volkswagen grubu (Audi, Seat, Skoda, VW) için ODIS ve diğer premium markalar için marka diagnostik yazılımları kullanarak önce arızayı tespit ediyoruz."
-                }
-              }
-            ]
+            })),
           })
         }}
       />
