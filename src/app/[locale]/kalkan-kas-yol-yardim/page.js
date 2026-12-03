@@ -12,7 +12,7 @@ const COPY = {
     listHeading: 'Bölgeye Özel Hizmetlerimiz',
     items: [
       'Kalkan, Kaş ve Seydikemer hattına 7/24 çekici çıkışı',
-      'Binek araçlar, büyük SUV\'lar ve ticari VIP araç (Vito/Sprinter) taşıma imkanı',
+      'Binek araçlar, alçak şasili spor modeller ve büyük SUV\'lar için uygun taşıma imkanı',
       'Fethiye servisimizde ISTA, XENTRY, ODIS, PIWIS cihazlarıyla arıza tespiti',
       'İşlem öncesi şeffaf yazılı teklif ve WhatsApp bilgilendirmesi',
     ],
@@ -24,7 +24,7 @@ const COPY = {
   },
   en: {
     title: 'Kalkan & Kaş 24/7 Car Towing & Roadside Help | Bursali Oto',
-    description: '24/7 recovery truck from Fethiye to Kalkan, Kaş & Seydikemer. Safe transport for BMW, Mercedes, Porsche, SUVs & vans to our diagnostic workshop.',
+    description: '24/7 recovery truck from Fethiye to Kalkan, Kaş & Seydikemer. Safe transport for BMW, Mercedes, Porsche, and SUVs to our diagnostic workshop.',
     h1: 'Kalkan & Kaş 24/7 Emergency Tow Truck',
     leadStrong: 'Broken down on the Kalkan, Kaş, or Seydikemer coastal road?',
     leadRest: ' Our 3-truck recovery fleet runs 24/7 from Fethiye to help drivers facing overheating, gearbox warnings, or roadside breakdowns.',
@@ -32,7 +32,7 @@ const COPY = {
     listHeading: 'Regional Support',
     items: [
       '24/7 dispatch covering Kalkan, Kaş, Patara, and Seydikemer',
-      'Capacity for passenger sedans, large SUVs, and Vito/Sprinter vans',
+      'Capacity for passenger sedans, low-clearance cars, and large SUVs',
       'Direct recovery to our Fethiye workshop with ISTA, XENTRY, ODIS & PIWIS',
       'English-speaking coordination and upfront written repair quotes',
     ],
@@ -44,7 +44,7 @@ const COPY = {
   },
   ru: {
     title: 'Эвакуатор 24/7 Калкан и Каш | Bursalı Oto Servis',
-    description: 'Круглосуточный эвакуатор в Калкан, Каш и Сейдикемер. Доставка легковых авто, кроссоверов и минивэнов на диагностику в Фетхие: 0554 881 20 21.',
+    description: 'Круглосуточный эвакуатор в Калкан, Каш и Сейдикемер. Доставка легковых авто и внедорожников на диагностику в Фетхие: 0554 881 20 21.',
     h1: 'Эвакуатор 24/7 в Калкан и Каш',
     leadStrong: 'Нужен эвакуатор на трассе Калкан — Каш или в Сейдикемер?',
     leadRest: ' Наши 3 эвакуатора круглосуточно выезжают из Фетхие для помощи при перегреве, ошибках АКПП или поломке в дороге.',
@@ -52,7 +52,7 @@ const COPY = {
     listHeading: 'Возможности для этого маршрута',
     items: [
       'Круглосуточный выезд в Калкан, Каш, Патару и Сейдикемер',
-      'Перевозка седанов, крупных внедорожников и коммерческих Vito/Sprinter',
+      'Перевозка седанов, автомобилей с низким клиренсом и крупных внедорожников',
       'Марочная диагностика ISTA, XENTRY, ODIS, PIWIS на нашей базе в Фетхие',
       'Письменное согласование сметы перед ремонтом и поддержка по-русски',
     ],
@@ -72,7 +72,7 @@ const COPY = {
     listHeading: 'Можливості на маршруті',
     items: [
       'Цілодобовий виїзд у Калкан, Каш, Патару та Сейдікемер',
-      'Перевезення седанів, позашляховиків і мікроавтобусів Vito/Sprinter',
+      'Перевезення седанів, авто з низьким кліренсом та великих позашляховиків',
       'Діагностика ISTA, XENTRY, ODIS, PIWIS у Фетхіє',
       'Прозорий письмовий кошторис перед початком ремонту',
     ],
@@ -92,7 +92,7 @@ const COPY = {
     listHeading: 'خدماتنا على هذا الخط',
     items: [
       'وصول على مدار الساعة إلى كالكان وكاش وباتارا وسيديكيمير',
-      'قدرة على نقل سيارات السيدان والدفع الرباعي وفانات فيتو وسبرينتر',
+      'قدرة على نقل سيارات السيدان والسيارات المنخفضة وسيارات الدفع الرباعي الكبيرة',
       'فحص مباشر في ورشتنا بأجهزة ISTA و XENTRY و ODIS و PIWIS',
       'تواصل واضح وعرض سعر مكتوب قبل أي إصلاح',
     ],

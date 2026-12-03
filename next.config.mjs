@@ -70,6 +70,8 @@ const nextConfig = {
       // Yapay zekâ teşhis sayfası yapım aşamasında: geçici yönlendirme
       { source: '/:locale(tr|en|ru|uk|ar)/sanal-usta', destination: '/:locale', permanent: false },
       { source: '/:locale(tr|en|ru|uk|ar)/kampanya', destination: '/:locale', permanent: false },
+      // Ticari araç / VIP filo gece bakımı sayfası kaldırıldı -> ana sayfaya kalıcı yönlendirme
+      { source: '/:locale(tr|en|ru|uk|ar)/vip-filo-gece-bakimi', destination: '/:locale', permanent: true },
       // Eski adres yapıları
       { source: '/:locale(tr|en|ru|uk|ar)/ariza-cozumleri/:marka/:rest+', destination: '/:locale/kutuphane/:marka', permanent: false },
       // 404 & Login Regressions 301 Redirects
@@ -163,7 +165,6 @@ const nextConfig = {
       '/:locale(tr|en|ru|uk|ar)/porsche-mercedes-ozel-servis',
       '/:locale(tr|en|ru|uk|ar)/seffaf-fiyatlandirma',
       '/:locale(tr|en|ru|uk|ar)/veri-silme-talebi',
-      '/:locale(tr|en|ru|uk|ar)/vip-filo-gece-bakimi',
       '/:locale(tr|en|ru|uk|ar)/gocek-cekici',
       '/:locale(tr|en|ru|uk|ar)/kalkan-kas-yol-yardim',
       '/:locale(tr|en|ru|uk|ar)/oludeniz-yol-yardim',

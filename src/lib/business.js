@@ -70,10 +70,6 @@ export const businessData = {
       description: "Profesyonel klima gaz dolumu ve dezenfeksiyon."
     },
     {
-      name: "Ticari ve Turizm Araçları Bakım Desteği",
-      description: "Vito, Sprinter ve ticari araçlar için randevulu hızlı bakım ve acil durum desteği."
-    },
-    {
       name: "Ücretsiz Check-up",
       description: "Aracınızın genel durumunu gösteren ücretsiz kontrol."
     }

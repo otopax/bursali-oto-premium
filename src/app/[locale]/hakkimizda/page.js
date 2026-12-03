@@ -14,7 +14,7 @@ const COPY = {
     storyText: '1986 yılında kurulan aile mesleğimizi ikinci kuşak olarak şeffaf, ölçülebilir ve yazılı teklifli bir özel servis yapısına taşıdık. Deneme-yanılma yerine marka diagnostik cihazlarıyla arızayı önce tespit ediyor, sonra müşterimizle birlikte parça/bakım planını onaylayıp işleme başlıyoruz.',
     equipHeading: 'Atölyemizdeki Marka Cihazları',
     equips: [
-      { title: 'BMW ISTA & Mercedes XENTRY:', text: 'Binek ve hafif ticari araçlarda diagnostik, canlı veri, kodlama ve şanzıman adaptasyonu.' },
+      { title: 'BMW ISTA & Mercedes XENTRY:', text: 'BMW, Mini ve Mercedes-Benz modellerinde diagnostik, canlı veri, kodlama ve şanzıman adaptasyonu.' },
       { title: 'VAG ODIS & Porsche PIWIS:', text: 'Audi, Volkswagen, SEAT, Škoda ve Porsche modellerde noktasal teşhis ve DSG/PDK kalibrasyonu.' },
       { title: 'DIAGBOX, GDS2, CLIP, VIDA, SDD/PATHFINDER:', text: 'Peugeot, Citroën, Opel, Renault, Volvo ve Land Rover modelleri için marka sistemleriyle kontrol.' },
       { title: 'OEM Spesifikasyonlu Şanzıman Bakımı:', text: 'Şanzıman koduna özel yağ ve karter-filtre/harici filtre bakımı sonrası cihazla sıcaklık ayarı ve adaptasyon.' },

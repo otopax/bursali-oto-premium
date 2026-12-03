@@ -161,8 +161,8 @@ export default async function Home({ params }) {
             <p>{t('transDesc')}</p>
           </div>
 
-          {/* Card 3: VIP Fleet */}
-          <div id="filo" className="glass-panel service-card">
+          {/* Card 3: 24/7 Recovery */}
+          <div id="cekici" className="glass-panel service-card">
             <div className="service-icon">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
             </div>
@@ -285,7 +285,7 @@ export default async function Home({ params }) {
           <Link href={`/${locale}/porsche-mercedes-ozel-servis`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title="Porsche & Premium Araç Servisi">Porsche & Premium Araç Servisi</Link>
           <Link href={`/${locale}/english-speaking-mechanic`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title="English Speaking Mechanic Fethiye">English Speaking Mechanic</Link>
           <Link href={`/${locale}/fethiye-7-24-oto-cekici`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title="Fethiye 7/24 Acil Oto Çekici">7/24 Acil Oto Çekici</Link>
-          <Link href={`/${locale}/vip-filo-gece-bakimi`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title="VIP Filo Gece Bakımı (Night-Shift)">VIP Filo Gece Bakımı (Night-Shift)</Link>
+          <Link href={`/${locale}/seffaf-fiyatlandirma`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title="Şeffaf Fiyatlandırma">{locale === 'tr' ? 'Şeffaf Fiyatlandırma' : locale === 'ru' ? 'Прозрачные цены' : locale === 'uk' ? 'Прозорі ціни' : locale === 'ar' ? 'تسعير شفاف' : 'Transparent Pricing'}</Link>
           <Link href={`/${locale}/otomatik-sanziman-tamiri`} className="btn btn-gold" style={{ background: 'transparent', border: '1px solid var(--gold)' }} title="Otomatik Şanzıman Tamiri Fethiye">Otomatik Şanzıman Tamiri</Link>
         </div>
       </Reveal>

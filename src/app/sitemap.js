@@ -26,7 +26,6 @@ const LOCALIZED_STATIC_PATHS = [
 const TR_ONLY_STATIC_PATHS = [
   '/kutuphane',
   '/sigorta-kutuphanesi',
-  '/vip-filo-gece-bakimi',
 ];
 
 const SEO_BRAND_SLUGS = [

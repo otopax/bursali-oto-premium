@@ -7,8 +7,8 @@ const COPY = {
     description: 'Göcek marina, oteller ve Dalaman hattında yolda kalan araçlar için 3 çekicili filomuzla 7/24 oto kurtarma ve yol yardım: 0554 881 20 21.',
     h1: 'Göcek Oto Çekici ve Yol Yardım',
     leadStrong: 'Göcek marina, koylardaki oteller veya Dalaman güzergahında yolda mı kaldınız?',
-    leadRest: ' Binek araçlar (BMW, Mercedes, Porsche, Audi vb.) ve ticari araçlar (Vito, Sprinter) için kendi 3 adet çekicimizle 7/24 destek sağlıyoruz.',
-    intro: 'Göcek bölgesindeki araç sahipleri ve transfer filoları için alçak şasili veya şanzımanı P konumunda kilitlenmiş araçlara uygun yükleme planlaması yapar, dilerseniz aracınızı Fethiye Yeni Sanayi Sitesi\'ndeki merkez servisimize güvenle ulaştırırız.',
+    leadRest: ' Binek araçlar ve SUV modeller (BMW, Mercedes, Porsche, Audi vb.) için kendi 3 adet çekicimizle 7/24 destek sağlıyoruz.',
+    intro: 'Göcek bölgesindeki araç sahipleri için alçak şasili veya şanzımanı P konumunda kilitlenmiş araçlara uygun yükleme planlaması yapar, dilerseniz aracınızı Fethiye Yeni Sanayi Sitesi\'ndeki merkez servisimize güvenle ulaştırırız.',
     listHeading: 'Hizmet Kapsamımız',
     items: [
       'Alçak şasili ve Air süspansiyonlu araçlara uygun kayar kasa ve yükleme',
@@ -27,7 +27,7 @@ const COPY = {
     description: '24/7 emergency car towing and roadside assistance around Göcek marina, resorts, and Dalaman Airport route. Send WhatsApp location pin: 0554 881 20 21.',
     h1: 'Göcek 24/7 Tow Truck & Roadside Assistance',
     leadStrong: 'Stranded around Göcek Marina, nearby bays, or the Dalaman Airport road?',
-    leadRest: ' We operate our own fleet of 3 recovery trucks 24/7 for passenger cars (BMW, Mercedes, Porsche, Audi) and Vito/Sprinter vans.',
+    leadRest: ' We operate our own fleet of 3 recovery trucks 24/7 for passenger cars and SUVs (BMW, Mercedes, Porsche, Audi).',
     intro: 'For low-clearance vehicles or automatic transmissions locked in Park, we plan appropriate loading gear and transport your vehicle safely to your chosen destination or our Fethiye workshop.',
     listHeading: 'Service Highlights',
     items: [
@@ -47,7 +47,7 @@ const COPY = {
     description: 'Круглосуточный эвакуатор у марины Гёчек, отелей и по трассе на Даламан (3 собственные машины). Отправьте геолокацию в WhatsApp: 0554 881 20 21.',
     h1: 'Эвакуатор 24/7 и техпомощь в Гёчеке',
     leadStrong: 'Нужен эвакуатор в районе марины Гёчек, бухт или трассы на Даламан?',
-    leadRest: ' Мы работаем круглосуточно на собственном парке из 3 эвакуаторов для легковых авто и микроавтобусов Vito/Sprinter.',
+    leadRest: ' Мы работаем круглосуточно на собственном парке из 3 эвакуаторов для легковых авто и внедорожников.',
     intro: 'Для низких автомобилей, машин с пневмоподвеской или заблокированной АКПП подбираем подходящий способ погрузки и доставляем авто в наш сервис в Фетхие или по вашему адресу.',
     listHeading: 'Особенности сервиса',
     items: [
@@ -67,7 +67,7 @@ const COPY = {
     description: 'Цілодобовий евакуатор біля марини Гечек та траси на Даламан (3 власні машини). Надішліть геолокацію у WhatsApp: 0554 881 20 21.',
     h1: 'Евакуатор 24/7 та техдопомога у Гечеку',
     leadStrong: 'Зупинилися біля марини Гечек або дорогою на Даламан?',
-    leadRest: ' Працюємо цілодобово власним парком із 3 евакуаторів для легкових авто та мікроавтобусів Vito/Sprinter.',
+    leadRest: ' Працюємо цілодобово власним парком із 3 евакуаторів для легкових авто та позашляховиків.',
     intro: 'Для низьких авто або машин із заблокованою АКПП підбираємо безпечний спосіб завантаження та доставляємо авто до нашого сервісу у Фетхіє або за вашою адресою.',
     listHeading: 'Переваги сервісу',
     items: [
@@ -87,7 +87,7 @@ const COPY = {
     description: 'خدمة سحب السيارات 24/7 حول مارينا غوجيك وطريق مطار دالامان عبر 3 سطحات مجهزة. أرسل موقعك عبر واتساب: 0554 881 20 21.',
     h1: 'سطحة 24/7 والمساعدة على الطريق في غوجيك',
     leadStrong: 'هل تعطلت سيارتك قرب مارينا غوجيك أو طريق دالامان؟',
-    leadRest: ' نوفر خدمة سحب على مدار الساعة بأسطولنا المكوّن من 3 سطحات للسيارات الخاصة وفانات فيتو وسبرينتر.',
+    leadRest: ' نوفر خدمة سحب على مدار الساعة بأسطولنا المكوّن من 3 سطحات للسيارات الخاصة وسيارات الدفع الرباعي.',
     intro: 'نخطط التحميل المناسب للسيارات المنخفضة أو ذات القير المغلق وننقل سيارتك بأمان إلى ورشتنا في فتحية أو أي وجهة تختارها.',
     listHeading: 'مزايا الخدمة',
     items: [
