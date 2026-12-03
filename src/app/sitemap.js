@@ -73,9 +73,16 @@ function expandLocales(path, opts = {}) {
 }
 
 export const revalidate = 86400; // 24 hours ISR
-export const dynamic = 'force-dynamic';
+
+let cachedSitemap = null;
+let cachedSitemapAt = 0;
+const SITEMAP_MEM_TTL_MS = 60 * 60 * 1000;
 
 export default async function sitemap() {
+  const nowMs = Date.now();
+  if (cachedSitemap && nowMs - cachedSitemapAt < SITEMAP_MEM_TTL_MS) {
+    return cachedSitemap;
+  }
   const now = new Date();
   const entries = [];
 
@@ -171,5 +178,7 @@ export default async function sitemap() {
     }));
   });
 
+  cachedSitemap = entries;
+  cachedSitemapAt = Date.now();
   return entries;
 }

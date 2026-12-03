@@ -11,7 +11,24 @@ function isBot(req) {
   return BOT_USER_AGENTS.some(rx => rx.test(ua));
 }
 
-const intlMiddleware = createMiddleware(routing);
+const intlMiddleware = createMiddleware({ ...routing, alternateLinks: false });
+
+const CSP_POLICY = `
+  default-src 'self';
+  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com https://www.google-analytics.com https://challenges.cloudflare.com;
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+  img-src 'self' blob: data: https:;
+  font-src 'self' data: https://fonts.gstatic.com;
+  connect-src 'self' wss: ws: https://www.google-analytics.com https://region1.google-analytics.com https://challenges.cloudflare.com https://maps.googleapis.com https://cloudflareinsights.com;
+  frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.youtube.com;
+  worker-src 'self' blob:;
+  object-src 'none';
+  base-uri 'self';
+  form-action 'self';
+`.replace(/\s{2,}/g, ' ').trim();
+
+const SUPPORTED_LOCALES = new Set(['tr', 'en', 'ru', 'uk', 'ar']);
+const PRIVATE_ROUTE_PREFIXES = ['/login', '/admin', '/vip-garaj', '/aracim', '/finans', '/erp', '/yonetim'];
 
 const protectedRoutes = [
   '/teknik-kutuphane',
@@ -30,6 +47,16 @@ const privilegedPrefixes = [
 ];
 
 export async function middleware(request) {
+  const reqHost = (request.headers.get('host') || '').toLowerCase();
+  if (reqHost.endsWith('.up.railway.app') && !request.nextUrl.pathname.startsWith('/api/health')) {
+    if (!request.nextUrl.pathname.startsWith('/api/')) {
+      const targetUrl = new URL(`https://www.bursaliotoservis.com${request.nextUrl.pathname}${request.nextUrl.search}`);
+      const redirectRes = NextResponse.redirect(targetUrl, 301);
+      redirectRes.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return redirectRes;
+    }
+  }
+
   // Herkese açık yapay zekâ uçları yayına hazır olana kadar kapalı (AI_PUBLIC_ENABLED=true ile açılır)
   if (process.env.AI_PUBLIC_ENABLED !== 'true' && /^\/api\/(chat|ai\/ask|vision|vin-decode)(\/|$)/.test(request.nextUrl.pathname)) {
     return new NextResponse(JSON.stringify({ error: 'Bu özellik henüz yayında değil.' }), { status: 503, headers: { 'content-type': 'application/json' } });
@@ -78,7 +105,7 @@ export async function middleware(request) {
   
   // 1.5 Global Rate Limiting (Strict Fail-Closed)
   try {
-    const ip = request.ip || request.headers.get('x-forwarded-for') || '127.0.0.1';
+    const ip = request.headers.get('cf-connecting-ip') || (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || request.ip || '127.0.0.1';
     const rateLimitResult = await rateLimit('global', ip);
     if (!rateLimitResult.success) {
       return new NextResponse('Too Many Requests', { status: 429 });
@@ -108,8 +135,8 @@ export async function middleware(request) {
     }
   }
 
-  // Admin UI Protection - Cryptographic Token & Role Verification
-  if (pathname.startsWith('/admin') || pathname.startsWith('/tr/admin') || pathname.startsWith('/en/admin')) {
+  // Admin UI Protection - Cryptographic Token & Role Verification (tüm 5 dil dahil)
+  if (/^(?:\/(?:tr|en|ru|uk|ar))?\/admin(\/|$)/.test(pathname)) {
     let adminToken = null;
     try {
       adminToken = await getToken({
@@ -147,8 +174,15 @@ export async function middleware(request) {
       secret: process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET
     });
 
-    if (!token && isProtected) {
-      const locale = pathname.split('/')[1] || 'tr';
+    if (!token && (isProtected || isPrivilegedRoute)) {
+      if (pathname.startsWith('/api/')) {
+        return new NextResponse(
+          JSON.stringify({ success: false, error: 'Unauthorized: login required' }),
+          { status: 401, headers: { 'content-type': 'application/json' } }
+        );
+      }
+      const rawSeg = pathname.split('/')[1];
+      const locale = SUPPORTED_LOCALES.has(rawSeg) ? rawSeg : 'tr';
       const url = request.nextUrl.clone();
       url.pathname = `/${locale}/login`;
       url.searchParams.set('callbackUrl', pathname);
@@ -297,28 +331,24 @@ export async function middleware(request) {
     }
 
     response.headers.set('Cache-Tag', tags.join(', '));
-
-    const csp = `
-      default-src 'self';
-      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com https://www.google-analytics.com https://challenges.cloudflare.com;
-      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-      img-src 'self' blob: data: https:;
-      font-src 'self' data: https://fonts.gstatic.com;
-      connect-src 'self' wss: ws: https://www.google-analytics.com https://region1.google-analytics.com https://challenges.cloudflare.com https://maps.googleapis.com https://cloudflareinsights.com;
-      frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.youtube.com;
-      worker-src 'self' blob:;
-      object-src 'none';
-      base-uri 'self';
-      form-action 'self';
-    `.replace(/\s{2,}/g, ' ').trim();
-    response.headers.set('Content-Security-Policy', csp);
-
-    if (!pathname.startsWith('/api') && !pathname.startsWith('/login') && !pathname.startsWith('/admin')) {
-      response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=86400, stale-while-revalidate=43200');
-    }
   }
 
+  const isPrivatePath = pathname.startsWith('/api') || PRIVATE_ROUTE_PREFIXES.some(
+    p => pathname === p || pathname.startsWith(p + '/') || pathWithoutLocale === p || pathWithoutLocale.startsWith(p + '/')
+  );
+
   if (response) {
+    if (!pathname.startsWith('/api')) {
+      response.headers.set('Content-Security-Policy', CSP_POLICY);
+    }
+    if (isPrivatePath) {
+      response.headers.set('Cache-Control', 'private, no-store, no-cache, must-revalidate');
+    } else {
+      response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600');
+    }
+    if (reqHost.endsWith('.up.railway.app')) {
+      response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    }
     response.headers.set('x-correlation-id', correlationId);
   }
 

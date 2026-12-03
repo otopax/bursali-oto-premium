@@ -13,7 +13,7 @@ export default function StructuredData({ breadcrumbs = [], video = null, reviews
     priceRange: "₺₺",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Taşyaka, 264. Sk. Sanayi Sitesi 1/2",
+      streetAddress: "Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2",
       addressLocality: "Fethiye",
       addressRegion: "Muğla",
       postalCode: "48300",
@@ -36,11 +36,16 @@ export default function StructuredData({ breadcrumbs = [], video = null, reviews
       { "@type": "City", name: "Fethiye" },
       { "@type": "City", name: "Göcek" },
       { "@type": "City", name: "Ölüdeniz" },
+      { "@type": "City", name: "Seydikemer" },
+      { "@type": "City", name: "Ortaca" },
+      { "@type": "City", name: "Dalaman" },
+      { "@type": "City", name: "Kaş" },
       { "@type": "City", name: "Kalkan" }
     ],
-    knowsLanguage: ["tr", "en", "ru", "uk"],
+    knowsLanguage: ["tr", "en", "ru", "uk", "ar"],
     sameAs: [
-      "https://www.google.com/maps/place/BURSALI+OTO+SERV%C4%B0S/@36.6257216,29.1368531,16z/data=!3m1!4b1!4m6!3m5!1s0x14c043f908136bf7:0x197e3d1803a1d0c6!8m2!3d36.6257216!4d29.1368531!16s%2Fg%2F1hc1n_p_t"
+      "https://www.google.com/maps/place/BURSALI+OTO+SERV%C4%B0S/@36.6257216,29.1368531,16z/data=!3m1!4b1!4m6!3m5!1s0x14c043f908136bf7:0x197e3d1803a1d0c6!8m2!3d36.6257216!4d29.1368531!16s%2Fg%2F1hc1n_p_t",
+      "https://www.instagram.com/bursaliotoservis"
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",

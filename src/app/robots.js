@@ -6,6 +6,18 @@
  */
 export default function robots() {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bursaliotoservis.com';
+  const disallowed = [
+    '/api/',
+    '/admin/',
+    '/*/admin/',
+    '/vip-garaj/',
+    '/*/vip-garaj/',
+    '/aracim/',
+    '/*/aracim/',
+    '/login/',
+    '/*/login/',
+    '/private/',
+  ];
   return {
     rules: [
       {
@@ -23,22 +35,13 @@ export default function robots() {
           'Applebot-Extended',
           'Meta-ExternalAgent'
         ],
-        allow: '/',
+        allow: ['/', '/_next/static/'],
+        disallow: disallowed,
       },
       {
         userAgent: '*',
-        allow: '/',
-        disallow: [
-          '/api/',
-          '/admin/',
-          '/*/admin/',
-          '/vip-garaj/',
-          '/*/vip-garaj/',
-          '/login/',
-          '/*/login/',
-          '/_next/',
-          '/private/'
-        ],
+        allow: ['/', '/_next/static/'],
+        disallow: disallowed,
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

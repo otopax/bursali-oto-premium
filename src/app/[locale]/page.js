@@ -23,9 +23,9 @@ export async function generateMetadata({ params }) {
   const titles = {
     tr: 'Bursalı Oto Servis Fethiye | Alman Araç Servisi, 7/24 Çekici',
     en: 'Bursali Auto Repair Fethiye | German Car Service, 24/7 Tow',
-    ru: 'Ремонт Премиум Автомобилей',
-    uk: 'Ремонт Преміум Автомобілів',
-    ar: 'متخصص صيانة السيارات الفاخرة',
+    ru: 'Bursalı Oto Фетхие | Сервис BMW, Mercedes, Audi, Porsche, VW',
+    uk: 'Bursalı Oto Фетхіє | Сервіс BMW, Mercedes, Audi, Porsche, VW',
+    ar: 'بورصالي أوتو فتحية | صيانة BMW ومرسيدس وأودي وبورشه وفولكس فاغن',
   };
 
   const descriptions = {

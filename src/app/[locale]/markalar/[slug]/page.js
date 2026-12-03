@@ -36,13 +36,13 @@ export default async function BrandSeoPage({ params }) {
     "@context": "https://schema.org",
     "@type": "AutoRepair",
     "name": `Bursalı Oto Servis - ${formattedBrand} Specialist`,
-    "image": `${SITE_URL}/bg.png`,
+    "image": `${SITE_URL}/bg.webp`,
     "url": `${SITE_URL}/${locale}/markalar/${slug}`,
-    "telephone": "+905000000000",
+    "telephone": "+90-554-881-20-21",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Sanayi Sitesi",
+      "streetAddress": "Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2",
       "addressLocality": "Fethiye",
       "addressRegion": "Muğla",
       "postalCode": "48300",
@@ -50,8 +50,8 @@ export default async function BrandSeoPage({ params }) {
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 36.6217,
-      "longitude": 29.1164
+      "latitude": 36.6257216,
+      "longitude": 29.1368531
     },
     "makesOffer": {
       "@type": "Offer",

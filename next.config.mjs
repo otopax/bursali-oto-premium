@@ -7,6 +7,7 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.js');
  
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
   output: 'standalone',
   outputFileTracingIncludes: {
     '/*': ['./public/ariza_kodlari_data/**/*', './src/content/**/*'],
@@ -146,12 +147,12 @@ const nextConfig = {
     // Enterprise Security & Scoped Caching Headers Matrix (ADIM 11.0)
     const publicSsgCacheHeader = {
       key: 'Cache-Control',
-      value: 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',
+      value: 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600',
     };
 
     const noStoreHeader = {
       key: 'Cache-Control',
-      value: 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
+      value: 'private, no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
     };
 
     const publicSsgRoutes = [
@@ -163,7 +164,6 @@ const nextConfig = {
       '/:locale(tr|en|ru|uk|ar)/seffaf-fiyatlandirma',
       '/:locale(tr|en|ru|uk|ar)/veri-silme-talebi',
       '/:locale(tr|en|ru|uk|ar)/vip-filo-gece-bakimi',
-      '/:locale(tr|en|ru|uk|ar)/vip-garaj',
       '/:locale(tr|en|ru|uk|ar)/gocek-cekici',
       '/:locale(tr|en|ru|uk|ar)/kalkan-kas-yol-yardim',
       '/:locale(tr|en|ru|uk|ar)/oludeniz-yol-yardim',
@@ -221,6 +221,26 @@ const nextConfig = {
       },
       {
         source: '/:locale(tr|en|ru|uk|ar)/login',
+        headers: [noStoreHeader],
+      },
+      {
+        source: '/:locale(tr|en|ru|uk|ar)/vip-garaj',
+        headers: [noStoreHeader],
+      },
+      {
+        source: '/:locale(tr|en|ru|uk|ar)/vip-garaj/:path*',
+        headers: [noStoreHeader],
+      },
+      {
+        source: '/:locale(tr|en|ru|uk|ar)/aracim',
+        headers: [noStoreHeader],
+      },
+      {
+        source: '/:locale(tr|en|ru|uk|ar)/aracim/:path*',
+        headers: [noStoreHeader],
+      },
+      {
+        source: '/:locale(tr|en|ru|uk|ar)/admin/:path*',
         headers: [noStoreHeader],
       },
       {
