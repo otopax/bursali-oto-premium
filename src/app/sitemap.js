@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { getBrands, getModels, vtSlug } from '@/lib/vehicleTree';
-import { getAllArticles } from '@/lib/mdxUtils';
+import { getAllArticles, getAvailableArticleLocales } from '@/lib/mdxUtils';
 import { SEO_PRIORITY } from '@/data/seo-oncelik';
 
 /**
@@ -151,18 +151,29 @@ export default async function sitemap() {
     console.warn('[Sitemap] Kütüphane verisi yüklenemedi:', e.message);
   }
 
-  // 4b) Türkçe kütüphane makaleleri (src/content/library, yalnız tr)
+  // 4b) Kütüphane makaleleri (çevrilmiş diller dahil; yalnızca mevcut dil dosyaları eklenir)
   try {
     getAllArticles()
       .filter((a) => a.type === 'library')
       .forEach((a) => {
         const raw = a.frontmatter?.updated || a.frontmatter?.date;
         const parsed = raw ? new Date(raw) : now;
-        entries.push({
-          url: `${BASE_URL}/tr/kutuphane/makale/${a.slug}`,
-          lastModified: Number.isNaN(parsed.getTime()) ? now : parsed,
-          changeFrequency: 'monthly',
-          priority: 0.7,
+        const lastMod = Number.isNaN(parsed.getTime()) ? now : parsed;
+        const avail = getAvailableArticleLocales(a.slug);
+        const langs = {};
+        avail.forEach((loc) => {
+          langs[loc] = `${BASE_URL}/${loc}/kutuphane/makale/${a.slug}`;
+        });
+        langs['x-default'] = `${BASE_URL}/${avail.includes('tr') ? 'tr' : avail[0]}/kutuphane/makale/${a.slug}`;
+
+        avail.forEach((loc) => {
+          entries.push({
+            url: `${BASE_URL}/${loc}/kutuphane/makale/${a.slug}`,
+            lastModified: lastMod,
+            changeFrequency: 'monthly',
+            priority: loc === 'tr' ? 0.7 : 0.75,
+            alternates: { languages: langs },
+          });
         });
       });
   } catch (e) {

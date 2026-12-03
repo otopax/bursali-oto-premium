@@ -1,107 +1,206 @@
 import { buildSEOContract } from '@/lib/seo/canonical';
 import TrustBadges from '@/components/TrustBadges';
 
+const COPY = {
+  tr: {
+    title: 'Fethiye Mercedes Özel Servisi | XENTRY Teşhis & Bakım | Bursalı Oto',
+    description: 'Fethiye\'de Mercedes-Benz otomobil ve Vito/Sprinter ticari araçlar için XENTRY cihazıyla arıza tespiti, 7G/9G-Tronic şanzıman bakımı ve yazılı teklif.',
+    h1: 'Fethiye Mercedes Özel Servisi',
+    leadStrong: 'Evet, Fethiye\'de Mercedes-Benz araçlara atölyemizdeki Mercedes XENTRY marka cihazı ile özel servis hizmeti sağlıyoruz.',
+    leadRest: ' A, B, C, E, S serisi tüm binek modellerin yanı sıra Vito ve Sprinter ticari araçların ağır bakım, şanzıman, motor ve elektronik onarımlarını işlem öncesi yazılı teklifle yapıyoruz.',
+    intro: 'Bursalı Oto Servis olarak 1986\'dan beri süren aile tecrübemizi Mercedes-Benz mühendisliğiyle buluşturuyoruz. Elektriksel, mekanik veya şanzıman kaynaklı arızaları önce XENTRY ile tespit ediyor, OEM spesifikasyonlu parça ve yağ seçimini sizinle netleştirip yazılı teklifle çözüyoruz.',
+    scopeHeading: 'Hizmetlerimiz',
+    items: [
+      'Mercedes XENTRY ile bilgisayarlı arıza tespiti ve kalibrasyon',
+      '722.9 7G-Tronic (236.14/236.15), 725.0 9G-Tronic (236.17) ve 7G/8G-DCT şanzıman bakımı + XENTRY adaptasyonu',
+      'Airmatic (havalı süspansiyon) arıza onarımı ve seviye kalibrasyonu',
+      'OM ve M serisi dizel/benzinli motor bakımı ve revizyonu',
+      'DPF (dizel partikül filtresi) ve AdBlue sistemi arıza çözümleri',
+      'Vito ve Sprinter ticari araçlar için hızlı bakım ve acil yol yardımı desteği',
+    ],
+    waBtn: 'Mercedes Uzmanına WhatsApp\'tan Sor',
+    waText: 'Merhaba, Mercedes aracım için XENTRY teşhis / bakım konusunda yazılı teklif almak istiyorum.',
+    callBtn: 'Hemen Ara: 0554 881 20 21',
+    schemaName: 'Bursalı Oto Servis - Mercedes Departmanı',
+    schemaDesc: 'Fethiye Mercedes Özel Servisi. Mercedes XENTRY ile arıza tespiti, 7G/9G-Tronic bakım ve işlem öncesi yazılı teklif.',
+    serviceName: 'Mercedes-Benz Özel Servis ve XENTRY Teşhis',
+  },
+  en: {
+    title: 'Fethiye Mercedes-Benz Specialist | XENTRY Diagnostics | Bursali Oto',
+    description: 'Mercedes-Benz passenger car & Vito/Sprinter specialist in Fethiye. XENTRY diagnostics, 7G/9G-Tronic & DCT fluid service, and upfront written quotes.',
+    h1: 'Fethiye Mercedes-Benz Specialist Service',
+    leadStrong: 'Yes, we service Mercedes-Benz vehicles in Fethiye with Mercedes XENTRY diagnostics directly in our workshop.',
+    leadRest: ' From A, B, C, E, and S-Class passenger cars to Vito and Sprinter commercial vans, we handle maintenance, gearbox care, engine work, and electronics with upfront written quotes.',
+    intro: 'With family craftsmanship since 1986, we pair experience with Mercedes-Benz engineering. Every electrical, mechanical, or transmission issue is diagnosed with XENTRY first, followed by a clear written quote specifying OEM-grade fluids and parts.',
+    scopeHeading: 'Mercedes-Benz Services',
+    items: [
+      'Mercedes XENTRY fault diagnostics and system calibration',
+      '722.9 7G-Tronic (236.14/236.15), 725.0 9G-Tronic (236.17) & 7G/8G-DCT service with XENTRY adaptation',
+      'Airmatic air suspension fault repair and height calibration',
+      'OM & M-series diesel and petrol engine servicing and rebuilds',
+      'DPF and AdBlue system diagnostics and repair',
+      'Priority support and roadside assistance for Vito & Sprinter commercial fleets',
+    ],
+    waBtn: 'Ask Mercedes Specialist on WhatsApp',
+    waText: 'Hello, I would like a written quote for Mercedes XENTRY diagnostics or servicing in Fethiye.',
+    callBtn: 'Call Now: 0554 881 20 21',
+    schemaName: 'Bursalı Oto Servis Fethiye - Mercedes Specialist',
+    schemaDesc: 'Independent Mercedes-Benz specialist in Fethiye with XENTRY diagnostics and upfront written quotes.',
+    serviceName: 'Mercedes-Benz Specialist Diagnostics & Repair',
+  },
+  ru: {
+    title: 'Спецсервис Mercedes в Фетхие | Диагностика XENTRY | Bursalı Oto',
+    description: 'Сервис Mercedes-Benz в Фетхие (легковые и Vito/Sprinter): диагностика XENTRY, обслуживание АКПП 7G/9G-Tronic и DCT, смета до начала работ.',
+    h1: 'Специализированный сервис Mercedes в Фетхие',
+    leadStrong: 'Да, в Фетхие мы обслуживаем Mercedes-Benz с применением дилерского комплекса Mercedes XENTRY.',
+    leadRest: ' Работаем с легковыми моделями A, B, C, E, S-класса и коммерческими Vito/Sprinter: предоставляем письменную смету до начала любых работ (семейный сервис с 1986 года).',
+    intro: 'С помощью Mercedes XENTRY мы точно определяем причину неисправности электрики, двигателя или трансмиссии, подбираем масла и детали строго по допускам BeVo/OEM и согласовываем стоимость заранее.',
+    scopeHeading: 'Услуги для Mercedes-Benz',
+    items: [
+      'Компьютерная диагностика и калибровка через Mercedes XENTRY',
+      'Обслуживание АКПП 722.9 7G-Tronic (236.14/236.15), 725.0 9G-Tronic (236.17) и 7G/8G-DCT с адаптацией в XENTRY',
+      'Ремонт и калибровка пневмоподвески Airmatic',
+      'ТО и ремонт дизельных и бензиновых двигателей серий OM и M',
+      'Диагностика и ремонт систем DPF и AdBlue',
+      'Оперативное обслуживание и техпомощь для Vito и Sprinter',
+    ],
+    waBtn: 'Написать мастеру Mercedes в WhatsApp',
+    waText: 'Здравствуйте! Нужна диагностика Mercedes XENTRY или обслуживание в Фетхие.',
+    callBtn: 'Позвонить: 0554 881 20 21',
+    schemaName: 'Bursalı Oto Servis - Отдел Mercedes (Фетхие)',
+    schemaDesc: 'Спецсервис Mercedes-Benz в Фетхие: диагностика XENTRY и обслуживание 7G/9G-Tronic.',
+    serviceName: 'Диагностика и ремонт Mercedes-Benz',
+  },
+  uk: {
+    title: 'Спецсервіс Mercedes у Фетхіє | Діагностика XENTRY | Bursalı Oto',
+    description: 'Сервіс Mercedes-Benz у Фетхіє (легкові та Vito/Sprinter): діагностика XENTRY, обслуговування АКПП 7G/9G-Tronic та DCT, письмовий кошторис.',
+    h1: 'Спеціалізований сервіс Mercedes у Фетхіє',
+    leadStrong: 'Так, у Фетхіє ми обслуговуємо Mercedes-Benz за допомогою марочного комплексу Mercedes XENTRY.',
+    leadRest: ' Працюємо з легковими моделями A, B, C, E, S-класу та комерційними Vito/Sprinter з письмовим погодженням вартості до початку робіт (сімейний сервіс з 1986 року).',
+    intro: 'Через Mercedes XENTRY ми точно знаходимо несправність електрики, двигуна чи трансмісії, підбираємо оливи за допусками BeVo/OEM та фіксуємо кошторис письмово.',
+    scopeHeading: 'Послуги для Mercedes-Benz',
+    items: [
+      'Діагностика та калібрування через Mercedes XENTRY',
+      'Сервіс АКПП 722.9 7G-Tronic, 725.0 9G-Tronic та 7G/8G-DCT з адаптацією в XENTRY',
+      'Діагностика, ремонт та калібрування пневмопідвіски Airmatic',
+      'ТО та ремонт двигунів серій OM і M',
+      'Вирішення проблем систем DPF та AdBlue',
+      'Швидка підтримка та допомога на дорозі для Vito і Sprinter',
+    ],
+    waBtn: 'Написати майстру Mercedes у WhatsApp',
+    waText: 'Добрий день! Потрібна діагностика Mercedes XENTRY або обслуговування у Фетхіє.',
+    callBtn: 'Зателефонувати: 0554 881 20 21',
+    schemaName: 'Bursalı Oto Servis - Відділ Mercedes (Фетхіє)',
+    schemaDesc: 'Спецсервіс Mercedes-Benz у Фетхіє: діагностика XENTRY та сервіс 7G/9G-Tronic.',
+    serviceName: 'Діагностика та ремонт Mercedes-Benz',
+  },
+  ar: {
+    title: 'صيانة مرسيدس في فتحية | فحص XENTRY | بورصالي أوتو',
+    description: 'مركز متخصص لسيارات مرسيدس بنز وفانات فيتو وسبرينتر في فتحية: فحص XENTRY، صيانة نواقل 7G/9G-Tronic و DCT وعرض سعر مكتوب قبل العمل.',
+    h1: 'مركز صيانة مرسيدس المتخصص في فتحية',
+    leadStrong: 'نعم، نقدم في فتحية خدمة صيانة مرسيدس بنز باستخدام جهاز الفحص المخصص Mercedes XENTRY في ورشتنا.',
+    leadRest: ' نخدم سيارات الفئات A و B و C و E و S إضافةً إلى فانات فيتو وسبرينتر مع تقديم عرض سعر مكتوب قبل بدء أي عمل (خبرة عائلية منذ 1986).',
+    intro: 'نحدد الأعطال الكهربائية والميكانيكية وأعطال نواقل الحركة بدقة عبر XENTRY، ثم نستخدم زيوت وقطع غيار وفق معايير BeVo و OEM بعد موافقتك على العرض المكتوب.',
+    scopeHeading: 'خدمات مرسيدس بنز',
+    items: [
+      'الفحص بالكمبيوتر والمعايرة عبر جهاز Mercedes XENTRY',
+      'صيانة نواقل 722.9 7G-Tronic و 725.0 9G-Tronic و 7G/8G-DCT مع المعايرة عبر XENTRY',
+      'إصلاح ومعايرة نظام التعليق الهوائي Airmatic',
+      'صيانة وتوضيب محركات الديزل والبنزين من فئات OM و M',
+      'حلول أعطال فلتر الديزل DPF ونظام AdBlue',
+      'دعم سريع وطوارئ لفانات فيتو وسبرينتر التجارية',
+    ],
+    waBtn: 'راسل خبير مرسيدس عبر واتساب',
+    waText: 'مرحباً، أرغب في حجز فحص Mercedes XENTRY أو صيانة سيارتي في فتحية.',
+    callBtn: 'اتصل الآن: 0554 881 20 21',
+    schemaName: 'بورصالي أوتو سيرفس - قسم مرسيدس فتحية',
+    schemaDesc: 'صيانة مرسيدس بنز في فتحية بجهاز XENTRY وعرض سعر مكتوب قبل التنفيذ.',
+    serviceName: 'فحص وصيانة مرسيدس بنز',
+  },
+};
+
 export async function generateMetadata({ params }) {
   const { locale } = await params;
-
-  const titles = {
-    tr: 'Fethiye Mercedes Özel Servisi | Mercedes XENTRY ile Arıza Tespiti ve Tamir',
-    en: 'Fethiye Mercedes-Benz Specialist Repair | Star Diagnosis',
-    ru: 'Специализированный автосервис Mercedes в Фетхие | Bursali Auto',
-    uk: 'Спеціалізований автосервіс Mercedes у Фетхіє | Bursali Auto',
-    ar: 'مركز صيانة مرسيدس المتخصص في فتحية | Bursali Auto',
-  };
-
-  const descriptions = {
-    tr: 'Fethiye\'de Mercedes-Benz otomobil ve Vito/Sprinter hafif ticari araçlarınız için Star Diagnosis ile bilgisayarlı arıza tespiti.',
-    en: 'Mercedes-Benz car and Vito/Sprinter fleet specialist service in Fethiye. Star Diagnosis fault code lookup and engine rebuild.',
-    ru: 'Ремонт легковых и коммерческих Mercedes-Benz в Фетхие с диагностикой Star Diagnosis.',
-    uk: 'Ремонт легкових та комерційних Mercedes-Benz у Фетхіє з діагностикою Star Diagnosis.',
-    ar: 'خدمة صيانة مرسيدس بنز وسيارات نقل فايتو وسبرينتر في فتحية مع تشخيص Star Diagnosis.',
-  };
+  const c = COPY[locale] || COPY.tr;
 
   return buildSEOContract({
     locale,
     path: '/fethiye-mercedes-servisi',
-    title: titles[locale] || titles.tr,
-    description: descriptions[locale] || descriptions.tr,
+    title: c.title,
+    description: c.description,
   });
 }
 
 export default async function MercedesServisiPage({ params }) {
   const { locale } = await params;
+  const c = COPY[locale] || COPY.tr;
+  const waHref = `https://wa.me/905548812021?text=${encodeURIComponent(c.waText)}`;
 
-  const h1Titles = {
-    tr: 'Fethiye Mercedes Özel Servisi',
-    en: 'Fethiye Mercedes Specialist Service',
-    ru: 'Специализированный сервис Mercedes в Фетхие',
-    uk: 'Спеціалізований сервіс Mercedes у Фетхіє',
-    ar: 'خدمة مرسيدس المتخصصة في فتحية',
-  };
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'AutoRepair',
+      name: c.schemaName,
+      description: c.schemaDesc,
+      telephone: '+90-554-881-20-21',
+      priceRange: '₺₺',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2',
+        addressLocality: 'Fethiye',
+        addressRegion: 'Muğla',
+        postalCode: '48300',
+        addressCountry: 'TR',
+      },
+      makesOffer: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: c.serviceName,
+          },
+        },
+      ],
+    },
+  ];
 
   return (
     <main style={{ paddingTop: '100px', minHeight: '100vh' }}>
       <div className="container">
         <div className="glass-panel" style={{ padding: '3rem', marginBottom: '3rem' }}>
-          <h1 style={{ color: 'var(--gold)', marginBottom: '1.5rem', fontSize: '2.5rem' }}>{h1Titles[locale] || h1Titles.tr}</h1>
-          
+          <h1 style={{ color: 'var(--gold)', marginBottom: '1.5rem', fontSize: '2.5rem' }}>{c.h1}</h1>
+
           <div className="answer-first-block" style={{ backgroundColor: 'rgba(255, 215, 0, 0.05)', padding: '1.5rem', borderRadius: '8px', borderLeft: '4px solid var(--gold)', marginBottom: '2rem' }}>
             <p style={{ fontSize: '1.2rem', lineHeight: '1.6', margin: 0 }}>
-              <strong>Evet, Fethiye'de Mercedes-Benz araçlara Mercedes XENTRY (Star Diagnosis) ile özel servis hizmeti sağlıyoruz.</strong> A, B, C, E, S serisi tüm binek araçların yanı sıra Vito, Sprinter gibi ticari grupların ağır bakım, motor rektifiye ve elektronik beyin onarımlarını yazılı garanti koşullarıyla yapıyoruz.
+              <strong>{c.leadStrong}</strong>
+              {c.leadRest}
             </p>
           </div>
 
           <p style={{ fontSize: '1.2rem', lineHeight: '1.8', marginBottom: '2rem' }}>
-            Bursalı Oto Servis olarak 40 yıllık tecrübemizi Mercedes-Benz'in üstün mühendisliğiyle buluşturuyoruz. Aracınızdaki elektriksel, mekanik veya şanzımanla ilgili arızaları önce cihazla tespit ediyor, parça seçimini sizinle yapıp garanti koşullarını yazılı olarak belirterek çözüyoruz.
+            {c.intro}
           </p>
 
-          <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Hizmetlerimiz</h2>
-          <ul style={{ listStyleType: 'disc', marginLeft: '2rem', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
-            <li>Mercedes XENTRY (Star Diagnosis) ile Bilgisayarlı Arıza Tespiti</li>
-            <li>7G-Tronic ve 9G-Tronic Otomatik Şanzıman Bakımı ve Revizyonu</li>
-            <li>Airmatic (Havalı Süspansiyon) Arıza Onarımı ve Kalibrasyonu</li>
-            <li>OM ve M Serisi Motor Revizyonları</li>
-            <li>DPF (Dizel Partikül Filtresi) ve AdBlue Sistemi Çözümleri</li>
-            <li>VIP Turizm Filoları İçin (Vito/Sprinter) Gece Vardiyalı Bakım</li>
+          <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>{c.scopeHeading}</h2>
+          <ul style={{ listStyleType: 'disc', marginInlineStart: '2rem', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
+            {c.items.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
           </ul>
 
           <TrustBadges />
 
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '3rem' }}>
-            <a href="https://wa.me/905548812021" target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ display: 'flex', alignItems: 'center' }}>
-              <span aria-hidden="true" style={{ marginRight: '8px' }}>💬</span> Mercedes Uzmanına Danış
+            <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ display: 'flex', alignItems: 'center' }}>
+              <span aria-hidden="true" style={{ marginInlineEnd: '8px' }}>💬</span> {c.waBtn}
             </a>
-            <a href="tel:+905548812021" className="btn btn-gold">Hemen Ara: 0554 881 20 21</a>
+            <a href="tel:+905548812021" className="btn btn-gold">{c.callBtn}</a>
           </div>
         </div>
       </div>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "AutoRepair",
-              "name": "Bursalı Oto Servis - Mercedes Departmanı",
-              "description": "Fethiye Mercedes Özel Servisi. Mercedes XENTRY ile arıza tespiti ve yazılı garanti koşullarıyla onarım.",
-              "priceRange": "$$$",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Fethiye",
-                "addressCountry": "TR"
-              },
-              "makesOffer": [
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Mercedes Arıza Tespiti ve Tamiri"
-                  }
-                }
-              ]
-            }
-          ])
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
     </main>
   );
