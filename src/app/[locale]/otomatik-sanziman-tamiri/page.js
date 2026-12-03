@@ -5,7 +5,7 @@ export async function generateMetadata({ params }) {
 
   const titles = {
     tr: 'Fethiye Otomatik Şanzıman Tamiri & Revizyonu | Yazılı Garanti Koşullarıyla',
-    en: 'Fethiye Automatic Transmission Repair & Rebuild | Guaranteed',
+    en: 'Fethiye Automatic Transmission Repair & Rebuild | Written Quote',
     ru: 'Ремонт и Ревизия АКПП в Фетхие | Гарантия письменно | Bursali Auto',
     uk: 'Ремонт та Ревізія АКПП у Фетхіє | Гарантія письмово | Bursali Auto',
     ar: 'إصلاح وتجديد ناقل الحركة الأوتوماتيكي في فتحية | ضمان مكتوب',
@@ -46,7 +46,7 @@ export default async function TransmissionPage({ params }) {
           
           <div className="answer-first-block" style={{ backgroundColor: 'rgba(255, 215, 0, 0.05)', padding: '1.5rem', borderRadius: '8px', borderLeft: '4px solid var(--gold)', marginBottom: '2rem' }}>
             <p style={{ fontSize: '1.2rem', lineHeight: '1.6', margin: 0 }}>
-              <strong>Evet, Fethiye'de DSG, ZF, Aisin, DCT ve PDK gibi tüm otomatik şanzıman tiplerinin tamirini ve garantili revizyonunu yapıyoruz.</strong> Vites geçişlerinde vuruntu, titreme, kaçırma veya şanzıman beyni (mekatronik) arızası yaşıyorsanız, 1986'dan beri süren ustalığımızla marka cihazlarıyla arızayı tespit ediyor, onarımı yazılı garanti koşullarıyla yapıyoruz.
+              <strong>Evet, Fethiye'de DSG, ZF, Aisin, DCT ve PDK gibi tüm otomatik şanzıman tiplerinin tamirini ve revizyonunu yapıyoruz.</strong> Vites geçişlerinde vuruntu, titreme, kaçırma veya şanzıman beyni (mekatronik) arızası yaşıyorsanız, 1986'dan beri süren ustalığımızla marka cihazlarıyla arızayı tespit ediyor, onarımı yazılı garanti koşullarıyla yapıyoruz.
             </p>
           </div>
 
@@ -58,7 +58,7 @@ export default async function TransmissionPage({ params }) {
           <ul style={{ listStyleType: 'disc', marginLeft: '2rem', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
             <li><strong>Tork Konvertörlü Şanzımanlar:</strong> Özellikle Volvo, Peugeot ve BMW araçlarda kullanılan Aisin ve ZF şanzımanların bakım ve onarımı.</li>
             <li><strong>Çift Kavrama (DSG / EDC / DCT):</strong> VAG grubu araçlarda sıkça karşılaşılan kavrama bitmesi, mekatronik (şanzıman beyni) arızaları.</li>
-            <li><strong>Şanzıman Beyni Tamiri ve Kodlama:</strong> Elektronik arızaların orijinal cihazlarla teşhisi ve yazılım güncellemeleri.</li>
+            <li><strong>Şanzıman Beyni Tamiri ve Kodlama:</strong> Elektronik arızaların marka cihazlarıyla teşhisi ve yazılım güncellemeleri.</li>
             <li><strong>Dinamik Yağ Değişimi:</strong> Özel makinelerle şanzıman içindeki eski yağın tamamını boşaltarak tam kapasite yeni yağ dolumu.</li>
           </ul>
 
@@ -66,14 +66,14 @@ export default async function TransmissionPage({ params }) {
           <div className="faq-section" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '3rem' }}>
             <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>DSG şanzıman mekatronik arızası tamir edilebilir mi?</h3>
-              <p style={{ color: 'var(--text-muted)' }}>Evet, Volkswagen, Audi, Skoda ve Seat araçlarda sık görülen DSG mekatronik kart yanması veya basınç tüpü arızalarını, orijinal parçalar kullanarak garantili bir şekilde onarıyor veya kodlamasını yapıyoruz.</p>
+              <p style={{ color: 'var(--text-muted)' }}>Evet, Volkswagen, Audi, Skoda ve Seat araçlarda sık görülen DSG mekatronik kart yanması veya basınç tüpü arızalarını, orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parçalarla onarıyor veya kodlamasını yapıyoruz.</p>
             </div>
             <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Şanzımandaki vuruntu neden olur?</h3>
               <p style={{ color: 'var(--text-muted)' }}>Vites geçişlerindeki vuruntu genellikle şanzıman beyni (valf gövdesi), eskimiş şanzıman yağı veya selenoid valf arızalarından kaynaklanır. Bilgisayarlı tespit ile net sorunu anında buluyoruz.</p>
             </div>
             <div>
-              <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Şanzıman onarımı ne kadar sürer ve garantili midir?</h3>
+              <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Şanzıman onarımı ne kadar sürer, garanti veriliyor mu?</h3>
               <p style={{ color: 'var(--text-muted)' }}>Mekatronik revizyonları genellikle 1-2 iş günü, tam şanzıman revizyonları ise parça teminine göre 3-5 iş günü sürebilmektedir. Garanti kapsamı ve süresi işe göre değişir ve yazılı olarak verilir.</p>
             </div>
           </div>
@@ -107,7 +107,7 @@ export default async function TransmissionPage({ params }) {
                   "name": "DSG şanzıman mekatronik arızası tamir edilebilir mi?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Evet, Volkswagen, Audi, Skoda ve Seat araçlarda sık görülen DSG mekatronik kart yanması veya basınç tüpü arızalarını, orijinal parçalar kullanarak garantili bir şekilde onarıyor veya kodlamasını yapıyoruz."
+                    "text": "Evet, Volkswagen, Audi, Skoda ve Seat araçlarda sık görülen DSG mekatronik kart yanması veya basınç tüpü arızalarını, orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parçalarla onarıyor veya kodlamasını yapıyoruz."
                   }
                 },
                 {
@@ -120,7 +120,7 @@ export default async function TransmissionPage({ params }) {
                 },
                 {
                   "@type": "Question",
-                  "name": "Şanzıman onarımı ne kadar sürer ve garantili midir?",
+                  "name": "Şanzıman onarımı ne kadar sürer, garanti veriliyor mu?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Mekatronik revizyonları genellikle 1-2 iş günü, tam şanzıman revizyonları ise parça teminine göre 3-5 iş günü sürebilmektedir. Garanti kapsamı ve süresi işe göre değişir ve yazılı olarak verilir."

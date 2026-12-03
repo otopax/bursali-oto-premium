@@ -5,8 +5,10 @@
 // Karar localStorage'da 'kvkk-consent' = 'accepted' | 'rejected' olarak saklanır.
 
 import { useEffect, useState } from 'react';
+import { UI_TEXT } from '@/lib/uiText';
 
 export default function CookieConsent({ locale = 'tr' }) {
+  const t = UI_TEXT[locale] || UI_TEXT.tr;
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export default function CookieConsent({ locale = 'tr' }) {
   return (
     <div
       role="dialog"
-      aria-label="Çerez onayı"
+      aria-label={t.cookieLabel}
       style={{
         position: 'fixed',
         left: '1rem',
@@ -51,10 +53,9 @@ export default function CookieConsent({ locale = 'tr' }) {
       }}
     >
       <p style={{ margin: '0 0 0.85rem' }}>
-        Bu sitede deneyiminizi iyileştirmek ve trafiği analiz etmek için çerezler
-        kullanıyoruz. Analitik çerezler yalnızca onayınızla çalışır. Ayrıntılar için{' '}
+        {t.cookieText}{' '}
         <a href={gizlilikHref} style={{ color: '#d4af37', textDecoration: 'underline' }}>
-          Gizlilik ve Çerez Politikası
+          {t.cookiePolicy}
         </a>
         .
       </p>
@@ -72,7 +73,7 @@ export default function CookieConsent({ locale = 'tr' }) {
             color: '#1a1a1a',
           }}
         >
-          Kabul Et
+          {t.accept}
         </button>
         <button
           onClick={() => decide('rejected')}
@@ -87,7 +88,7 @@ export default function CookieConsent({ locale = 'tr' }) {
             border: '1px solid rgba(255,255,255,0.35)',
           }}
         >
-          Yalnızca Zorunlu
+          {t.reject}
         </button>
       </div>
     </div>

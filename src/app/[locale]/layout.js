@@ -1,3 +1,4 @@
+import { UI_TEXT } from '@/lib/uiText';
 import { NextIntlClientProvider } from 'next-intl';
 import Link from 'next/link';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
@@ -90,7 +91,7 @@ export default async function RootLayout({ children, params }) {
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${inter.variable}`}>
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className={`${inter.variable}`}>
       <head>
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://static.cloudflareinsights.com" />
@@ -149,7 +150,7 @@ export default async function RootLayout({ children, params }) {
           }}
         >
           <span style={{ fontSize: '1.2rem' }}>🚨</span>
-          <span>Acil Çekici Çağır</span>
+          <span>{(UI_TEXT[locale] || UI_TEXT.tr).emergencyTow}</span>
         </Link>
         <style dangerouslySetInnerHTML={{__html: `
           @keyframes pulse {

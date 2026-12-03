@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { trackEvent } from '@/lib/tracking';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { UI_TEXT } from '@/lib/uiText';
 
 export default function MobileStickyCTA() {
   const [isVisible, setIsVisible] = useState(false);
@@ -49,7 +50,7 @@ export default function MobileStickyCTA() {
         margin: '0 auto',
       }}>
         <a 
-          href="https://wa.me/905548812021?text=Merhaba,%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." 
+          href={`https://wa.me/905548812021?text=${encodeURIComponent((UI_TEXT[locale] || UI_TEXT.tr).waMessage)}`} 
           target="_blank" 
           rel="noopener noreferrer"
           onClick={() => trackEvent('mobile_cta_click', { type: 'whatsapp' })}
@@ -91,7 +92,7 @@ export default function MobileStickyCTA() {
           }}
         >
           <span style={{ fontSize: '1.1rem' }}>🚨</span>
-          <span>Çekici</span>
+          <span>{(UI_TEXT[locale] || UI_TEXT.tr).tow}</span>
         </a>
       </div>
     </div>

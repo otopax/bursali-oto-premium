@@ -7,6 +7,47 @@ import { buildSEOContract } from '@/lib/seo/canonical';
 
 export const dynamic = 'force-dynamic';
 
+const CALL_PHONE_TEL = 'tel:+905548812021';
+const WA_NUMBER = '905548812021';
+
+const CALL_CTA_LABELS = {
+  tr: {
+    heading: 'Aracınızda bu belirti mi var?',
+    text: 'Önce arızayı tespit ediyor, işe başlamadan yazılı teklif veriyoruz.',
+    call: 'Hemen Ara',
+    whatsapp: 'WhatsApp ile Yaz',
+    waMessage: (t) => `Merhaba, "${t}" makalesini okudum; aracımda benzer bir belirti var. Bilgi alabilir miyim?`,
+  },
+  en: {
+    heading: 'Does your car show this symptom?',
+    text: 'We diagnose the fault first and give you a written quote before any work begins.',
+    call: 'Call Now',
+    whatsapp: 'Message on WhatsApp',
+    waMessage: (t) => `Hello, I read the article "${t}" and my car shows a similar symptom. Could I get some information?`,
+  },
+  ru: {
+    heading: 'Есть ли у вашего автомобиля этот признак?',
+    text: 'Сначала определяем неисправность и предоставляем письменное предложение до начала работ.',
+    call: 'Позвонить',
+    whatsapp: 'Написать в WhatsApp',
+    waMessage: (t) => `Здравствуйте, я прочитал статью "${t}", и у моего автомобиля похожий признак. Можно получить консультацию?`,
+  },
+  uk: {
+    heading: 'Чи є у вашому автомобілі ця ознака?',
+    text: 'Спочатку визначаємо несправність, а до початку робіт надаємо письмову пропозицію.',
+    call: 'Зателефонувати',
+    whatsapp: 'Написати у WhatsApp',
+    waMessage: (t) => `Добрий день, я прочитав статтю "${t}", і в моєму автомобілі схожа ознака. Чи можна отримати консультацію?`,
+  },
+  ar: {
+    heading: 'هل تلاحظ هذه الأعراض في سيارتك؟',
+    text: 'نشخّص العطل أولاً ونقدّم عرض سعر مكتوباً قبل بدء أي عمل.',
+    call: 'اتصل الآن',
+    whatsapp: 'راسلنا عبر واتساب',
+    waMessage: (t) => `مرحباً، قرأت مقالة "${t}" وتظهر في سيارتي علامة مشابهة. هل يمكنني الحصول على استشارة؟`,
+  },
+};
+
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
   const article = getArticleFromAnywhere(slug);
@@ -115,14 +156,27 @@ export default async function ArticlePage({ params }) {
           <MDXRenderer content={article.content} />
         </div>
 
-        {/* Footer Action */}
-        <div className="mt-12 text-center p-8 bg-gradient-to-r from-dark-800 to-dark-900 border border-white/10 rounded-2xl">
-          <h3 className="text-2xl font-bold text-white mb-3">Aracınızda bu arızayı mı yaşıyorsunuz?</h3>
-          <p className="text-gray-400 mb-6">Fethiye'deki uzman servisimizde orijinal cihazlarla kesin tespit yaptırın.</p>
-          <Link href={`/${locale}/iletisim`} className="inline-block px-8 py-4 bg-accent-gold text-dark-900 font-bold rounded-full hover:bg-white transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(212,175,55,0.3)]">
-            Hemen Randevu Alın
-          </Link>
-        </div>
+        {/* Call-to-action */}
+        <section className="mt-12 text-center p-8 md:p-10 bg-gradient-to-r from-dark-800 to-dark-900 border border-white/10 rounded-2xl">
+          {(() => {
+            const cta = CALL_CTA_LABELS[locale] || CALL_CTA_LABELS.tr;
+            const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(cta.waMessage(title || slug))}`;
+            return (
+              <>
+                <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">{cta.heading}</h2>
+                <p className="text-gray-400 mb-8 max-w-xl mx-auto">{cta.text}</p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                  <a href={CALL_PHONE_TEL} className="inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 bg-accent-gold text-dark-900 font-bold rounded-full hover:bg-white transition-all duration-300">
+                    {cta.call}
+                  </a>
+                  <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 bg-[#25D366] text-white font-bold rounded-full hover:opacity-90 transition-all duration-300">
+                    {cta.whatsapp}
+                  </a>
+                </div>
+              </>
+            );
+          })()}
+        </section>
       </div>
     </main>
   );

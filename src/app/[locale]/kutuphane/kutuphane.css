@@ -1,0 +1,405 @@
+/*
+ * Kütüphane sayfaları için Tailwind varsayılanlarıyla eşdeğer, kapsamlı (scoped) CSS.
+ * Proje Tailwind kullanmıyor; kütüphane sayfalarındaki sınıflar bu dosyada karşılanır.
+ * Tüm seçiciler .kutuphane-scope altındadır (siteye sızmaz).
+ * Altın renk: globals.css :root içindeki --accent-gold değişkeni.
+ */
+
+/* ---------- Scope kökü ---------- */
+.kutuphane-scope {
+  --kt-gold: var(--accent-gold, #d4af37);
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-gradient-from: transparent;
+  --tw-gradient-to: transparent;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+  max-width: 100%;
+  overflow-x: hidden;
+  color: #d1d5db;
+}
+
+/* ---------- Hafif reset (:where ile özgüllük 0; utility sınıfları ezilmez) ---------- */
+.kutuphane-scope :where(h1, h2, h3, h4, h5, h6, p, ul) {
+  margin: 0;
+}
+.kutuphane-scope :where(h1, h2, h3, h4, h5, h6, p, li, td, th, a) {
+  overflow-wrap: break-word;
+}
+.kutuphane-scope :where(svg:not([width]):not([height])) {
+  width: 1em;
+  height: 1em;
+}
+.kutuphane-scope :where(table) {
+  border-collapse: collapse;
+}
+
+/* ---------- Özel sınıf ---------- */
+.kutuphane-scope .container-custom {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* ---------- Düzen ---------- */
+.kutuphane-scope .block { display: block; }
+.kutuphane-scope .inline-block { display: inline-block; }
+.kutuphane-scope .flex { display: flex; }
+.kutuphane-scope .inline-flex { display: inline-flex; }
+.kutuphane-scope .grid { display: grid; }
+.kutuphane-scope .relative { position: relative; }
+.kutuphane-scope .absolute { position: absolute; }
+.kutuphane-scope .inset-0 { inset: 0; }
+.kutuphane-scope .z-10 { z-index: 10; }
+.kutuphane-scope .overflow-hidden { overflow: hidden; }
+.kutuphane-scope .overflow-x-auto { overflow-x: auto; }
+.kutuphane-scope .pointer-events-none { pointer-events: none; }
+.kutuphane-scope .object-contain { object-fit: contain; }
+.kutuphane-scope .flex-col { flex-direction: column; }
+.kutuphane-scope .flex-row { flex-direction: row; }
+.kutuphane-scope .flex-wrap { flex-wrap: wrap; }
+.kutuphane-scope .flex-1 { flex: 1 1 0%; }
+.kutuphane-scope .items-center { align-items: center; }
+.kutuphane-scope .justify-center { justify-content: center; }
+.kutuphane-scope .justify-between { justify-content: space-between; }
+.kutuphane-scope .mt-auto { margin-top: auto; }
+.kutuphane-scope .mx-auto { margin-left: auto; margin-right: auto; }
+.kutuphane-scope .whitespace-nowrap { white-space: nowrap; }
+.kutuphane-scope .truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kutuphane-scope .line-clamp-2,
+.kutuphane-scope .line-clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.kutuphane-scope .line-clamp-2 { -webkit-line-clamp: 2; }
+.kutuphane-scope .line-clamp-3 { -webkit-line-clamp: 3; }
+
+/* Grid: minmax(0,1fr) taşmayı önler (375px mobil) */
+.kutuphane-scope .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.kutuphane-scope .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kutuphane-scope .col-span-2 { grid-column: span 2 / span 2; }
+.kutuphane-scope .lg\:col-span-1 { grid-column: span 1 / span 1; }
+.kutuphane-scope .lg\:col-span-2 { grid-column: span 2 / span 2; }
+.kutuphane-scope .gap-2 { gap: 0.5rem; }
+.kutuphane-scope .gap-3 { gap: 0.75rem; }
+.kutuphane-scope .gap-4 { gap: 1rem; }
+.kutuphane-scope .gap-6 { gap: 1.5rem; }
+.kutuphane-scope .gap-12 { gap: 3rem; }
+.kutuphane-scope .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.5rem;
+}
+.kutuphane-scope .space-y-12 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 3rem;
+}
+
+/* ---------- Boyut ---------- */
+.kutuphane-scope .w-full { width: 100%; }
+.kutuphane-scope .w-auto { width: auto; }
+.kutuphane-scope .h-full { height: 100%; }
+.kutuphane-scope .w-1\.5 { width: 0.375rem; }
+.kutuphane-scope .h-8 { height: 2rem; }
+.kutuphane-scope .h-6 { height: 1.5rem; }
+.kutuphane-scope .w-16 { width: 4rem; }
+.kutuphane-scope .h-16 { height: 4rem; }
+.kutuphane-scope .w-4 { width: 1rem; }
+.kutuphane-scope .h-4 { height: 1rem; }
+.kutuphane-scope .h-\[400px\] { height: 400px; }
+.kutuphane-scope .min-h-screen { min-height: 100vh; }
+.kutuphane-scope .max-w-xl { max-width: 36rem; }
+.kutuphane-scope .max-w-3xl { max-width: 48rem; }
+.kutuphane-scope .max-w-4xl { max-width: 56rem; }
+.kutuphane-scope .max-w-none { max-width: none; }
+
+/* ---------- Boşluk (padding) ---------- */
+.kutuphane-scope .p-2 { padding: 0.5rem; }
+.kutuphane-scope .p-4 { padding: 1rem; }
+.kutuphane-scope .p-5 { padding: 1.25rem; }
+.kutuphane-scope .p-6 { padding: 1.5rem; }
+.kutuphane-scope .p-8 { padding: 2rem; }
+.kutuphane-scope .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.kutuphane-scope .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.kutuphane-scope .px-4 { padding-left: 1rem; padding-right: 1rem; }
+.kutuphane-scope .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.kutuphane-scope .px-8 { padding-left: 2rem; padding-right: 2rem; }
+.kutuphane-scope .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.kutuphane-scope .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.kutuphane-scope .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.kutuphane-scope .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.kutuphane-scope .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.kutuphane-scope .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+.kutuphane-scope .pl-4 { padding-left: 1rem; }
+.kutuphane-scope .pl-6 { padding-left: 1.5rem; }
+.kutuphane-scope .pb-2 { padding-bottom: 0.5rem; }
+.kutuphane-scope .pb-4 { padding-bottom: 1rem; }
+.kutuphane-scope .pb-24 { padding-bottom: 6rem; }
+.kutuphane-scope .pt-\[120px\] { padding-top: 120px; }
+
+/* ---------- Boşluk (margin) ---------- */
+.kutuphane-scope .mb-1 { margin-bottom: 0.25rem; }
+.kutuphane-scope .mb-2 { margin-bottom: 0.5rem; }
+.kutuphane-scope .mb-3 { margin-bottom: 0.75rem; }
+.kutuphane-scope .mb-4 { margin-bottom: 1rem; }
+.kutuphane-scope .mb-6 { margin-bottom: 1.5rem; }
+.kutuphane-scope .mb-8 { margin-bottom: 2rem; }
+.kutuphane-scope .mb-12 { margin-bottom: 3rem; }
+.kutuphane-scope .mb-16 { margin-bottom: 4rem; }
+.kutuphane-scope .mt-1 { margin-top: 0.25rem; }
+.kutuphane-scope .mt-2 { margin-top: 0.5rem; }
+.kutuphane-scope .mt-6 { margin-top: 1.5rem; }
+.kutuphane-scope .mt-8 { margin-top: 2rem; }
+.kutuphane-scope .mt-12 { margin-top: 3rem; }
+.kutuphane-scope .my-6 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+
+/* ---------- Tipografi ---------- */
+.kutuphane-scope .text-xs { font-size: 0.75rem; line-height: 1rem; }
+.kutuphane-scope .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.kutuphane-scope .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.kutuphane-scope .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.kutuphane-scope .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.kutuphane-scope .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.kutuphane-scope .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+.kutuphane-scope .text-5xl { font-size: 3rem; line-height: 1; }
+.kutuphane-scope .text-\[1\.05rem\] { font-size: 1.05rem; }
+.kutuphane-scope .font-medium { font-weight: 500; }
+.kutuphane-scope .font-semibold { font-weight: 600; }
+.kutuphane-scope .font-bold { font-weight: 700; }
+.kutuphane-scope .leading-tight { line-height: 1.25; }
+.kutuphane-scope .leading-relaxed { line-height: 1.625; }
+.kutuphane-scope .tracking-wider { letter-spacing: 0.05em; }
+.kutuphane-scope .uppercase { text-transform: uppercase; }
+.kutuphane-scope .italic { font-style: italic; }
+.kutuphane-scope .underline { text-decoration-line: underline; }
+.kutuphane-scope .underline-offset-4 { text-underline-offset: 4px; }
+.kutuphane-scope .text-left { text-align: left; }
+.kutuphane-scope .text-center { text-align: center; }
+.kutuphane-scope .list-disc { list-style-type: disc; }
+.kutuphane-scope .list-decimal { list-style-type: decimal; }
+.kutuphane-scope .list-inside { list-style-position: inside; }
+
+/* ---------- Metin renkleri ---------- */
+.kutuphane-scope .text-white { color: #fff; }
+.kutuphane-scope .text-white\/90 { color: rgb(255 255 255 / 0.9); }
+.kutuphane-scope .text-gray-300 { color: #d1d5db; }
+.kutuphane-scope .text-gray-400 { color: #9ca3af; }
+.kutuphane-scope .text-gray-500 { color: #6b7280; }
+.kutuphane-scope .text-red-400 { color: #f87171; }
+.kutuphane-scope .text-yellow-400 { color: #facc15; }
+.kutuphane-scope .text-green-400 { color: #4ade80; }
+.kutuphane-scope .text-dark-900 { color: #09090b; }
+.kutuphane-scope .text-accent-gold { color: var(--kt-gold); }
+
+/* ---------- Arka plan ---------- */
+.kutuphane-scope .bg-white { background-color: #fff; }
+.kutuphane-scope .bg-black { background-color: #000; }
+.kutuphane-scope .bg-dark-800 { background-color: #18181b; }
+.kutuphane-scope .bg-white\/5 { background-color: rgb(255 255 255 / 0.05); }
+.kutuphane-scope .bg-white\/10 { background-color: rgb(255 255 255 / 0.1); }
+.kutuphane-scope .bg-accent-gold { background-color: var(--kt-gold); }
+.kutuphane-scope .bg-accent-gold\/10 { background-color: color-mix(in srgb, var(--kt-gold) 10%, transparent); }
+.kutuphane-scope .bg-accent-gold\/20 { background-color: color-mix(in srgb, var(--kt-gold) 20%, transparent); }
+.kutuphane-scope .bg-\[\#25D366\] { background-color: #25d366; }
+
+.kutuphane-scope .bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--tw-gradient-stops)); }
+.kutuphane-scope .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+.kutuphane-scope .bg-gradient-to-t { background-image: linear-gradient(to top, var(--tw-gradient-stops)); }
+.kutuphane-scope .from-dark-900 {
+  --tw-gradient-from: #09090b;
+  --tw-gradient-to: rgb(9 9 11 / 0);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.kutuphane-scope .from-dark-800 {
+  --tw-gradient-from: #18181b;
+  --tw-gradient-to: rgb(24 24 27 / 0);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.kutuphane-scope .from-accent-gold\/5 {
+  --tw-gradient-from: color-mix(in srgb, var(--kt-gold) 5%, transparent);
+  --tw-gradient-to: color-mix(in srgb, var(--kt-gold) 0%, transparent);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.kutuphane-scope .to-black { --tw-gradient-to: #000; }
+.kutuphane-scope .to-dark-900 { --tw-gradient-to: #09090b; }
+.kutuphane-scope .to-transparent { --tw-gradient-to: transparent; }
+
+/* ---------- Kenarlık ---------- */
+.kutuphane-scope .border {
+  border-width: 1px;
+  border-style: solid;
+}
+.kutuphane-scope .border-b {
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+}
+.kutuphane-scope .border-l-4 {
+  border-left-width: 4px;
+  border-left-style: solid;
+}
+.kutuphane-scope .border-white\/5 { border-color: rgb(255 255 255 / 0.05); }
+.kutuphane-scope .border-white\/10 { border-color: rgb(255 255 255 / 0.1); }
+.kutuphane-scope .border-white\/20 { border-color: rgb(255 255 255 / 0.2); }
+.kutuphane-scope .border-accent-gold { border-color: var(--kt-gold); }
+.kutuphane-scope .border-accent-gold\/20 { border-color: color-mix(in srgb, var(--kt-gold) 20%, transparent); }
+.kutuphane-scope .border-accent-gold\/30 { border-color: color-mix(in srgb, var(--kt-gold) 30%, transparent); }
+.kutuphane-scope .rounded { border-radius: 0.25rem; }
+.kutuphane-scope .rounded-lg { border-radius: 0.5rem; }
+.kutuphane-scope .rounded-xl { border-radius: 0.75rem; }
+.kutuphane-scope .rounded-2xl { border-radius: 1rem; }
+.kutuphane-scope .rounded-full { border-radius: 9999px; }
+.kutuphane-scope .rounded-r-lg {
+  border-top-right-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+}
+.kutuphane-scope .rounded-r-2xl {
+  border-top-right-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+}
+
+/* ---------- Gölge / opaklık / geçiş / dönüşüm ---------- */
+.kutuphane-scope .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+.kutuphane-scope .shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+.kutuphane-scope .opacity-0 { opacity: 0; }
+.kutuphane-scope .opacity-100 { opacity: 1; }
+.kutuphane-scope .transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.kutuphane-scope .transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.kutuphane-scope .transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.kutuphane-scope .transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.kutuphane-scope .duration-200 { transition-duration: 200ms; }
+.kutuphane-scope .duration-300 { transition-duration: 300ms; }
+.kutuphane-scope .duration-500 { transition-duration: 500ms; }
+
+/* Dönüşüm: Tailwind v3 benzeri, tüm dönüşüm sınıfları aynı tam ifadeyi kullanır */
+.kutuphane-scope .transform,
+.kutuphane-scope .translate-x-\[-10px\],
+.kutuphane-scope .scale-105,
+.kutuphane-scope .scale-110 {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.kutuphane-scope .translate-x-\[-10px\] { --tw-translate-x: -10px; }
+.kutuphane-scope .scale-105 { --tw-scale-x: 1.05; --tw-scale-y: 1.05; }
+.kutuphane-scope .scale-110 { --tw-scale-x: 1.1; --tw-scale-y: 1.1; }
+
+/* ---------- Hover (yalnızca hover-capable cihazlarda değil, :hover ile) ---------- */
+.kutuphane-scope .hover\:bg-white:hover { background-color: #fff; }
+.kutuphane-scope .hover\:bg-white\/5:hover { background-color: rgb(255 255 255 / 0.05); }
+.kutuphane-scope .hover\:bg-white\/10:hover { background-color: rgb(255 255 255 / 0.1); }
+.kutuphane-scope .hover\:bg-accent-gold\/10:hover { background-color: color-mix(in srgb, var(--kt-gold) 10%, transparent); }
+.kutuphane-scope .hover\:border-accent-gold\/30:hover { border-color: color-mix(in srgb, var(--kt-gold) 30%, transparent); }
+.kutuphane-scope .hover\:border-accent-gold\/50:hover { border-color: color-mix(in srgb, var(--kt-gold) 50%, transparent); }
+.kutuphane-scope .hover\:text-accent-gold:hover { color: var(--kt-gold); }
+.kutuphane-scope .hover\:text-white:hover { color: #fff; }
+.kutuphane-scope .hover\:opacity-90:hover { opacity: 0.9; }
+.kutuphane-scope .hover\:scale-105:hover { --tw-scale-x: 1.05; --tw-scale-y: 1.05; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+
+/* ---------- group-hover (üst .group:hover) ---------- */
+.kutuphane-scope .group:hover .group-hover\:scale-110 { --tw-scale-x: 1.1; --tw-scale-y: 1.1; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.kutuphane-scope .group:hover .group-hover\:translate-x-0 { --tw-translate-x: 0; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.kutuphane-scope .group:hover .group-hover\:opacity-100 { opacity: 1; }
+.kutuphane-scope .group:hover .group-hover\:gap-2 { gap: 0.5rem; }
+.kutuphane-scope .group:hover .group-hover\:text-accent-gold { color: var(--kt-gold); }
+
+/* ---------- Responsive (mobile-first, min-width) ---------- */
+@media (min-width: 640px) {
+  .kutuphane-scope .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kutuphane-scope .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kutuphane-scope .sm\:flex-row { flex-direction: row; }
+  .kutuphane-scope .sm\:w-auto { width: auto; }
+}
+
+@media (min-width: 768px) {
+  .kutuphane-scope .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kutuphane-scope .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kutuphane-scope .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kutuphane-scope .md\:col-span-1 { grid-column: span 1 / span 1; }
+  .kutuphane-scope .md\:flex-row { flex-direction: row; }
+  .kutuphane-scope .md\:items-center { align-items: center; }
+  .kutuphane-scope .md\:p-10 { padding: 2.5rem; }
+  .kutuphane-scope .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+  .kutuphane-scope .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  .kutuphane-scope .md\:text-5xl { font-size: 3rem; line-height: 1; }
+}
+
+@media (min-width: 1024px) {
+  .kutuphane-scope .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kutuphane-scope .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* ---------- Makale gövdesi (MDX) tipografisi ---------- */
+.kutuphane-scope article.prose {
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #d1d5db;
+  overflow-wrap: break-word;
+}
+.kutuphane-scope .prose p {
+  margin: 0 0 1.25rem;
+  line-height: 1.75;
+}
+.kutuphane-scope .prose h1,
+.kutuphane-scope .prose h2,
+.kutuphane-scope .prose h3 {
+  line-height: 1.3;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+}
+.kutuphane-scope .prose h1 { margin-top: 2rem; }
+.kutuphane-scope .prose h3 { margin-top: 1.75rem; margin-bottom: 0.75rem; }
+.kutuphane-scope .prose ul,
+.kutuphane-scope .prose ol {
+  margin: 0 0 1.5rem;
+  padding-left: 1.5rem;
+  list-style-position: outside;
+}
+.kutuphane-scope .prose ul { list-style-type: disc; }
+.kutuphane-scope .prose ol { list-style-type: decimal; }
+.kutuphane-scope .prose li {
+  margin: 0.375rem 0;
+  padding-left: 0.25rem;
+}
+.kutuphane-scope .prose li::marker {
+  color: var(--kt-gold);
+}
+.kutuphane-scope .prose strong {
+  color: #fff;
+  font-weight: 600;
+}
+.kutuphane-scope .prose a {
+  color: var(--kt-gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.kutuphane-scope .prose a:hover {
+  color: #fff;
+}
+.kutuphane-scope .prose-invert {
+  color: #d1d5db;
+}

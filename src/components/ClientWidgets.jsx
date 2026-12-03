@@ -29,7 +29,7 @@ export default function ClientWidgets({ locale }) {
       <CookieConsent locale={locale} />
       {loadWidgets && (
         <>
-          <WhatsAppButton />
+          <WhatsAppButton locale={locale} />
           <MobileStickyCTA />
           {/* Yapay zekâ sohbet asistanı yapım aşamasında: yayına hazır olunca geri açılacak */}
           {false && <Chatbot />}

@@ -12,8 +12,8 @@ export async function generateMetadata({ params }) {
   };
 
   const descriptions = {
-    tr: 'Fethiye\'de Porsche, Mercedes, BMW ve Audi premium araçlarınız için orijinal PIWIS, ODIS arıza tespiti ve garantili bakım onarım servisi.',
-    en: 'Specialist repair service for Porsche, Mercedes, BMW and Audi in Fethiye using official PIWIS and ODIS diagnostic tools.',
+    tr: 'Fethiye\'de Porsche, Mercedes, BMW ve Audi premium araçlarınız için PIWIS ve ODIS ile arıza tespiti, bakım ve onarım servisi.',
+    en: 'Specialist repair service for Porsche, Mercedes, BMW and Audi in Fethiye using PIWIS and ODIS diagnostic tools.',
     ru: 'Профессиональный ремонт Porsche, Mercedes, BMW, Audi в Фетхие на дилерском оборудовании PIWIS и ODIS.',
     uk: 'Професійний ремонт Porsche, Mercedes, BMW, Audi у Фетхіє на дилерському обладнанні PIWIS та ODIS.',
     ar: 'خدمة صيانة واختبار سيارات بورش ومرسيدس وبي إم دبليو وآودي في فتحية بأجهزة الأصيلة.',
@@ -54,7 +54,7 @@ export default async function PorscheMercedesPage({ params }) {
             Fethiye bölgesinde <strong>Porsche, Mercedes-Benz, BMW, Audi ve Land Rover</strong> marka premium araçlarınızın arıza tespiti ve ağır mekanik bakımları konusunda uzmanlaşmış bir kurumuz. Aracınızı sıradan sanayi yöntemlerine teslim etmek yerine, <strong>marka diagnostik cihazlarıyla</strong>, önce arızayı tespit eden bir serviste çözüm alın.
           </p>
 
-          <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Orijinal Cihazlarla Kesin Arıza Tespiti</h2>
+          <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>Marka Cihazlarıyla Arıza Tespiti</h2>
           <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
             Premium araçların beyin (ECU) sistemleri son derece karmaşıktır. Servisimizde deneme-yanılma yöntemine yer yoktur. Porsche için <strong>PIWIS</strong>, VAG grubu (Audi, Volkswagen) için <strong>ODIS</strong> ve BMW/Mercedes için ISTA ve XENTRY yazılımlarını kullanarak aracınızdaki arızayı önce tespit ediyoruz.
           </p>
@@ -63,7 +63,7 @@ export default async function PorscheMercedesPage({ params }) {
           <ul style={{ listStyleType: 'disc', marginLeft: '2rem', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
             <li>Ağır mekanik onarım ve motor revizyonu (garanti koşulları yazılı)</li>
             <li>Havalı süspansiyon (Air Suspension) arıza onarımı ve değişimi</li>
-            <li>Orijinal yedek parça temini ve değişimi</li>
+            <li>Orijinal veya orijinale yakın yedek parça temini ve değişimi</li>
             <li>Elektronik beyin programlama ve kodlama</li>
           </ul>
 
@@ -97,7 +97,7 @@ export default async function PorscheMercedesPage({ params }) {
               "@context": "https://schema.org",
               "@type": "AutoRepair",
               "name": "Bursalı Oto Servis - Premium Araç Departmanı",
-              "description": "Fethiye Porsche, BMW, Mercedes Özel Servisi. Orijinal PIWIS ve ODIS cihazlarıyla bilgisayarlı arıza tespiti.",
+              "description": "Fethiye Porsche, BMW, Mercedes Özel Servisi. PIWIS ve ODIS cihazlarıyla bilgisayarlı arıza tespiti.",
               "priceRange": "$$$",
               "address": {
                 "@type": "PostalAddress",

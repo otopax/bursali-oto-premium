@@ -2,16 +2,17 @@
 
 import { useState } from 'react';
 import { trackEvent } from '@/lib/tracking';
+import { UI_TEXT } from '@/lib/uiText';
 
-export default function WhatsAppButton() {
+export default function WhatsAppButton({ locale = 'tr' }) {
+  const t = UI_TEXT[locale] || UI_TEXT.tr;
   const [isHovered, setIsHovered] = useState(false);
 
   return (
     <a 
-      href="https://wa.me/905548812021?text=Merhaba,%20web%20sitenizden%20ula%C5%9F%C4%B1yorum.%20Arac%C4%B1m%C4%B1n%20servis%20ve%20bak%C4%B1m%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+      href={`https://wa.me/905548812021?text=${encodeURIComponent(t.waMessage)}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="WhatsApp İletişim Hattı"
       className={`animate-pulse-ring desktop-only ${isHovered ? 'scale-110 -translate-y-1' : 'scale-100'}`}
       onClick={() => trackEvent('whatsapp_tiklama', { type: 'floating_button' })}
       style={{
@@ -48,7 +49,7 @@ export default function WhatsAppButton() {
         whiteSpace: 'nowrap',
         boxShadow: '0 2px 5px rgba(0,0,0,0.2)'
       }}>
-        Hemen Ulaşın!
+        {t.contactNow}
       </div>
       
       {/* WhatsApp SVG Icon */}

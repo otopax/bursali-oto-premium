@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: `Fethiye ${TitleBrand} Servisi | Özel Servis ve Tamir`,
-    description: `Fethiye'de ${TitleBrand} marka aracınız için profesyonel, garantili özel servis, periyodik bakım ve arıza onarım hizmeti.`,
+    description: `Fethiye'de ${TitleBrand} marka aracınız için profesyonel özel servis, periyodik bakım ve arıza onarım hizmeti.`,
     ...buildSEOContract({ locale, path: `/fethiye/${servis}`, title: `Fethiye ${TitleBrand} Servisi`, description: `Fethiye ${TitleBrand} özel servisi.` })
   };
 }
@@ -47,13 +47,13 @@ export default async function FethiyeBrandServicePage({ params }) {
         <h1 style={{ fontSize: '3rem', color: '#fff' }}>Fethiye <span style={{ color: 'var(--accent-gold)' }}>{TitleBrand}</span> Özel Servisi</h1>
         <p style={{ marginTop: '2rem', color: 'var(--text-muted)', fontSize: '1.2rem', lineHeight: '1.8' }}>
           Bursalı Oto Servis, Fethiye ve çevre bölgelerde {TitleBrand} kullanıcılarına en yüksek standartlarda yüksek titizlikle özel servis hizmeti sağlamaktadır. 
-          En güncel arıza tespit (DTC) cihazlarımız ve {TitleBrand} marka araçlarda uzmanlaşmış teknisyenlerimizle aracınızın performansını ve güvenliğini garanti altına alıyoruz.
+          En güncel arıza tespit (DTC) cihazlarımız ve {TitleBrand} marka araçlarda uzmanlaşmış teknisyenlerimizle aracınızdaki sorunu önce tespit ediyor, işe başlamadan yazılı teklif veriyoruz.
         </p>
         
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginTop: '3rem' }}>
           <div style={{ background: '#111', padding: '2rem', borderRadius: '8px', border: '1px solid #333' }}>
             <h3 style={{ color: '#fff', marginBottom: '1rem' }}>{TitleBrand} Periyodik Bakım</h3>
-            <p style={{ color: '#aaa' }}>Orijinal ve OEM onaylı yedek parçalar kullanarak {TitleBrand} aracınızın uzun ömürlü ve performanslı kalmasını sağlıyoruz.</p>
+            <p style={{ color: '#aaa' }}>Orijinal veya orijinale yakın, güvenilirliği kanıtlanmış parçalarla {TitleBrand} aracınızın uzun ömürlü ve performanslı kalmasını sağlıyoruz.</p>
           </div>
           <div style={{ background: '#111', padding: '2rem', borderRadius: '8px', border: '1px solid #333' }}>
             <h3 style={{ color: '#fff', marginBottom: '1rem' }}>Arıza Tespiti ve Onarımı</h3>

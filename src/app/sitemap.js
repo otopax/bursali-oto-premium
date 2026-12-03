@@ -23,6 +23,8 @@ const STATIC_PATHS = [
   // SEO landing pages
   '/fethiye-7-24-oto-cekici',
   '/english-speaking-mechanic',
+  '/fethiye-bmw-servisi',
+  '/fethiye-mercedes-servisi',
   '/porsche-mercedes-ozel-servis',
   '/otomatik-sanziman-tamiri',
   '/seffaf-fiyatlandirma',

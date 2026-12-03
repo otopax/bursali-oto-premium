@@ -1,7 +1,16 @@
 import HamburgerMenu from './HamburgerMenu';
 import Link from 'next/link';
 
+const LABELS = {
+  tr: ['Kütüphane', 'VIP Garaj', 'Hakkımızda', 'Fiyatlandırma'],
+  en: ['Library', 'VIP Garage', 'About Us', 'Pricing'],
+  ru: ['Библиотека', 'VIP-гараж', 'О нас', 'Цены'],
+  uk: ['Бібліотека', 'VIP-гараж', 'Про нас', 'Ціни'],
+  ar: ['المكتبة', 'كراج VIP', 'من نحن', 'الأسعار'],
+};
+
 export default function Navigation({ locale }) {
+  const [library, garage, about, pricing] = LABELS[locale] || LABELS.en;
   return (
     <nav className="navbar">
       <div className="container nav-container">
@@ -15,19 +24,19 @@ export default function Navigation({ locale }) {
         {/* Desktop and Mobile Menu Links */}
         <div className="nav-links">
           <Link href={`/${locale}/kutuphane`} aria-label="Kütüphane" className="nav-link">
-            {locale === 'tr' ? 'Kütüphane' : 'Library'}
+            {library}
           </Link>
 
           <Link href={`/${locale}/vip-garaj`} aria-label="VIP Garaj" className="nav-link">
-            {locale === 'tr' ? 'VIP Garaj' : 'VIP Garage'}
+            {garage}
           </Link>
           
           <Link href={`/${locale}/hakkimizda`} aria-label="Hakkımızda" className="nav-link">
-            {locale === 'tr' ? 'Hakkımızda' : 'About Us'}
+            {about}
           </Link>
 
           <Link href={`/${locale}/seffaf-fiyatlandirma`} aria-label="Şeffaf Fiyatlandırma" className="nav-link">
-            {locale === 'tr' ? 'Fiyatlandırma' : 'Pricing'}
+            {pricing}
           </Link>
           
         </div>

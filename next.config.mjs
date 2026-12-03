@@ -92,9 +92,21 @@ const nextConfig = {
         destination: '/:locale/kutuphane',
         permanent: true,
       },
+      // Makale adları en az iki tire içerir; marka sayfaları (bmw, mercedes-benz) içermez.
+      {
+        source: '/:locale(tr|en|ru|uk|ar)/ariza-cozumleri/:slug([a-z0-9]+(?:-[a-z0-9]+){2,})',
+        destination: '/:locale/kutuphane/makale/:slug',
+        permanent: true,
+      },
       {
         source: '/:locale(tr|en|ru|uk|ar)/ariza-cozumleri/:path*',
         destination: '/:locale/kutuphane/:path*',
+        permanent: true,
+      },
+      // Daha önce eski kalıcı yönlendirmeyi izlemiş tarayıcı ve botlar için
+      {
+        source: '/:locale(tr|en|ru|uk|ar)/kutuphane/:slug([a-z0-9]+(?:-[a-z0-9]+){2,})',
+        destination: '/:locale/kutuphane/makale/:slug',
         permanent: true,
       },
       {
