@@ -39,6 +39,7 @@ export default async function GizlilikPage({ params }) {
       <h2>2. Toplanan Veriler</h2>
       <ul>
         <li>İletişim/randevu formları: ad, telefon, e-posta, araç plakası, araç bilgisi.</li>
+        <li>WhatsApp ve telefon ön kabul kayıtları: yalnızca doğru şanzıman ve parça kodunu tespit etmek ve işlem öncesi yazılı teklif hazırlamak amacıyla paylaşılan araç şasi numarası (VIN), ruhsat fotoğrafı ve kilometre bilgisi.</li>
         <li>Hizmet kayıtları: iş emri, servis geçmişi, fatura bilgileri.</li>
         <li>Teknik veriler: IP adresi, tarayıcı bilgisi, çerez tanımlayıcıları.</li>
       </ul>

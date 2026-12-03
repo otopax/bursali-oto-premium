@@ -39,8 +39,8 @@ export default async function KvkkPage({ params }) {
 
       <h2>2. İşlenen Kişisel Veriler</h2>
       <p>
-        Kimlik ve iletişim verileri (ad-soyad, telefon, e-posta), araç bilgileri
-        (plaka, marka/model), hizmet ve finansal veriler (iş emri, servis geçmişi,
+        Kimlik ve iletişim verileri (ad-soyad, telefon, e-posta), araç ve ön kabul bilgileri
+        (plaka, marka/model, WhatsApp üzerinden ön teklif amacıyla paylaşılan araç şasi numarası (VIN) ve ruhsat görselleri), hizmet ve finansal veriler (iş emri, servis geçmişi,
         fatura) ve işlem güvenliği verileri (IP, çerez kayıtları).
       </p>
 
