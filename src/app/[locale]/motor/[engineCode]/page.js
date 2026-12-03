@@ -17,11 +17,11 @@ export async function generateMetadata({ params }) {
   };
 
   const descriptions = {
-    tr: `${engineName} motor kodlu premium araçlarda en sık görülen kronik arızalar, kök nedenleri ve garantili tamir çözümleri.`,
-    en: `${engineName} engine code common faults, root causes and guaranteed repair solutions at Bursali Auto Repair Fethiye.`,
-    ru: `Частые неисправности двигателя ${engineName} и гарантированный ремонт в автосервисе Bursali Fethiye.`,
-    uk: `Найпоширеніші несправності двигуна ${engineName} та гарантований ремонт в автосервісі Bursali Fethiye.`,
-    ar: `أكثر أعطال محركات ${engineName} شيوعاً وأسبابها وحلول الإصلاح المضمونة في ورشة بورصالي فتحية.`,
+    tr: `${engineName} motor kodlu premium araçlarda en sık görülen kronik arızalar, kök nedenleri ve onarım yaklaşımı.`,
+    en: `${engineName} engine code common faults, root causes and how we repair them at Bursali Auto Repair Fethiye.`,
+    ru: `Частые неисправности двигателя ${engineName} и ремонт в автосервисе Bursali Fethiye.`,
+    uk: `Найпоширеніші несправності двигуна ${engineName} та ремонт в автосервісі Bursali Fethiye.`,
+    ar: `أكثر أعطال محركات ${engineName} شيوعاً وأسبابها وحلول الإصلاح في ورشة بورصالي فتحية.`,
   };
 
   return {
