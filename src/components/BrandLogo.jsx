@@ -5,10 +5,15 @@ import Image from 'next/image';
 export default function BrandLogo({ brand }) {
   const [error, setError] = useState(false);
   // Google favicon servisi bazı alan adlarında küre simgesi döndürüyor
-  const DOMAIN_OVERRIDES = { bmw: 'bmw.de', 'land-rover': 'landrover.com' };
+  const DOMAIN_OVERRIDES = {
+    bmw: 'bmw.de', 'land-rover': 'landrover.com', renault: 'renault.com.tr',
+    dacia: 'dacia.com.tr', skoda: 'skoda.com.tr',
+  };
+  // rover.com marka ile ilgisiz bir site: baş harf göster
+  const noLogo = brand?.slug === 'rover';
   const domain = DOMAIN_OVERRIDES[brand?.slug] || (brand?.slug || '').replace('-benz', '') + '.com';
 
-  if (error) {
+  if (error || noLogo) {
     return (
       <div className="absolute inset-0 flex items-center justify-center bg-dark-800 text-accent-gold font-bold text-xl rounded-full uppercase z-10">
         {(brand?.name || 'OT').substring(0, 2)}
