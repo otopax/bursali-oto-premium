@@ -34,7 +34,7 @@ export default async function KvkkPage({ params }) {
       <p>
         Bursalı Oto Servis (Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2, 48300 Fethiye / Muğla), veri sorumlusu
         sıfatıyla kişisel verilerinizi aşağıda açıklanan çerçevede işler.
-        İletişim: +90 554 881 20 21 · 0252 614 15 86.
+        İletişim: +90 554 881 20 21 · +90 252 614 15 86.
       </p>
 
       <h2>2. İşlenen Kişisel Veriler</h2>

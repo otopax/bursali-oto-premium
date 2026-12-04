@@ -209,7 +209,7 @@ export default async function AboutPage({ params }) {
         foundingDate: '1986',
         url: businessData.url,
         image: `${SITE_URL}/bg.webp`,
-        telephone: '+90-554-881-20-21',
+        telephone: '+905548812021',
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2',

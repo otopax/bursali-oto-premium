@@ -4,6 +4,7 @@ import TrustBadges from '@/components/TrustBadges';
 import { getTranslations } from 'next-intl/server';
 import { container } from '@/application/di/container';
 import { buildSEOContract } from '@/lib/seo/canonical';
+import { businessData } from '@/lib/business';
 import { setRequestLocale } from 'next-intl/server';
 import Reveal from '@/components/anim/Reveal';
 import dynamic from 'next/dynamic';
@@ -153,7 +154,7 @@ export async function generateMetadata({ params }) {
   };
 
   const descriptions = {
-    tr: '1986\'dan beri Fethiye\'de BMW, Mercedes, Audi, Porsche ve VW servisi. Önce teşhis, sonra yazılı teklif. 7/24 çekici: 0554 881 20 21.',
+    tr: '1986\'dan beri Fethiye\'de BMW, Mercedes, Audi, Porsche ve VW servisi. Önce teşhis, sonra yazılı teklif. 7/24 çekici: +90 554 881 20 21.',
     en: 'English-speaking car service in Fethiye since 1986: BMW, Mercedes, Audi, Porsche, VW. Diagnosis first, written quote before any work. 24/7 tow.',
     ru: 'Ремонт премиум автомобилей в Фетхие. Диагностика на оборудовании PIWIS, ODIS, ISTA, XENTRY. Эвакуатор 24/7.',
     uk: 'Ремонт преміум автомобілів у Фетхіє. Діагностика на обладнанні PIWIS, ODIS, ISTA, XENTRY. Евакуатор 24/7.',
@@ -428,8 +429,8 @@ export default async function Home({ params }) {
           <div className="glass-panel">
             <h3 style={{ color: 'var(--accent-gold)' }}>{t('contactInfoTitle')}</h3>
             <p><strong>{hx.addressLabel}</strong> {t('contactAddress')}</p>
-            <p><strong>{t('contactPhone1')}</strong> <a href="tel:+905548812021" style={{ color: '#93c5fd', textDecoration: 'underline', textUnderlineOffset: '3px' }}>+90 554 881 20 21</a></p>
-            <p><strong>{t('contactPhone2')}</strong> <a href="tel:+902526141586" style={{ color: 'var(--text-light)' }}>0252 614 15 86</a></p>
+            <p><strong>{t('contactPhone1')}</strong> <a href={`tel:${businessData.telephone}`} style={{ color: '#93c5fd', textDecoration: 'underline', textUnderlineOffset: '3px' }}>{businessData.telephoneDisplay}</a></p>
+            <p><strong>{t('contactPhone2')}</strong> <a href={`tel:${businessData.telephoneLandline}`} style={{ color: 'var(--text-light)' }}>{businessData.telephoneLandlineDisplay}</a></p>
             <p><strong>{hx.hoursLabel}</strong> {t('contactHours')}</p>
             <div style={{ marginTop: '2rem' }}>
               <a href={`https://wa.me/905548812021?text=${encodeURIComponent(ui.waMessage)}`} className="btn btn-gold" style={{ display: 'block', textAlign: 'center' }} target="_blank" rel="noopener noreferrer">
@@ -471,6 +472,11 @@ export default async function Home({ params }) {
         <div className="container">
           <h3 style={{ color: 'var(--text-light)' }}>BURSALI OTO SERVİS</h3>
           <p>{t('footerAddress')}</p>
+          <p style={{ margin: '0.75rem 0' }}>
+            <a href={`tel:${businessData.telephone}`} style={{ color: 'var(--text-light)' }}>{businessData.telephoneDisplay}</a>
+            {' · '}
+            <a href={`tel:${businessData.telephoneLandline}`} style={{ color: 'var(--text-light)' }}>{businessData.telephoneLandlineDisplay}</a>
+          </p>
           
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', margin: '1.5rem 0', flexWrap: 'wrap' }}>
             <Link href={`/${locale}/hakkimizda`} title={t('footerAbout')} style={{ color: 'var(--text-light)', textDecoration: 'none', padding: '12px 0', minWidth: '48px', display: 'inline-block' }}>{t('footerAbout')}</Link>

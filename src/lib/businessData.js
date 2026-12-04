@@ -15,6 +15,8 @@ export const businessData = {
   contact: {
     phone: "+905548812021",
     phoneDisplay: "+90 554 881 20 21",
+    landline: "+902526141586",
+    landlineDisplay: "+90 252 614 15 86",
     whatsapp: "https://wa.me/905548812021"
   },
   openingHours: [

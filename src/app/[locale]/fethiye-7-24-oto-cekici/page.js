@@ -4,11 +4,11 @@ import PremiumWorkshopMatrix from '@/components/PremiumWorkshopMatrix';
 const COPY = {
   tr: {
     title: '7/24 Fethiye Oto Çekici ve Yol Yardım | Bursalı Oto Servis',
-    description: 'Fethiye, Göcek, Ölüdeniz, Seydikemer, Ortaca, Dalaman, Kaş ve Kalkan hattında 3 adet çekici ile 7/24 oto kurtarma. WhatsApp ile konum gönderin: 0554 881 20 21.',
+    description: 'Fethiye, Göcek, Ölüdeniz, Seydikemer, Ortaca, Dalaman, Kaş ve Kalkan hattında 3 adet çekici ile 7/24 oto kurtarma. WhatsApp ile konum gönderin: +90 554 881 20 21.',
     badge: '🛡️ 7/24 Kesintisiz Acil Çekici (3 Araçlık Filo)',
     h1: 'Fethiye 7/24 Oto Çekici ve Yol Yardım',
     leadStrong: 'Fethiye ve çevresinde 7/24 oto çekici ve yol yardım hizmeti veriyoruz.',
-    leadRest: ' WhatsApp üzerinden konumunuzu paylaştıktan sonra en yakın uygun çekicimizi yönlendiriyoruz. Bünyemizdeki 3 adet donanımlı çekici ile Fethiye, Göcek, Ölüdeniz, Seydikemer, Ortaca, Dalaman, Kaş ve Kalkan bölgesine hizmet veriyoruz: 0554 881 20 21.',
+    leadRest: ' WhatsApp üzerinden konumunuzu paylaştıktan sonra en yakın uygun çekicimizi yönlendiriyoruz. Bünyemizdeki 3 adet donanımlı çekici ile Fethiye, Göcek, Ölüdeniz, Seydikemer, Ortaca, Dalaman, Kaş ve Kalkan bölgesine hizmet veriyoruz: +90 554 881 20 21.',
     intro: 'Arıza, kaza veya şanzıman kilitlenmesi durumunda aracınızı güvenle taşımak için kendi oto kurtarıcı filomuzla yanınızdayız. Alçak şasili veya Air süspansiyonlu araçlar için uygun yükleme planlaması yapılır.',
     casesHeading: 'Hangi Durumlarda Bizi Arayabilirsiniz?',
     cases: [
@@ -34,7 +34,7 @@ const COPY = {
     ],
     waBtn: '📍 WhatsApp İle Konum Gönder (7/24)',
     waText: 'Yolda kaldım, acil çekici lazım. Konumum:',
-    callBtn: '📞 Hemen Ara: 0554 881 20 21',
+    callBtn: '📞 Hemen Ara: +90 554 881 20 21',
     homeLabel: 'Ana Sayfa',
     crumbLabel: '7/24 Acil Oto Çekici',
     serviceName: 'Fethiye 7/24 Oto Çekici',
@@ -45,7 +45,7 @@ const COPY = {
     badge: '🛡️ 24/7 Emergency Recovery (3 Tow Trucks in Fleet)',
     h1: 'Fethiye 24/7 Tow Truck & Roadside Assistance',
     leadStrong: 'We operate 24/7 tow truck and roadside recovery across Fethiye and the surrounding coast.',
-    leadRest: ' Share your location pin via WhatsApp and we dispatch our nearest available truck. With 3 equipped recovery trucks in our fleet, we cover Fethiye, Göcek, Ölüdeniz, Seydikemer, Ortaca, Dalaman, Kaş, and Kalkan: 0554 881 20 21.',
+    leadRest: ' Share your location pin via WhatsApp and we dispatch our nearest available truck. With 3 equipped recovery trucks in our fleet, we cover Fethiye, Göcek, Ölüdeniz, Seydikemer, Ortaca, Dalaman, Kaş, and Kalkan: +90 554 881 20 21.',
     intro: 'Whether your car has broken down, locked in gear, or needs recovery after an incident, our own fleet handles safe transport—including low-clearance and air-suspension vehicles.',
     casesHeading: 'When Can You Call Us?',
     cases: [
@@ -71,7 +71,7 @@ const COPY = {
     ],
     waBtn: '📍 Send Location on WhatsApp (24/7)',
     waText: 'Hello, I need an emergency 24/7 tow truck. Here is my vehicle & location:',
-    callBtn: '📞 Call Now: 0554 881 20 21',
+    callBtn: '📞 Call Now: +90 554 881 20 21',
     homeLabel: 'Home',
     crumbLabel: '24/7 Tow Truck',
     serviceName: 'Fethiye 24/7 Tow Truck & Recovery',
@@ -82,7 +82,7 @@ const COPY = {
     badge: '🛡️ Эвакуатор 24/7 (3 собственные машины)',
     h1: 'Эвакуатор 24/7 и помощь на дороге в Фетхие',
     leadStrong: 'Мы оказываем круглосуточные услуги эвакуатора и техпомощи на дороге в Фетхие и по всему побережью.',
-    leadRest: ' Отправьте геопозицию в WhatsApp — выезжаем сразу после подтверждения. Собственный парк из 3 эвакуаторов обслуживает Фетхие, Гёджек, Олюдениз, Сейдикемер, Ортаджу, Даламан, Каш и Калкан: 0554 881 20 21.',
+    leadRest: ' Отправьте геопозицию в WhatsApp — выезжаем сразу после подтверждения. Собственный парк из 3 эвакуаторов обслуживает Фетхие, Гёджек, Олюдениз, Сейдикемер, Ортаджу, Даламан, Каш и Калкан: +90 554 881 20 21.',
     intro: 'Мы бережно перевозим автомобили при поломке двигателя, блокировке АКПП или после ДТП, включая низкие автомобили и машины с пневмоподвеской.',
     casesHeading: 'Когда к нам обращаются',
     cases: [
@@ -108,7 +108,7 @@ const COPY = {
     ],
     waBtn: '📍 Отправить геолокацию в WhatsApp (24/7)',
     waText: 'Здравствуйте! Нужен срочный эвакуатор 24/7. Моя геолокация и авто:',
-    callBtn: '📞 Позвонить: 0554 881 20 21',
+    callBtn: '📞 Позвонить: +90 554 881 20 21',
     homeLabel: 'Главная',
     crumbLabel: 'Эвакуатор 24/7',
     serviceName: 'Эвакуатор 24/7 в Фетхие',
@@ -119,7 +119,7 @@ const COPY = {
     badge: '🛡️ Евакуатор 24/7 (3 власні машини)',
     h1: 'Евакуатор 24/7 та допомога на дорозі у Фетхіє',
     leadStrong: 'Ми надаємо цілодобові послуги евакуатора та допомоги на дорозі у Фетхіє та прилеглих районах.',
-    leadRest: ' Надішліть геолокацію у WhatsApp — виїжджаємо одразу після отримання. Власні 3 евакуатори обслуговують Фетхіє, Геджек, Олюденіз, Сейдікемер, Ортаджу, Даламан, Каш і Калкан: 0554 881 20 21.',
+    leadRest: ' Надішліть геолокацію у WhatsApp — виїжджаємо одразу після отримання. Власні 3 евакуатори обслуговують Фетхіє, Геджек, Олюденіз, Сейдікемер, Ортаджу, Даламан, Каш і Калкан: +90 554 881 20 21.',
     intro: 'Забезпечуємо безпечне транспортування при поломці двигуна, блокуванні АКПП чи після ДТП, включно з авто з низьким кліренсом та пневмопідвіскою.',
     casesHeading: 'У яких випадках варто звертатися',
     cases: [
@@ -145,7 +145,7 @@ const COPY = {
     ],
     waBtn: '📍 Надіслати геолокацію у WhatsApp (24/7)',
     waText: 'Добрий день! Потрібен терміновий евакуатор 24/7. Моя геолокація та авто:',
-    callBtn: '📞 Зателефонувати: 0554 881 20 21',
+    callBtn: '📞 Зателефонувати: +90 554 881 20 21',
     homeLabel: 'Головна',
     crumbLabel: 'Евакуатор 24/7',
     serviceName: 'Евакуатор 24/7 у Фетхіє',
@@ -156,7 +156,7 @@ const COPY = {
     badge: '🛡️ سحب طوارئ 24/7 (3 سطحات مجهزة)',
     h1: 'سطحة 24/7 والمساعدة على الطريق في فتحية',
     leadStrong: 'نقدم خدمة سحب السيارات والمساعدة على الطريق على مدار الساعة 24/7 في فتحية والمناطق المجاورة.',
-    leadRest: ' أرسل موقعك عبر واتساب لننطلق فوراً. بفضل وجود 3 سطحات في أسطولنا نغطي فتحية، غوجيك، أولودينيز، سيديكيمير، أورتاجا، دالامان، كاش وكالكان: 0554 881 20 21.',
+    leadRest: ' أرسل موقعك عبر واتساب لننطلق فوراً. بفضل وجود 3 سطحات في أسطولنا نغطي فتحية، غوجيك، أولودينيز، سيديكيمير، أورتاجا، دالامان، كاش وكالكان: +90 554 881 20 21.',
     intro: 'نتولى النقل الآمن للسيارات المتعطلة أو عند تعطل ناقل الحركة أو الحوادث، بما يشمل السيارات المنخفضة والمزودة بنظام التعليق الهوائي.',
     casesHeading: 'متى يمكنك الاتصال بنا؟',
     cases: [
@@ -182,7 +182,7 @@ const COPY = {
     ],
     waBtn: '📍 أرسل الموقع عبر واتساب (24/7)',
     waText: 'مرحباً، أحتاج إلى سطحة طوارئ 24/7. موقعي ونوع السيارة:',
-    callBtn: '📞 اتصل الآن: 0554 881 20 21',
+    callBtn: '📞 اتصل الآن: +90 554 881 20 21',
     homeLabel: 'الرئيسية',
     crumbLabel: 'سطحة 24/7',
     serviceName: 'سطحة 24/7 في فتحية',
@@ -214,7 +214,7 @@ export default async function TowingPage({ params }) {
       provider: {
         '@type': 'AutoRepair',
         name: 'Bursalı Oto Servis Fethiye',
-        telephone: '+90-554-881-20-21',
+        telephone: '+905548812021',
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2',

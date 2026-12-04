@@ -213,7 +213,7 @@ export default function LoginPage() {
                 Giriş bilgilerinizi mi unuttunuz?
               </p>
               <p style={styles.helpContact}>
-                Servis yöneticinize veya <strong style={{ color: 'var(--accent-gold)' }}>0554 881 20 21</strong> numarasına başvurun.
+                Servis yöneticinize veya <strong style={{ color: 'var(--accent-gold)' }}>+90 554 881 20 21</strong> numarasına başvurun.
               </p>
             </div>
           </div>
