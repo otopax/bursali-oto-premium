@@ -12,7 +12,7 @@ import StructuredData from '@/components/StructuredData';
 // GoogleAnalytics zaten 'use client' + consent-guard'lı; normal import edilir (SSR'da zararsız).
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 
-const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter', display: 'swap', preload: true });
+const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter', display: 'swap', preload: false });
 
 // Faz A / Görev 2 — Canonical + hreflang locale-aware.
 // Base URL www'lu (canlı deploy); metadataBase alt-metadata için relative URL çözer.

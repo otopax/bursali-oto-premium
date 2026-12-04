@@ -13,6 +13,9 @@ export const UI_TEXT = {
     galleryPhotoTitle: 'Bursalı Oto Servis Fethiye atölye görseli',
     galleryMapsTitle: 'Bursalı Oto Servis Google Haritalar',
     galleryMoreBtn: "Tüm Fotoğrafları Haritalar'da Gör",
+    mapClickToLoad: 'Haritayı Yüklemek İçin Tıklayın',
+    mapIframeTitle: 'Bursalı Oto Servis Fethiye Harita Konumu',
+    waEmergencyMessage: 'Acil yardım lütfen, konumumu gönderiyorum.',
   },
   en: {
     cookieLabel: 'Cookie consent',
@@ -27,6 +30,9 @@ export const UI_TEXT = {
     galleryPhotoTitle: 'Bursalı Oto Servis Fethiye workshop gallery',
     galleryMapsTitle: 'Bursalı Oto Servis on Google Maps',
     galleryMoreBtn: 'See All Photos on Google Maps',
+    mapClickToLoad: 'Click to Load Map',
+    mapIframeTitle: 'Bursalı Oto Servis Fethiye Map Location',
+    waEmergencyMessage: 'Emergency roadside assistance needed, sharing my location.',
   },
   ru: {
     cookieLabel: 'Согласие на cookie',
@@ -41,6 +47,9 @@ export const UI_TEXT = {
     galleryPhotoTitle: 'Галерея автосервиса Bursalı Oto Servis Фетхие',
     galleryMapsTitle: 'Bursalı Oto Servis на Google Картах',
     galleryMoreBtn: 'Смотреть все фото на Google Картах',
+    mapClickToLoad: 'Нажмите, чтобы загрузить карту',
+    mapIframeTitle: 'Расположение Bursalı Oto Servis на карте Фетхие',
+    waEmergencyMessage: 'Нужна срочная помощь эвакуатора, отправляю свою геолокацию.',
   },
   uk: {
     cookieLabel: 'Згода на cookie',
@@ -55,6 +64,9 @@ export const UI_TEXT = {
     galleryPhotoTitle: 'Галерея автосервісу Bursalı Oto Servis Фетхіє',
     galleryMapsTitle: 'Bursalı Oto Servis на Google Картах',
     galleryMoreBtn: 'Дивитись усі фото на Google Картах',
+    mapClickToLoad: 'Натисніть, щоб завантажити карту',
+    mapIframeTitle: 'Розташування Bursalı Oto Servis на карті Фетхіє',
+    waEmergencyMessage: 'Потрібна термінова допомога евакуатора, надсилаю свою геолокацію.',
   },
   ar: {
     cookieLabel: 'الموافقة على ملفات الارتباط',
@@ -69,5 +81,8 @@ export const UI_TEXT = {
     galleryPhotoTitle: 'معرض ورشة Bursalı Oto Servis فتحية',
     galleryMapsTitle: 'Bursalı Oto Servis على خرائط جوجل',
     galleryMoreBtn: 'عرض جميع الصور على خرائط جوجل',
+    mapClickToLoad: 'انقر لتحميل الخريطة',
+    mapIframeTitle: 'موقع Bursalı Oto Servis على خريطة فتحية',
+    waEmergencyMessage: 'أحتاج إلى مساعدة طارئة على الطريق، أرسل موقعي الآن.',
   },
 };

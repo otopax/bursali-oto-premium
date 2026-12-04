@@ -8,6 +8,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Reveal from '@/components/anim/Reveal';
 import dynamic from 'next/dynamic';
 import { arizaUrl } from '@/lib/urls';
+import { UI_TEXT } from '@/lib/uiText';
 
 const MapFacade = dynamic(() => import('@/components/MapFacade'), { 
   loading: () => <div style={{ height: '320px', background: '#2a2a2a', borderRadius: '16px' }}>...</div>
@@ -172,6 +173,7 @@ export default async function Home({ params }) {
   setRequestLocale(locale);
   const t = await getTranslations('HomePage');
   const hx = HOME_EXTRA[locale] || HOME_EXTRA.tr;
+  const ui = UI_TEXT[locale] || UI_TEXT.en;
   const recentFaults = (await container.getSortedPostsUseCase.execute(locale, 'faults')).slice(0, 4);
 
   return (
@@ -185,8 +187,8 @@ export default async function Home({ params }) {
             fill 
             priority
             fetchPriority="high"
-            sizes="(max-width: 1600px) 100vw, 1600px"
-            quality={75}
+            sizes="(max-width: 768px) 640px, (max-width: 1600px) 100vw, 1600px"
+            quality={65}
             style={{ objectFit: 'cover', zIndex: -2 }}
           />
         </div>
@@ -194,7 +196,7 @@ export default async function Home({ params }) {
         
         <div className="container">
           <div className="hero-content" style={{ maxWidth: '900px' }}>
-            <div style={{ display: 'flex', marginBottom: '2rem' }}>
+            <div className="hero-badge-wrap" style={{ display: 'flex', marginBottom: '2rem' }}>
                <span className="badge" style={{ background: 'linear-gradient(90deg, rgba(212, 175, 55, 0.2) 0%, rgba(0,0,0,0) 100%)', color: 'var(--accent-gold)', fontWeight: 'bold', letterSpacing: '3px', borderLeft: '4px solid var(--accent-gold)', padding: '0.8rem 1.5rem', textTransform: 'uppercase', fontSize: '0.9rem', boxShadow: '0 10px 30px rgba(0,0,0,0.5)' }}>
                  {t('heroBadge')}
                </span>
@@ -207,10 +209,10 @@ export default async function Home({ params }) {
               {t('subtitle')}
             </p>
             <div className="btn-group">
-              <a href="tel:+905548812021" className="btn btn-hero-gold" aria-label="Acil Yol Yardım Hattı" title="Acil Yol Yardım Hattı">
+              <a href="tel:+905548812021" className="btn btn-hero-gold">
                 <span style={{ fontSize: '1.5rem' }} aria-hidden="true">📞</span> {t('btnEmergency')}
               </a>
-              <a href="https://wa.me/905548812021" className="btn btn-hero-glass" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile İletişime Geç" title="WhatsApp ile İletişime Geç">
+              <a href={`https://wa.me/905548812021?text=${encodeURIComponent(ui.waMessage)}`} className="btn btn-hero-glass" target="_blank" rel="noopener noreferrer">
                 <span style={{ fontSize: '1.5rem' }} aria-hidden="true">💬</span> {t('btnWhatsapp')}
               </a>
             </div>
@@ -233,11 +235,11 @@ export default async function Home({ params }) {
           </ul>
 
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="tel:+905548812021" className="btn btn-primary" style={{ background: '#e11d48', color: 'white', fontSize: '1.2rem', padding: '1rem 2rem', border: 'none' }} aria-label="Acil Çekici Çağır" title="Acil Çekici Çağır">
+            <a href="tel:+905548812021" className="btn btn-primary" style={{ background: '#e11d48', color: 'white', fontSize: '1.2rem', padding: '1rem 2rem', border: 'none' }}>
               <span style={{ fontSize: '1rem' }}>{t('btnTowCall')}</span><br/>
               <span style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>📞 +90 554 881 20 21</span>
             </a>
-            <a href="https://wa.me/905548812021?text=Acil%20yard%C4%B1m%20l%C3%BCtfen,%20konumumu%20g%C3%B6nderiyorum." className="btn btn-gold" style={{ fontSize: '1.2rem', padding: '1rem 2rem', display: 'flex', alignItems: 'center' }} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Konum Gönder" title="WhatsApp Konum Gönder">
+            <a href={`https://wa.me/905548812021?text=${encodeURIComponent(ui.waEmergencyMessage)}`} className="btn btn-gold" style={{ fontSize: '1.2rem', padding: '1rem 2rem', display: 'flex', alignItems: 'center' }} target="_blank" rel="noopener noreferrer">
               <span aria-hidden="true">📍</span> {t('btnTowWhatsapp')}
             </a>
           </div>
@@ -430,13 +432,13 @@ export default async function Home({ params }) {
             <p><strong>{t('contactPhone2')}</strong> <a href="tel:+902526141586" style={{ color: 'var(--text-light)' }}>0252 614 15 86</a></p>
             <p><strong>{hx.hoursLabel}</strong> {t('contactHours')}</p>
             <div style={{ marginTop: '2rem' }}>
-              <a href="https://wa.me/905548812021" className="btn btn-gold" style={{ display: 'block', textAlign: 'center' }} target="_blank" rel="noopener noreferrer" title={t('contactWhatsappBtn')}>
+              <a href={`https://wa.me/905548812021?text=${encodeURIComponent(ui.waMessage)}`} className="btn btn-gold" style={{ display: 'block', textAlign: 'center' }} target="_blank" rel="noopener noreferrer">
                 {t('contactWhatsappBtn')}
               </a>
             </div>
           </div>
           <div style={{ borderRadius: '16px', overflow: 'hidden', minHeight: '320px' }}>
-            <MapFacade />
+            <MapFacade locale={locale} />
           </div>
         </div>
       </section>

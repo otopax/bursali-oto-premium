@@ -51,7 +51,7 @@ export const businessData = {
   makesOffer: [
     {
       name: "7/24 Oto Çekici ve Yol Yardım",
-      description: "Konum alındıktan hemen sonra anında çıkış yapılır. 3 adet çekicimiz ile ekstra bekleme süresi olmadan hizmet verilir."
+      description: "Fethiye, Göcek, Ölüdeniz, Dalaman, Kaş ve Kalkan çevresinde 3 adet çekicimiz ile 7/24 oto kurtarma ve yol yardım hizmeti."
     },
     {
       name: "Otomatik Şanzıman Bakımı ve Revizyonu",
@@ -70,8 +70,8 @@ export const businessData = {
       description: "Profesyonel klima gaz dolumu ve dezenfeksiyon."
     },
     {
-      name: "Ücretsiz Check-up",
-      description: "Aracınızın genel durumunu gösteren ücretsiz kontrol."
+      name: "Arıza Tespiti ve Ön Kontrol",
+      description: "Marka teşhis cihazlarıyla arıza tespiti, ön kontrol ve işlem öncesi yazılı teklif."
     }
   ],
   experience: {
