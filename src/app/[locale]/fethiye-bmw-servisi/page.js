@@ -1,4 +1,4 @@
-import { buildSEOContract } from '@/lib/seo/canonical';
+import { buildSEOContract, SITE_URL } from '@/lib/seo/canonical';
 import TrustBadges from '@/components/TrustBadges';
 
 const COPY = {
@@ -17,10 +17,24 @@ const COPY = {
       'Vanos ve Valvetronic arızalarının tespiti ve onarımı',
       'F ve G kasa modellerde elektrik ve beyin arıza çözümleri',
     ],
+    faqHeading: 'Sıkça Sorulan Sorular — Fethiye BMW Servisi',
+    faqs: [
+      {
+        q: 'Fethiye\'de BMW yetkili servisi misiniz, hangi cihazla arıza tespiti yapıyorsunuz?',
+        a: 'Bursalı Oto Servis, 1986\'dan beri Fethiye Yeni Sanayi Sitesi 264. Sokak No:1/2 adresinde hizmet veren bağımsız bir özel servistir; yetkili bayi değildir. BMW araçlarda atölyemizdeki BMW ISTA teşhis sistemiyle arıza okuma, canlı veri analizi ve adaptasyon işlemleri yapılır. Atölyemiz Pazartesi–Cumartesi 08:30–19:30 arası açıktır.',
+      },
+      {
+        q: 'BMW bakım ve ZF şanzıman işlemlerinde parça seçimi ve fiyatlandırma nasıl ilerler?',
+        a: 'Önce BMW ISTA ile arıza tespiti ve fiziksel kontrol yapılır, ardından kullanılacak OEM spesifikasyonlu veya güvenilirliği kanıtlanmış parça ve yağ seçenekleriyle işlem öncesi yazılı teklif sunulur. Müşteri onayı alınmadan hiçbir onarım veya parça değişimine başlanmaz.',
+      },
+      {
+        q: 'BMW aracım Fethiye, Göcek veya Ölüdeniz çevresinde arıza yaparsa çekici desteği veriyor musunuz?',
+        a: 'Evet. Kendi bünyemizdeki 3 adet çekici ile Fethiye, Göcek, Ölüdeniz, Dalaman, Kaş, Kalkan ve Seydikemer bölgesinde 7/24 yol yardım ve oto kurtarma desteği sağlıyoruz. +90 554 881 20 21 numarasından arayabilir veya WhatsApp\'tan konum paylaşabilirsiniz.',
+      },
+    ],
     waBtn: 'BMW Uzmanına WhatsApp\'tan Sor',
     waText: 'Merhaba, BMW aracım için ISTA teşhis / bakım konusunda yazılı teklif almak istiyorum.',
     callBtn: 'Hemen Ara: 0554 881 20 21',
-    schemaName: 'Bursalı Oto Servis - BMW Departmanı',
     schemaDesc: 'Fethiye BMW Özel Servisi. BMW ISTA cihazıyla arıza tespiti, ZF şanzıman bakımı ve işlem öncesi yazılı teklif.',
     serviceName: 'BMW Özel Servis ve ISTA Arıza Tespiti',
   },
@@ -39,10 +53,24 @@ const COPY = {
       'Vanos and Valvetronic fault diagnostics and repair',
       'F and G chassis electrical and control module troubleshooting',
     ],
+    faqHeading: 'Frequently Asked Questions — BMW Service in Fethiye',
+    faqs: [
+      {
+        q: 'Are you an independent BMW workshop in Fethiye and what diagnostic tool do you use?',
+        a: 'Bursalı Oto Servis is an independent family-run specialist operating since 1986 at Taşyaka Industrial Estate, 264. Street No:1/2, Fethiye — not an authorized dealership. We diagnose BMW faults, read live data, and perform adaptations using BMW ISTA directly in our workshop, open Monday to Saturday 08:30–19:30.',
+      },
+      {
+        q: 'How do parts selection and pricing work for BMW maintenance and ZF gearbox service?',
+        a: 'We inspect the vehicle with BMW ISTA first, then provide an upfront written quote listing OEM-spec or proven-reliability fluid and part options. No repair or part replacement begins without your approval.',
+      },
+      {
+        q: 'Can you recover my BMW if it breaks down near Fethiye, Göcek, or Ölüdeniz?',
+        a: 'Yes. We operate 3 recovery trucks 24/7 across Fethiye, Göcek, Ölüdeniz, Dalaman, Kaş, Kalkan, and Seydikemer. Call +90 554 881 20 21 or share your location pin on WhatsApp for dispatch.',
+      },
+    ],
     waBtn: 'Message BMW Specialist on WhatsApp',
     waText: 'Hello, I would like a written quote for BMW ISTA diagnostics or servicing in Fethiye.',
     callBtn: 'Call Now: 0554 881 20 21',
-    schemaName: 'Bursalı Oto Servis Fethiye - BMW Specialist',
     schemaDesc: 'Independent BMW specialist in Fethiye with BMW ISTA diagnostics, ZF transmission service and upfront written quotes.',
     serviceName: 'BMW Specialist Diagnostics & Repair',
   },
@@ -61,10 +89,24 @@ const COPY = {
       'Диагностика и ремонт систем Vanos и Valvetronic',
       'Поиск и устранение неисправностей электроники кузовов F и G',
     ],
+    faqHeading: 'Частые вопросы — сервис BMW в Фетхие',
+    faqs: [
+      {
+        q: 'Какое диагностическое оборудование используется для BMW в Фетхие?',
+        a: 'Bursalı Oto Servis — независимый семейный автосервис с 1986 года (Taşyaka, Yeni Sanayi Sitesi, 264. Sokak No:1/2, Фетхие; не официальный дилер). Для BMW мы применяем марочную систему BMW ISTA для чтения ошибок, анализа данных и адаптации. График работы: Пн–Сб 08:30–19:30.',
+      },
+      {
+        q: 'Как проходит согласование цены и подбор запчастей для BMW и АКПП ZF?',
+        a: 'Сначала выполняется диагностика BMW ISTA и осмотр автомобиля, затем мы предоставляем письменную смету с вариантами масел и запчастей по допускам OEM. Работы начинаются только после вашего подтверждения.',
+      },
+      {
+        q: 'Есть ли эвакуатор, если BMW сломался в районе Фетхие, Гёчека или Олюдениза?',
+        a: 'Да. У сервиса собственный парк из 3 эвакуаторов 24/7 по маршрутам Фетхие, Гёчек, Олюдениз, Даламан, Каш и Калкан. Позвоните на +90 554 881 20 21 или отправьте геолокацию в WhatsApp.',
+      },
+    ],
     waBtn: 'Написать мастеру BMW в WhatsApp',
     waText: 'Здравствуйте! Нужна диагностика BMW ISTA или обслуживание BMW в Фетхие.',
     callBtn: 'Позвонить: 0554 881 20 21',
-    schemaName: 'Bursalı Oto Servis - Отдел BMW (Фетхие)',
     schemaDesc: 'Спецсервис BMW в Фетхие: диагностика BMW ISTA, сервис АКПП ZF и письменная смета.',
     serviceName: 'Диагностика и ремонт BMW',
   },
@@ -83,10 +125,24 @@ const COPY = {
       'Діагностика та ремонт систем Vanos і Valvetronic',
       'Ремонт електроніки та блоків керування кузовів F і G',
     ],
+    faqHeading: 'Поширені запитання — сервіс BMW у Фетхіє',
+    faqs: [
+      {
+        q: 'Яке обладнання використовується для діагностики BMW у Фетхіє?',
+        a: 'Bursalı Oto Servis — незалежний сімейний сервіс із 1986 року (Taşyaka, Yeni Sanayi Sitesi, 264. Sokak No:1/2, Фетхіє; не офіційний дилер). Для BMW використовуємо систему BMW ISTA для діагностики та адаптацій. Графік: Пн–Сб 08:30–19:30.',
+      },
+      {
+        q: 'Як узгоджується вартість ремонту та обслуговування АКПП ZF?',
+        a: 'Спочатку проводимо діагностику BMW ISTA та огляд, потім надаємо письмовий кошторис із варіантами деталей і олив за допусками OEM. Роботи починаються лише після вашого погодження.',
+      },
+      {
+        q: 'Чи працює евакуатор у Фетхіє, Гечеку та Олюденізі?',
+        a: 'Так, власний парк із 3 евакуаторів працює 24/7 у Фетхіє, Гечеку, Олюденізі, Даламані, Каші та Калкані. Телефонуйте +90 554 881 20 21 або надсилайте геолокацію у WhatsApp.',
+      },
+    ],
     waBtn: 'Написати майстру BMW у WhatsApp',
     waText: 'Добрий день! Потрібна діагностика BMW ISTA або обслуговування BMW у Фетхіє.',
     callBtn: 'Зателефонувати: 0554 881 20 21',
-    schemaName: 'Bursalı Oto Servis - Відділ BMW (Фетхіє)',
     schemaDesc: 'Спецсервіс BMW у Фетхіє: діагностика BMW ISTA та обслуговування АКПП ZF.',
     serviceName: 'Діагностика та ремонт BMW',
   },
@@ -105,10 +161,24 @@ const COPY = {
       'تشخيص وإصلاح أنظمة Vanos و Valvetronic',
       'حلول الأعطال الإلكترونية ووحدات التحكم لفئات F و G',
     ],
+    faqHeading: 'الأسئلة الشائعة — صيانة BMW في فتحية',
+    faqs: [
+      {
+        q: 'ما جهاز الفحص المستخدم لسيارات BMW في ورشتكم بفتحية؟',
+        a: 'بورصالي أوتو سيرفس ورشة عائلية مستقلة منذ 1986 في المنطقة الصناعية بفتحية (264. Sokak No:1/2) وليست وكالة رسمية. نستخدم نظام BMW ISTA لقراءة الأعطال والبيانات الحية والمعايرة. ساعات العمل: الإثنين–السبت 08:30–19:30.',
+      },
+      {
+        q: 'كيف يتم التسعير واختيار القطع لصيانة BMW وناقل الحركة ZF؟',
+        a: 'نبدأ بالفحص عبر BMW ISTA ثم نقدم عرض سعر مكتوباً بخيارات القطع والزيوت المطابقة لمواصفات OEM، ولا نبدأ بأي عمل قبل موافقتك.',
+      },
+      {
+        q: 'هل تتوفر خدمة سحب لسيارات BMW في فتحية وغوجيك وأولودينيز؟',
+        a: 'نعم، نمتلك 3 سيارات سحب تعمل على مدار الساعة في فتحية وغوجيك وأولودينيز ودالامان وكاش وكالكان. اتصل أو أرسل موقعك عبر واتساب على +90 554 881 20 21.',
+      },
+    ],
     waBtn: 'راسل خبير BMW عبر واتساب',
     waText: 'مرحباً، أرغب في حجز فحص BMW ISTA أو صيانة سيارتي في فتحية.',
     callBtn: 'اتصل الآن: 0554 881 20 21',
-    schemaName: 'بورصالي أوتو سيرفس - قسم BMW فتحية',
     schemaDesc: 'صيانة BMW في فتحية بجهاز BMW ISTA مع عرض سعر مكتوب قبل التنفيذ.',
     serviceName: 'فحص وصيانة BMW',
   },
@@ -134,28 +204,29 @@ export default async function BmwServisiPage({ params }) {
   const jsonLd = [
     {
       '@context': 'https://schema.org',
-      '@type': 'AutoRepair',
-      name: c.schemaName,
+      '@type': 'Service',
+      name: c.serviceName,
       description: c.schemaDesc,
-      telephone: '+90-554-881-20-21',
-      priceRange: '₺₺',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2',
-        addressLocality: 'Fethiye',
-        addressRegion: 'Muğla',
-        postalCode: '48300',
-        addressCountry: 'TR',
+      serviceType: 'BMW Automotive Repair and Diagnostics',
+      areaServed: ['Fethiye', 'Göcek', 'Ölüdeniz', 'Dalaman', 'Kaş', 'Kalkan', 'Seydikemer'],
+      provider: {
+        '@type': 'AutoRepair',
+        name: 'Bursalı Oto Servis',
+        url: SITE_URL,
+        telephone: '+905548812021',
       },
-      makesOffer: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: c.serviceName,
-          },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: c.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
         },
-      ],
+      })),
     },
   ];
 
@@ -177,13 +248,25 @@ export default async function BmwServisiPage({ params }) {
           </p>
 
           <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>{c.scopeHeading}</h2>
-          <ul style={{ listStyleType: 'disc', marginInlineStart: '2rem', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
+          <ul style={{ listStyleType: 'disc', marginInlineStart: '2rem', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2.5rem' }}>
             {c.items.map((item, i) => (
               <li key={i}>{item}</li>
             ))}
           </ul>
 
-          <TrustBadges />
+          <section style={{ marginTop: '2.5rem', marginBottom: '2.5rem' }}>
+            <h2 style={{ marginBottom: '1.25rem', color: 'var(--text-light)' }}>{c.faqHeading}</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              {c.faqs.map((item, i) => (
+                <div key={i} style={{ padding: '1.25rem', borderRadius: '10px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
+                  <h3 style={{ color: 'var(--gold)', fontSize: '1.15rem', marginBottom: '0.6rem' }}>{item.q}</h3>
+                  <p style={{ margin: 0, lineHeight: '1.7', color: '#e2e8f0' }}>{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <TrustBadges locale={locale} />
 
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '3rem' }}>
             <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ display: 'flex', alignItems: 'center' }}>

@@ -226,13 +226,50 @@ export default async function ArticlePage({ params }) {
     notFound();
   }
 
-  const { title, date, brand, model, riskLevel, estimatedTime, estimatedCost, potentialCauses } = article.frontmatter;
+  const { title, date, updated, brand, model, riskLevel, estimatedTime, estimatedCost, potentialCauses } = article.frontmatter;
   const brandHref = await resolveBrandHref(locale, brand);
   const availableLocales = article.availableLocales || ['tr'];
   const untranslated = !article.isTranslated ? UNTRANSLATED_NOTICE[locale] : null;
 
+  const toIsoDate = (val) => {
+    if (!val) return null;
+    const d = new Date(val);
+    return Number.isNaN(d.getTime()) ? null : d.toISOString().split('T')[0];
+  };
+  const publishedIso = toIsoDate(date);
+  const modifiedIso = toIsoDate(updated) || publishedIso;
+  const canonicalPathLocale = article.isTranslated ? locale : 'tr';
+  const articleUrl = `${SITE_URL}/${canonicalPathLocale}/kutuphane/makale/${slug}`;
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: title,
+    description: buildArticleDescription(article.frontmatter, article.content, title),
+    inLanguage: article.isTranslated ? locale : 'tr',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': articleUrl,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Bursalı Oto Servis',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/bg.webp`,
+      },
+    },
+    ...(publishedIso ? { datePublished: publishedIso } : {}),
+    ...(modifiedIso ? { dateModified: modifiedIso } : {}),
+    ...(brand ? { about: { '@type': 'Thing', name: model ? `${brand} ${model}` : brand } } : {}),
+  };
+
   return (
     <main className="min-h-screen pt-[120px] pb-24 bg-gradient-to-b from-dark-900 to-black">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <div className="container-custom max-w-4xl mx-auto">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-sm text-gray-400 mb-6 overflow-x-auto whitespace-nowrap pb-2">
