@@ -124,9 +124,9 @@ const MATRIX_COPY = {
 };
 
 const PHOTOS = [
-  '/gallery/bursali-oto-servis-fethiye-01.jpeg',
-  '/gallery/bursali-oto-servis-fethiye-02.jpeg',
+  '/gallery/bursali-oto-servis-fethiye-04.jpeg',
   '/gallery/bursali-oto-servis-fethiye-03.jpeg',
+  '/gallery/bursali-oto-servis-fethiye-05.jpeg',
 ];
 
 export default function PremiumWorkshopMatrix({ locale = 'tr', showTable = true }) {
@@ -135,23 +135,23 @@ export default function PremiumWorkshopMatrix({ locale = 'tr', showTable = true 
   return (
     <section style={{ marginTop: '2.5rem', marginBottom: '2.5rem' }}>
       {showTable && (
-        <div style={{ marginBottom: '2.5rem' }}>
+        <div style={{ marginBottom: '2rem' }}>
           <h2 style={{ marginBottom: '1rem', color: 'var(--text-light)' }}>{c.tableHeading}</h2>
-          <div style={{ overflowX: 'auto', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.98rem', textAlign: 'start' }}>
+          <div className="premium-matrix-wrap">
+            <table className="premium-matrix-table">
               <thead>
-                <tr style={{ background: 'rgba(212, 175, 55, 0.12)', color: 'var(--gold)' }}>
-                  <th style={{ padding: '0.9rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', textAlign: 'start' }}>{c.colBrand}</th>
-                  <th style={{ padding: '0.9rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', textAlign: 'start' }}>{c.colTool}</th>
-                  <th style={{ padding: '0.9rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', textAlign: 'start' }}>{c.colScope}</th>
+                <tr>
+                  <th>{c.colBrand}</th>
+                  <th>{c.colTool}</th>
+                  <th>{c.colScope}</th>
                 </tr>
               </thead>
               <tbody>
                 {c.rows.map(([brand, tool, scope], idx) => (
-                  <tr key={idx} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                    <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: '#fff', whiteSpace: 'nowrap' }}>{brand}</td>
-                    <td style={{ padding: '0.85rem 1rem', color: 'var(--gold)', fontWeight: 600, whiteSpace: 'nowrap' }}>{tool}</td>
-                    <td style={{ padding: '0.85rem 1rem', color: '#cbd5e1', lineHeight: 1.5 }}>{scope}</td>
+                  <tr key={idx}>
+                    <td data-label={c.colBrand} className="pm-brand">{brand}</td>
+                    <td data-label={c.colTool} className="pm-tool">{tool}</td>
+                    <td data-label={c.colScope} className="pm-scope">{scope}</td>
                   </tr>
                 ))}
               </tbody>

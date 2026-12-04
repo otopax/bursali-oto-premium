@@ -479,7 +479,7 @@ export default async function Home({ params }) {
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', margin: '1.5rem 0', flexWrap: 'wrap' }}>
-            <a href="https://instagram.com/bursaliotoservis" target="_blank" rel="noopener noreferrer" title="Instagram Profilimiz" style={{ color: 'var(--accent-gold)', padding: '12px 0', minWidth: '48px', display: 'inline-block' }}>Instagram</a>
+            <a href="https://www.instagram.com/bursaliotoserviss" target="_blank" rel="noopener noreferrer" title="Instagram Profilimiz" style={{ color: 'var(--accent-gold)', padding: '12px 0', minWidth: '48px', display: 'inline-block' }}>Instagram</a>
             <a href="https://facebook.com/bursaliotoservis" target="_blank" rel="noopener noreferrer" title="Facebook Profilimiz" style={{ color: 'var(--accent-gold)', padding: '12px 0', minWidth: '48px', display: 'inline-block' }}>Facebook</a>
             <a href="https://twitter.com/bursalioto" target="_blank" rel="noopener noreferrer" title="X (Twitter) Profilimiz" style={{ color: 'var(--accent-gold)', padding: '12px 0', minWidth: '48px', display: 'inline-block' }}>X (Twitter)</a>
           </div>

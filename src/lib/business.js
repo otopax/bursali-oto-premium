@@ -44,7 +44,7 @@ export const businessData = {
   sameAs: [
     "https://share.google/mmxy3aJXSwucLeiOb", // Google Maps işletme profili (GBP)
     "https://g.page/r/CcbQoQMYPX4ZEBM", // Google İşletme Profili kısa linki
-    "https://www.instagram.com/bursaliotoservis"
+    "https://www.instagram.com/bursaliotoserviss"
   ],
   // GBP "yorum iste" linki (WhatsApp yorum akışında kullanılır)
   reviewUrl: "https://g.page/r/CcbQoQMYPX4ZEBM/review",

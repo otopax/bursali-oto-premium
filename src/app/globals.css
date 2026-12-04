@@ -425,6 +425,48 @@ p {
   background: rgba(212, 175, 55, 0.12);
 }
 
+/* Responsive Premium Brand/Diagnostic Matrix */
+.premium-matrix-wrap {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.premium-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+  text-align: start;
+}
+
+.premium-matrix-table thead tr {
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--gold, var(--accent-gold));
+}
+
+.premium-matrix-table th,
+.premium-matrix-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: start;
+  vertical-align: top;
+}
+
+.premium-matrix-table td.pm-brand {
+  font-weight: 600;
+  color: #fff;
+}
+
+.premium-matrix-table td.pm-tool {
+  font-weight: 600;
+  color: var(--gold, var(--accent-gold));
+}
+
+.premium-matrix-table td.pm-scope {
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
 /* Services Grid */
 .services-section {
   padding: 8rem 0;
@@ -563,6 +605,46 @@ p {
     min-height: 36px;
     padding: 6px 10px;
     border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .premium-matrix-wrap {
+    border: none;
+    overflow: visible;
+  }
+
+  .premium-matrix-table,
+  .premium-matrix-table tbody,
+  .premium-matrix-table tr,
+  .premium-matrix-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .premium-matrix-table thead {
+    display: none;
+  }
+
+  .premium-matrix-table tr {
+    margin-bottom: 0.85rem;
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .premium-matrix-table td {
+    padding: 0.3rem 0;
+    border: none;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .premium-matrix-table td::before {
+    content: attr(data-label) ": ";
+    display: inline;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #94a3b8;
   }
 
   /* Mobile menu logic handled in Navigation.js using React state */

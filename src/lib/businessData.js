@@ -25,7 +25,7 @@ export const businessData = {
     }
   ],
   socials: {
-    instagram: "https://instagram.com/bursaliotoservis",
+    instagram: "https://www.instagram.com/bursaliotoserviss",
     facebook: "https://facebook.com/bursaliotoservis",
     twitter: "https://twitter.com/bursalioto",
     linkedin: "https://linkedin.com/company/bursaliotoservis",
