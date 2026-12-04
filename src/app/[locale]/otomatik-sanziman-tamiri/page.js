@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { buildSEOContract } from '@/lib/seo/canonical';
+import PremiumWorkshopMatrix from '@/components/PremiumWorkshopMatrix';
 
 const COPY = {
   tr: {
@@ -280,6 +281,8 @@ export default async function TransmissionPage({ params }) {
               </li>
             ))}
           </ul>
+
+          <PremiumWorkshopMatrix locale={locale} />
 
           <h2 style={{ marginBottom: '1.5rem', color: 'var(--gold)', marginTop: '2rem' }}>{c.faqHeading}</h2>
           <div className="faq-section" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '3rem' }}>

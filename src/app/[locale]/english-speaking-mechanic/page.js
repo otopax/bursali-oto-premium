@@ -1,4 +1,5 @@
-import { buildSEOContract } from '@/lib/seo/canonical';
+import { buildSEOContract, SITE_URL } from '@/lib/seo/canonical';
+import PremiumWorkshopMatrix from '@/components/PremiumWorkshopMatrix';
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -13,10 +14,10 @@ export async function generateMetadata({ params }) {
 
   const descriptions = {
     tr: 'Fethiye bölgesinde yabancı misafirlerimiz ve turistler için İngilizce konuşan ekibimizle oto servis.',
-    en: 'Looking for an English-speaking auto mechanic in Fethiye? Premium car repair, 24/7 towing, and transparent pricing for tourists & expats.',
-    ru: 'Англоговорящий автомеханик в Фетхие. Премиальный автосервис для туристов и экспатов с гарантией.',
-    uk: 'Англомовний автомеханік у Фетхіє. Преміальний автосервіс для туристів та експатів з гарантією.',
-    ar: 'ميكانيكي سيارات يتحدث الإنجليزية في فتحية. خدمة صيانة فاخرة مع سحب 24/7 للسيارات.',
+    en: 'Looking for an English-speaking auto mechanic in Fethiye? Independent car repair, 24/7 towing, and written quotes before work starts for tourists & expats.',
+    ru: 'Англоговорящий автомеханик в Фетхие. Независимый автосервис для туристов и экспатов с письменной сметой до начала работ.',
+    uk: 'Англомовний автомеханік у Фетхіє. Незалежний автосервіс для туристів та експатів із письмовим кошторисом до початку робіт.',
+    ar: 'ميكانيكي سيارات يتحدث الإنجليزية في فتحية. خدمة صيانة مستقلة مع سحب 24/7 وعرض سعر مكتوب قبل العمل.',
   };
 
   return buildSEOContract({
@@ -70,13 +71,15 @@ export default async function EnglishSpeakingMechanicPage({ params }) {
             </div>
             <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>How fast can your tow truck arrive?</h3>
-              <p style={{ color: 'var(--text-muted)' }}>Once we receive your location pin on WhatsApp, our 3-truck recovery fleet dispatches immediately 24/7 across Fethiye, Göcek, Ölüdeniz, Dalaman, Kaş, and Kalkan.</p>
+              <p style={{ color: 'var(--text-muted)' }}>Once we receive your location pin on WhatsApp, our 3-truck recovery fleet dispatches the nearest available truck 24/7 across Fethiye, Göcek, Ölüdeniz, Dalaman, Kaş, and Kalkan.</p>
             </div>
             <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Can you repair Porsche, BMW, or Mercedes vehicles?</h3>
               <p style={{ color: 'var(--text-muted)' }}>Yes. Founded in 1986 as a father-to-son independent workshop, we use BMW ISTA, Mercedes XENTRY, Porsche PIWIS, and VAG ODIS alongside OEM-spec parts.</p>
             </div>
           </div>
+
+          <PremiumWorkshopMatrix locale={locale} />
 
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '2rem' }}>
             <a href="https://wa.me/905548812021?text=Hello,%20I%20need%20help%20with%20my%20car." target="_blank" rel="noopener noreferrer" className="btn btn-gold">WhatsApp Us Now (We Speak English)</a>
@@ -91,10 +94,17 @@ export default async function EnglishSpeakingMechanicPage({ params }) {
           __html: JSON.stringify([
             {
               "@context": "https://schema.org",
-              "@type": "AutoRepair",
-              "name": "Bursalı Oto Servis - English Speaking Mechanic",
+              "@type": "Service",
+              "name": "English Speaking Auto Mechanic in Fethiye",
               "description": "English speaking independent auto specialist in Fethiye. 24/7 towing and written-quote car repair for tourists and expats.",
-              "knowsLanguage": ["tr", "en", "ru", "uk", "ar"]
+              "serviceType": "Multilingual European Car Repair and Diagnostics",
+              "areaServed": ["Fethiye", "Göcek", "Ölüdeniz", "Dalaman", "Kaş", "Kalkan", "Seydikemer"],
+              "provider": {
+                "@type": "AutoRepair",
+                "name": "Bursalı Oto Servis",
+                "url": SITE_URL,
+                "telephone": "+905548812021"
+              }
             },
             {
               "@context": "https://schema.org",
@@ -113,7 +123,7 @@ export default async function EnglishSpeakingMechanicPage({ params }) {
                   "name": "How fast can your tow truck arrive?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Once we receive your location pin on WhatsApp, our 3-truck recovery fleet dispatches immediately 24/7 across Fethiye, Göcek, Ölüdeniz, Dalaman, Kaş, and Kalkan."
+                    "text": "Once we receive your location pin on WhatsApp, our 3-truck recovery fleet dispatches the nearest available truck 24/7 across Fethiye, Göcek, Ölüdeniz, Dalaman, Kaş, and Kalkan."
                   }
                 },
                 {

@@ -1,4 +1,5 @@
 import { buildSEOContract, SITE_URL } from '@/lib/seo/canonical';
+import PremiumWorkshopMatrix from '@/components/PremiumWorkshopMatrix';
 
 const COPY = {
   tr: {
@@ -7,7 +8,7 @@ const COPY = {
     badge: '🛡️ 7/24 Kesintisiz Acil Çekici (3 Araçlık Filo)',
     h1: 'Fethiye 7/24 Oto Çekici ve Yol Yardım',
     leadStrong: 'Fethiye ve çevresinde 7/24 oto çekici ve yol yardım hizmeti veriyoruz.',
-    leadRest: ' WhatsApp üzerinden konumunuzu paylaştığınız anda yola çıkıyoruz. Bünyemizdeki 3 adet donanımlı çekici ile Fethiye, Göcek, Ölüdeniz, Seydikemer, Ortaca, Dalaman, Kaş ve Kalkan bölgesine hızlı ulaşıyoruz: 0554 881 20 21.',
+    leadRest: ' WhatsApp üzerinden konumunuzu paylaştıktan sonra en yakın uygun çekicimizi yönlendiriyoruz. Bünyemizdeki 3 adet donanımlı çekici ile Fethiye, Göcek, Ölüdeniz, Seydikemer, Ortaca, Dalaman, Kaş ve Kalkan bölgesine hizmet veriyoruz: 0554 881 20 21.',
     intro: 'Arıza, kaza veya şanzıman kilitlenmesi durumunda aracınızı güvenle taşımak için kendi oto kurtarıcı filomuzla yanınızdayız. Alçak şasili veya Air süspansiyonlu araçlar için uygun yükleme planlaması yapılır.',
     casesHeading: 'Hangi Durumlarda Bizi Arayabilirsiniz?',
     cases: [
@@ -20,7 +21,7 @@ const COPY = {
     faqs: [
       {
         q: 'Çekici ne kadar sürede gelir?',
-        a: 'Konumunuzu aldıktan hemen sonra yola çıkıyoruz. Bünyemizde 3 adet çekici bulunduğu için sıra bekleme süresi en aza iner; varış süremiz bulunduğunuz konuma olan mesafeye bağlıdır.',
+        a: 'Konumunuzu aldıktan sonra en yakın uygun çekicimizi yönlendiriyoruz. Bünyemizde 3 adet çekici bulunduğu için planlama hızlı yapılır; varış süresi bulunduğunuz mesafeye ve yol durumuna göre değişir.',
       },
       {
         q: 'Aracımı doğrudan servisinize mi getiriyorsunuz?',
@@ -44,7 +45,7 @@ const COPY = {
     badge: '🛡️ 24/7 Emergency Recovery (3 Tow Trucks in Fleet)',
     h1: 'Fethiye 24/7 Tow Truck & Roadside Assistance',
     leadStrong: 'We operate 24/7 tow truck and roadside recovery across Fethiye and the surrounding coast.',
-    leadRest: ' Share your location pin via WhatsApp and we dispatch immediately. With 3 equipped recovery trucks in our fleet, we cover Fethiye, Göcek, Ölüdeniz, Seydikemer, Ortaca, Dalaman, Kaş, and Kalkan: 0554 881 20 21.',
+    leadRest: ' Share your location pin via WhatsApp and we dispatch our nearest available truck. With 3 equipped recovery trucks in our fleet, we cover Fethiye, Göcek, Ölüdeniz, Seydikemer, Ortaca, Dalaman, Kaş, and Kalkan: 0554 881 20 21.',
     intro: 'Whether your car has broken down, locked in gear, or needs recovery after an incident, our own fleet handles safe transport—including low-clearance and air-suspension vehicles.',
     casesHeading: 'When Can You Call Us?',
     cases: [
@@ -57,7 +58,7 @@ const COPY = {
     faqs: [
       {
         q: 'How fast can a tow truck reach me?',
-        a: 'We dispatch as soon as we receive your live WhatsApp pin. Because we run 3 recovery trucks of our own, dispatch is fast and arrival depends mainly on distance from Fethiye.',
+        a: 'Once we receive your live WhatsApp pin, we dispatch the nearest available truck from our 3-truck fleet; arrival time depends on distance and road conditions around Fethiye.',
       },
       {
         q: 'Can you bring my car straight to your workshop?',
@@ -302,6 +303,8 @@ export default async function TowingPage({ params }) {
               </div>
             ))}
           </div>
+
+          <PremiumWorkshopMatrix locale={locale} showTable={false} />
 
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '2rem' }}>
             <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ background: '#e11d48', color: 'white', border: 'none' }}>

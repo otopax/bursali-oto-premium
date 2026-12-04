@@ -1,5 +1,6 @@
 import { buildSEOContract, SITE_URL } from '@/lib/seo/canonical';
 import TrustBadges from '@/components/TrustBadges';
+import PremiumWorkshopMatrix from '@/components/PremiumWorkshopMatrix';
 
 const COPY = {
   tr: {
@@ -270,6 +271,8 @@ export default async function MercedesServisiPage({ params }) {
               ))}
             </div>
           </section>
+
+          <PremiumWorkshopMatrix locale={locale} showTable={false} />
 
           <TrustBadges locale={locale} />
 

@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { buildSEOContract } from '@/lib/seo/canonical';
+import { buildSEOContract, SITE_URL } from '@/lib/seo/canonical';
+import PremiumWorkshopMatrix from '@/components/PremiumWorkshopMatrix';
 
 const COPY = {
   tr: {
@@ -213,28 +214,17 @@ export default async function PorscheMercedesPage({ params }) {
   const jsonLd = [
     {
       '@context': 'https://schema.org',
-      '@type': 'AutoRepair',
-      name: c.schemaName,
+      '@type': 'Service',
+      name: c.serviceName,
       description: c.schemaDesc,
-      telephone: '+90-554-881-20-21',
-      priceRange: '₺₺',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2',
-        addressLocality: 'Fethiye',
-        addressRegion: 'Muğla',
-        postalCode: '48300',
-        addressCountry: 'TR',
+      serviceType: 'Porsche, Mercedes-Benz, BMW, Audi and Land Rover Specialist Repair',
+      areaServed: ['Fethiye', 'Göcek', 'Ölüdeniz', 'Dalaman', 'Kaş', 'Kalkan', 'Seydikemer'],
+      provider: {
+        '@type': 'AutoRepair',
+        name: 'Bursalı Oto Servis',
+        url: SITE_URL,
+        telephone: '+905548812021',
       },
-      makesOffer: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: c.serviceName,
-          },
-        },
-      ],
     },
     {
       '@context': 'https://schema.org',
@@ -278,6 +268,8 @@ export default async function PorscheMercedesPage({ params }) {
               <li key={i}>{item}</li>
             ))}
           </ul>
+
+          <PremiumWorkshopMatrix locale={locale} />
 
           <h2 style={{ marginBottom: '1.5rem', color: 'var(--gold)', marginTop: '2rem' }}>{c.faqHeading}</h2>
           <div className="faq-section" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '3rem' }}>
