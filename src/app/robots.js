@@ -27,7 +27,6 @@ export default function robots() {
           'Claude-SearchBot',
           'Claude-Web',
           'Anthropic-AI',
-          'Bytespider',
           'CCBot',
           'Google-Extended',
           'ChatGPT-User',
@@ -38,6 +37,10 @@ export default function robots() {
         ],
         allow: ['/', '/_next/static/'],
         disallow: disallowed,
+      },
+      {
+        userAgent: 'Bytespider',
+        disallow: '/',
       },
       {
         userAgent: '*',

@@ -1,6 +1,7 @@
 import { UI_TEXT } from '@/lib/uiText';
 import { NextIntlClientProvider } from 'next-intl';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Inter } from 'next/font/google';
 import '../globals.css';
@@ -12,6 +13,8 @@ import StructuredData from '@/components/StructuredData';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 
 const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter', display: 'swap', preload: false });
+
+const VALID_LOCALES = new Set(['tr', 'en', 'ru', 'uk', 'ar']);
 
 // Faz A / Görev 2 — Canonical + hreflang locale-aware.
 // Base URL www'lu (canlı deploy); metadataBase alt-metadata için relative URL çözer.
@@ -38,6 +41,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
+  if (!VALID_LOCALES.has(locale)) { notFound(); }
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'Metadata' });
 
@@ -86,6 +90,7 @@ export async function generateMetadata({ params }) {
 
 export default async function RootLayout({ children, params }) {
   const { locale } = await params;
+  if (!VALID_LOCALES.has(locale)) { notFound(); }
   setRequestLocale(locale);
   const messages = await getMessages();
 
