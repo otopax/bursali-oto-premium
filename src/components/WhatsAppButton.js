@@ -33,12 +33,12 @@ export default function WhatsAppButton({ locale = 'tr' }) {
       }}
       onMouseOver={() => setIsHovered(true)}
       onMouseOut={() => setIsHovered(false)}
-      aria-label="WhatsApp İletişim"
+      aria-label={`WhatsApp — ${t.contactNow}`}
     >
       <div style={{ 
         position: 'absolute', 
-        top: '-15px', 
-        left: '-10px', 
+        top: '-22px', 
+        right: '0', 
         background: '#fff', 
         color: '#000', 
         fontSize: '0.75rem', 
