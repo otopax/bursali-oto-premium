@@ -1,15 +1,22 @@
 import Link from 'next/link';
 import { getFuseboxModels } from '@/lib/fuseboxDb';
+import { buildSEOContract, SITE_URL } from '@/lib/seo/canonical';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
-  const { marka } = await params;
+  const { locale, marka } = await params;
+  const isTr = locale === 'tr';
   const brandCapitalized = marka.split(/[_-]/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-  return {
+  return buildSEOContract({
+    locale,
+    path: `/sigorta-kutuphanesi/${marka}`,
     title: `${brandCapitalized} Sigorta Kutusu ve Röle Şemaları | Bursalı Oto`,
     description: `${brandCapitalized} marka araçların tüm modelleri için sigorta kutusu diyagramları ve detaylı şemalar.`,
-  };
+    availableLocales: ['tr'],
+    noindex: !isTr,
+    ...(!isTr ? { canonicalOverride: `${SITE_URL}/tr/sigorta-kutuphanesi/${marka}` } : {}),
+  });
 }
 
 export default async function SigortaModelsPage({ params }) {

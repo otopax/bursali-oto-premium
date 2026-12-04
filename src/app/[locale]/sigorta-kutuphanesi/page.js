@@ -1,16 +1,20 @@
 import Link from 'next/link';
 import { getFuseboxBrands } from '@/lib/fuseboxDb';
-import { buildSEOContract } from '@/lib/seo/canonical';
+import { buildSEOContract, SITE_URL } from '@/lib/seo/canonical';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
+  const isTr = locale === 'tr';
   return buildSEOContract({
     locale,
     path: '/sigorta-kutuphanesi',
     title: 'Sigorta Kutusu ve Röle Şemaları Kütüphanesi | Bursalı Oto Servis Fethiye',
-    description: 'Tüm araç markalarının detaylı sigorta kutusu diyagramları, röle şemaları ve amper değerleri rehberi.'
+    description: 'Tüm araç markalarının detaylı sigorta kutusu diyagramları, röle şemaları ve amper değerleri rehberi.',
+    availableLocales: ['tr'],
+    noindex: !isTr,
+    ...(!isTr ? { canonicalOverride: `${SITE_URL}/tr/sigorta-kutuphanesi` } : {}),
   });
 }
 

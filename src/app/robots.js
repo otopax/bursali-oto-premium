@@ -24,6 +24,7 @@ export default function robots() {
         userAgent: [
           'GPTBot',
           'ClaudeBot',
+          'Claude-SearchBot',
           'Claude-Web',
           'Anthropic-AI',
           'Bytespider',

@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Inter } from 'next/font/google';
 import '../globals.css';
-import Providers from '@/components/Providers';
 import ClientWidgets from '@/components/ClientWidgets';
 import Navigation from '@/components/Navigation';
 import StructuredData from '@/components/StructuredData';
@@ -127,11 +126,9 @@ export default async function RootLayout({ children, params }) {
         `}} />
         <StructuredData />
         <Navigation locale={locale} />
-        <Providers>
-          <NextIntlClientProvider messages={messages}>
-            {children}
-          </NextIntlClientProvider>
-        </Providers>
+        <NextIntlClientProvider messages={messages}>
+          {children}
+        </NextIntlClientProvider>
         
         {/* Yolda Kalanlar - Floating SOS Button (Desktop only) */}
         <Link 

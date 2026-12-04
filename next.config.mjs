@@ -274,13 +274,16 @@ const analyzerPlugin = withBundleAnalyzer({
 });
 
 const baseConfig = analyzerPlugin(withNextIntl(nextConfig));
+const sentryEnabled = Boolean(process.env.NEXT_PUBLIC_SENTRY_DSN || process.env.SENTRY_DSN);
 
-export default withSentryConfig(baseConfig, {
-  silent: true,
-  widenClientFileUpload: true,
-  reactComponentAnnotation: {
-    enabled: true,
-  },
-  tunnelRoute: "/monitoring",
-  disableLogger: true,
-});
+export default sentryEnabled
+  ? withSentryConfig(baseConfig, {
+      silent: true,
+      widenClientFileUpload: true,
+      reactComponentAnnotation: {
+        enabled: true,
+      },
+      tunnelRoute: "/monitoring",
+      disableLogger: true,
+    })
+  : baseConfig;
