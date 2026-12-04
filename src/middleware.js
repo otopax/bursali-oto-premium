@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 import { getToken } from 'next-auth/jwt';
-import { rateLimit } from '@/lib/rate-limit';
 
 const BOT_USER_AGENTS = [/Googlebot/i, /Bingbot/i, /YandexBot/i, /DuckDuckBot/i, /Baiduspider/i, /Slurp/i];
 
@@ -104,16 +103,7 @@ export async function middleware(request) {
     if (chaosAiTimeout) request.headers.set('x-internal-chaos-ai', chaosAiTimeout);
   }
   
-  // 1.5 Global Rate Limiting (Strict Fail-Closed)
-  try {
-    const ip = request.headers.get('cf-connecting-ip') || (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || request.ip || '127.0.0.1';
-    const rateLimitResult = await rateLimit('global', ip);
-    if (!rateLimitResult.success) {
-      return new NextResponse('Too Many Requests', { status: 429 });
-    }
-  } catch (err) {
-    console.error('[Middleware] Rate limiting error:', err.message);
-  }
+  // Global rate limiting is enforced at Cloudflare WAF edge.
   
   // 1.6 Admin API Protection - Strict NextAuth Token Only (x-admin-secret BYPASS REMOVED)
   if (pathname.startsWith('/api/admin')) {
@@ -153,7 +143,8 @@ export async function middleware(request) {
 
     if (!isAuthorizedAdmin) {
       const locale = pathname.split('/')[1] || 'tr';
-      const loginUrl = new URL(`/${locale}/login`, request.url);
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = `/${locale}/login`;
       loginUrl.searchParams.set('callbackUrl', pathname);
       loginUrl.searchParams.set('error', 'admin_required');
       return NextResponse.redirect(loginUrl);

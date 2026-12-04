@@ -106,7 +106,10 @@ export default async function RootLayout({ children, params }) {
                 and: [
                   { href_matches: "/*" },
                   { not: { href_matches: "/api/*" } },
-                  { not: { href_matches: "*/login*" } }
+                  { not: { href_matches: "*/login*" } },
+                  { not: { href_matches: "*/admin*" } },
+                  { not: { href_matches: "*/vip-garaj*" } },
+                  { not: { href_matches: "*/aracim*" } }
                 ]
               },
               eagerness: "moderate"

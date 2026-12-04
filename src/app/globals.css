@@ -395,6 +395,36 @@ p {
   color: var(--text-light);
 }
 
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: 0.25rem;
+  flex-shrink: 0;
+}
+
+.nav-links .lang-switcher a.lang-pill {
+  padding: 4px 7px;
+  min-height: 30px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.nav-links .lang-switcher a.lang-pill:hover {
+  color: var(--text-light);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.nav-links .lang-switcher a.lang-pill.active {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  background: rgba(212, 175, 55, 0.12);
+}
+
 /* Services Grid */
 .services-section {
   padding: 8rem 0;
@@ -480,6 +510,22 @@ p {
 
   .nav-links.mobile-open {
     display: flex;
+  }
+
+  .nav-links .lang-switcher {
+    width: 100%;
+    padding: 0.85rem 1rem 0.25rem;
+    justify-content: flex-start;
+    margin-inline-start: 0;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .nav-links .lang-switcher a.lang-pill {
+    width: auto;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   /* Mobile menu logic handled in Navigation.js using React state */

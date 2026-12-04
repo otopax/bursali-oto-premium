@@ -416,7 +416,7 @@ export default async function Home({ params }) {
 
       {/* Google Photos Gallery */}
       <section className="services-section section-dark">
-        <Gallery />
+        <Gallery locale={locale} />
       </section>
 
       {/* Contact & Map Section */}

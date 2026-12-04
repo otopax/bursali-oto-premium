@@ -57,6 +57,9 @@ async function checkAi(isDeep = false) {
 }
 
 async function checkVector() {
+  if (process.env.AI_PUBLIC_ENABLED !== 'true') {
+    return { status: 'DISABLED', note: 'AI_PUBLIC_ENABLED is off', latency: 0 };
+  }
   const started = Date.now();
   try {
     const res = await withTimeout(prisma.$queryRaw`SELECT count(id) as c FROM "FaultCode" WHERE embedding IS NOT NULL`, CHECK_TIMEOUT_MS, 'vector');
@@ -85,7 +88,10 @@ export async function GET(request) {
   ]);
 
   const isCritical = dbResult.status === 'DOWN';
-  const isDegraded = redisResult.status === 'DEGRADED' || aiResult.status === 'DOWN' || vectorResult.status === 'DOWN';
+  const isDegraded =
+    redisResult.status === 'DEGRADED' ||
+    aiResult.status === 'DOWN' ||
+    (vectorResult.status !== 'DISABLED' && vectorResult.status === 'DOWN');
 
   let overallStatus = 'healthy';
   if (isCritical) overallStatus = 'critical';

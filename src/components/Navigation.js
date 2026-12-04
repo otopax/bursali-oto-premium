@@ -1,16 +1,10 @@
 import HamburgerMenu from './HamburgerMenu';
+import LanguageSwitcher from './LanguageSwitcher';
 import Link from 'next/link';
+import { UI_TEXT } from '@/lib/uiText';
 
-const LABELS = {
-  tr: ['Kütüphane', 'VIP Garaj', 'Hakkımızda', 'Fiyatlandırma'],
-  en: ['Library', 'VIP Garage', 'About Us', 'Pricing'],
-  ru: ['Библиотека', 'VIP-гараж', 'О нас', 'Цены'],
-  uk: ['Бібліотека', 'VIP-гараж', 'Про нас', 'Ціни'],
-  ar: ['المكتبة', 'كراج VIP', 'من نحن', 'الأسعار'],
-};
-
-export default function Navigation({ locale }) {
-  const [library, garage, about, pricing] = LABELS[locale] || LABELS.en;
+export default function Navigation({ locale = 'tr' }) {
+  const t = UI_TEXT[locale] || UI_TEXT.en;
   return (
     <nav className="navbar">
       <div className="container nav-container">
@@ -19,25 +13,27 @@ export default function Navigation({ locale }) {
         </Link>
         
         {/* Hamburger Icon (Mobile Only) */}
-        <HamburgerMenu />
+        <HamburgerMenu locale={locale} />
         
         {/* Desktop and Mobile Menu Links */}
         <div className="nav-links">
-          <Link href={`/${locale}/kutuphane`} aria-label="Kütüphane" className="nav-link">
-            {library}
+          <Link href={`/${locale}/kutuphane`} aria-label={t.navLibrary} className="nav-link">
+            {t.navLibrary}
           </Link>
 
-          <Link href={`/${locale}/vip-garaj`} aria-label="VIP Garaj" className="nav-link">
-            {garage}
+          <Link href={`/${locale}/otomatik-sanziman-tamiri`} aria-label={t.navTransmission} className="nav-link">
+            {t.navTransmission}
           </Link>
           
-          <Link href={`/${locale}/hakkimizda`} aria-label="Hakkımızda" className="nav-link">
-            {about}
+          <Link href={`/${locale}/hakkimizda`} aria-label={t.navAbout} className="nav-link">
+            {t.navAbout}
           </Link>
 
-          <Link href={`/${locale}/seffaf-fiyatlandirma`} aria-label="Şeffaf Fiyatlandırma" className="nav-link">
-            {pricing}
+          <Link href={`/${locale}/seffaf-fiyatlandirma`} aria-label={t.navPricing} className="nav-link">
+            {t.navPricing}
           </Link>
+
+          <LanguageSwitcher locale={locale} />
           
         </div>
       </div>
