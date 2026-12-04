@@ -1,7 +1,7 @@
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { buildSEOContract } from '@/lib/seo/canonical';
+import { buildSEOContract, SITE_URL } from '@/lib/seo/canonical';
 import { getBrandTree, getModels, getGenerations, getEngines, vtSlug } from '@/lib/vehicleTree';
 
 export const dynamic = 'force-dynamic';
@@ -11,18 +11,19 @@ export async function generateMetadata({ params }) {
   const brandTree = await getBrandTree(marka);
 
   if (!brandTree) {
-    return { title: 'Bulunamadı | Bursalı Oto Servis' };
+    return { title: 'Bulunamadı | Bursalı Oto Servis', robots: { index: false, follow: true } };
   }
 
   const models = await getModels(marka);
   const targetModel = models.find(m => vtSlug(m.name) === model);
 
   if (!targetModel) {
-    return { title: 'Bulunamadı | Bursalı Oto Servis' };
+    return { title: 'Bulunamadı | Bursalı Oto Servis', robots: { index: false, follow: true } };
   }
 
   const brandName = brandTree.make;
   const modelName = targetModel.name;
+  const isTr = locale === 'tr';
 
   // Başlık ve açıklama buildSEOContract'a verilir; böylece sözleşme başlığı ezmez.
   return buildSEOContract({
@@ -30,6 +31,8 @@ export async function generateMetadata({ params }) {
     path: `/kutuphane/${marka}/${model}`,
     title: `${brandName} ${modelName} Teknik Veriler | Bursalı Oto Servis`,
     description: `${brandName} ${modelName} için kasa kodları, üretim yılları ve motor seçenekleri teknik veri sayfası.`,
+    noindex: !isTr,
+    ...(!isTr ? { availableLocales: ['tr'], canonicalOverride: `${SITE_URL}/tr/kutuphane/${marka}/${model}` } : {}),
   });
 }
 

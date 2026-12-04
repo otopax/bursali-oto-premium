@@ -6,11 +6,13 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
-  return {
+  return buildSEOContract({
+    locale,
+    path: '/kutuphane',
     title: 'Arıza Çözümleri | Bursalı Oto Servis',
     description: 'Arıza kodları ve onarım rehberleri yakında eklenecektir.',
-    ...buildSEOContract({ locale, path: '/kutuphane', title: 'Arıza Çözümleri', description: 'Yakında.' })
-  };
+    noindex: true,
+  });
 }
 
 export default async function EmptyFaultPage({ params }) {
@@ -21,7 +23,7 @@ export default async function EmptyFaultPage({ params }) {
       <h1>Arıza Çözümleri</h1>
       <p style={{ marginTop: '2rem', color: 'var(--text-muted)' }}>Arıza kodları ve onarım rehberleri veritabanımız güncellenmektedir. Yakında aktif edilecektir.</p>
       <div style={{ marginTop: '3rem' }}>
-        <Link href={"/" + locale + "/arac-katalogu"} style={{ color: 'var(--accent-gold)' }}>&larr; Araç Kataloğuna Dön</Link>
+        <Link href={`/${locale}/kutuphane`} style={{ color: 'var(--accent-gold)' }}>&larr; Teknik Kütüphaneye Dön</Link>
       </div>
     </main>
   );

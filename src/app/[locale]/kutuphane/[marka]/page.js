@@ -1,7 +1,7 @@
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { buildSEOContract } from '@/lib/seo/canonical';
+import { buildSEOContract, SITE_URL } from '@/lib/seo/canonical';
 import { getBrandTree, getModels , vtSlug } from '@/lib/vehicleTree';
 import { getArticlesByBrand } from '@/lib/mdxUtils';
 
@@ -12,10 +12,11 @@ export async function generateMetadata({ params }) {
   const brandTree = await getBrandTree(marka);
   
   if (!brandTree) {
-    return { title: 'Bulunamadı | Bursalı Oto Servis' };
+    return { title: 'Bulunamadı | Bursalı Oto Servis', robots: { index: false, follow: true } };
   }
   
   const brandName = brandTree.make;
+  const isTr = locale === 'tr';
 
   // Başlık ve açıklama buildSEOContract'a verilir; böylece sözleşme başlığı ezmez.
   return buildSEOContract({
@@ -23,6 +24,8 @@ export async function generateMetadata({ params }) {
     path: `/kutuphane/${marka}`,
     title: `${brandName} Kütüphanesi | Bursalı Oto Servis`,
     description: `${brandName} marka araçlar için kronik sorunlar, arıza kodları ve model-motor bazlı teknik bilgiler kütüphanesi.`,
+    noindex: !isTr,
+    ...(!isTr ? { availableLocales: ['tr'], canonicalOverride: `${SITE_URL}/tr/kutuphane/${marka}` } : {}),
   });
 }
 

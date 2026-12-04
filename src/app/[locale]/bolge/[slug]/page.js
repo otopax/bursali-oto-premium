@@ -1,24 +1,68 @@
-import Link from 'next/link';
 import { SEO_PRIORITY } from '@/data/seo-oncelik';
 import { buildSEOContract } from '@/lib/seo/canonical';
 
-export async function generateMetadata({ params }) {
-  const { locale, slug } = await params;
-  
-  // Format slug: bmw-servisi-gocek -> brand: bmw, district: gocek
+const DISTRICT_LABELS = {
+  fethiye: 'Fethiye',
+  gocek: 'Göcek',
+  oludeniz: 'Ölüdeniz',
+  dalaman: 'Dalaman',
+  kas: 'Kaş',
+  kalkan: 'Kalkan',
+  seydikemer: 'Seydikemer',
+  ortaca: 'Ortaca',
+  koycegiz: 'Köyceğiz',
+};
+
+const BRAND_LABELS = {
+  bmw: 'BMW',
+  mercedes: 'Mercedes-Benz',
+  audi: 'Audi',
+  porsche: 'Porsche',
+  volkswagen: 'Volkswagen',
+  'land-rover': 'Land Rover',
+  'range-rover': 'Range Rover',
+  volvo: 'Volvo',
+  mini: 'MINI',
+  skoda: 'Škoda',
+  seat: 'SEAT',
+};
+
+const BRAND_DIAGNOSTICS = {
+  bmw: 'BMW ISTA',
+  mini: 'ISTA',
+  mercedes: 'Mercedes XENTRY',
+  porsche: 'Porsche PIWIS',
+  audi: 'VAG ODIS',
+  volkswagen: 'VAG ODIS',
+  skoda: 'VAG ODIS',
+  seat: 'VAG ODIS',
+  volvo: 'Volvo VIDA',
+  'land-rover': 'SDD / PATHFINDER',
+  'range-rover': 'SDD / PATHFINDER',
+};
+
+function parseRegionSlug(slug) {
   const parts = slug.split('-');
-  const districtRaw = parts[parts.length - 1]; // e.g. "gocek"
-  
-  // Find brand part: everything before "-servisi-" or "-tamiri-"
-  let brandRaw = parts[0];
+  const districtRaw = (parts[parts.length - 1] || '').toLowerCase();
+
+  let brandRaw = parts[0] || '';
   if (slug.includes('-servisi-')) {
     brandRaw = slug.split('-servisi-')[0];
   } else if (slug.includes('-tamiri-')) {
     brandRaw = slug.split('-tamiri-')[0];
   }
+  const brandKey = brandRaw.toLowerCase();
 
-  const brand = brandRaw.charAt(0).toUpperCase() + brandRaw.slice(1);
-  const district = districtRaw.charAt(0).toUpperCase() + districtRaw.slice(1).replace('cek', 'çek').replace('olu', 'ölü'); // Simple tr char fix
+  const brand = BRAND_LABELS[brandKey] || (brandRaw.charAt(0).toUpperCase() + brandRaw.slice(1));
+  const district = DISTRICT_LABELS[districtRaw] || (districtRaw.charAt(0).toUpperCase() + districtRaw.slice(1));
+  const diagnosticTool = BRAND_DIAGNOSTICS[brandKey] || 'markaya özel diagnostik yazılımları';
+
+  return { brand, district, diagnosticTool };
+}
+
+export async function generateMetadata({ params }) {
+  const { locale, slug } = await params;
+  const { brand, district } = parseRegionSlug(slug);
 
   const title = `${district} ${brand} Özel Servisi | Bakım & Tamir`;
   const description = `Fethiye ${district} bölgesinde profesyonel ${brand} servisi. Marka diagnostik cihazlarıyla ${brand} marka aracınız için bilgisayarlı arıza tespiti ve onarım; garanti koşulları yazılı belirtilir.`;
@@ -30,30 +74,18 @@ export async function generateMetadata({ params }) {
     path: `/bolge/${slug}`,
     title,
     description,
+    noindex: locale !== 'tr' || !isTier1,
   });
 
   return {
     ...seo,
     keywords: `${district} ${brand} servisi, ${brand} tamircisi ${district}, fethiye oto servis, ${brand} yedek parça`,
-    ...(!isTier1 && { robots: { index: false, follow: true } }),
   };
 }
 
 export default async function ProgrammaticSeoPage({ params }) {
   const { locale, slug } = await params;
-  
-  const parts = slug.split('-');
-  const districtRaw = parts[parts.length - 1];
-  
-  let brandRaw = parts[0];
-  if (slug.includes('-servisi-')) {
-    brandRaw = slug.split('-servisi-')[0];
-  } else if (slug.includes('-tamiri-')) {
-    brandRaw = slug.split('-tamiri-')[0];
-  }
-
-  const brand = brandRaw.charAt(0).toUpperCase() + brandRaw.slice(1);
-  const district = districtRaw.charAt(0).toUpperCase() + districtRaw.slice(1).replace('cek', 'çek').replace('olu', 'ölü').replace('fethiye', 'Fethiye');
+  const { brand, district, diagnosticTool } = parseRegionSlug(slug);
   
   // SEO Schema
   const schemaMarkup = {
@@ -122,7 +154,7 @@ export default async function ProgrammaticSeoPage({ params }) {
             <div className="text-4xl mb-4">💻</div>
             <h3 className="text-xl font-bold mb-3 text-white">Marka Cihazıyla Arıza Tespiti</h3>
             <p className="text-gray-400 text-sm leading-relaxed">
-              {brand} marka aracınıza uyumlu marka yazılımlarıyla (PIWIS, ODIS vb.) önce arızayı tespit ediyor, sonra çözüm öneriyoruz.
+              {brand} marka aracınıza uyumlu teşhis sistemiyle ({diagnosticTool}) önce arızayı tespit ediyor, sonra yazılı teklif sunuyoruz.
             </p>
           </div>
           <div className="glass-panel p-8 text-center border border-white/5 rounded-2xl relative overflow-hidden">
@@ -151,7 +183,7 @@ export default async function ProgrammaticSeoPage({ params }) {
             <p className="text-gray-400">Motor revizyonu, otomatik şanzıman, periyodik bakım veya detaylı arıza analizi...</p>
           </div>
           <a href="https://wa.me/905548812021" target="_blank" rel="noopener noreferrer" className="bg-green-500 hover:bg-green-600 text-black font-bold py-3 px-8 rounded-full transition-transform hover:scale-105 shadow-[0_0_20px_rgba(34,197,94,0.4)] whitespace-nowrap">
-            Ustaya Sor (Ücretsiz)
+            Ustaya Sor (WhatsApp)
           </a>
         </div>
       </section>

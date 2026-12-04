@@ -24,11 +24,19 @@ export async function generateMetadata({ params }) {
     ar: `أكثر أعطال محركات ${engineName} شيوعاً وأسبابها وحلول الإصلاح في ورشة بورصالي فتحية.`,
   };
 
-  return {
+  const allFaults = await container.getSortedPostsUseCase.execute(locale, 'faults');
+  const hasFaults = allFaults.some((fault) => {
+    const searchString = `${fault.title} ${fault.model} ${fault.contentHtml || ''}`.toLowerCase();
+    return searchString.includes(engineCode.toLowerCase());
+  });
+
+  return buildSEOContract({
+    locale,
+    path: `/motor/${engineCode}`,
     title: titles[locale] || titles.tr,
     description: descriptions[locale] || descriptions.tr,
-    ...buildSEOContract({ locale, path: `/motor/${engineCode}`, title: titles[locale] || titles.tr, description: descriptions[locale] || descriptions.tr })
-  };
+    noindex: locale !== 'tr' || !hasFaults,
+  });
 }
 
 export default async function EngineHubPage({ params }) {
@@ -47,7 +55,7 @@ export default async function EngineHubPage({ params }) {
       <div className="container mx-auto px-4 max-w-6xl">
         <h1 className="text-4xl font-bold mb-4 text-center text-white capitalize">{engineCode.replace('-', ' ').toUpperCase()} Motor Arıza Çözümleri Merkezi</h1>
         <p className="text-gray-400 text-center mb-12 max-w-2xl mx-auto">
-          {engineCode.toUpperCase()} motor yapısına sahip araçların kronik arızalarını, kök nedenlerini ve kalıcı çözümlerini inceleyin.
+          {engineCode.toUpperCase()} motor yapısına sahip araçların kronik arızalarını, kök nedenlerini ve teşhis, bakım ve onarım yaklaşımımızı inceleyin.
         </p>
 
         {engineFaults.length === 0 ? (

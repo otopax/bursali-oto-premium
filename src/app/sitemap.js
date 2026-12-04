@@ -101,23 +101,8 @@ export default async function sitemap() {
     entries.push(trEntry(path, { changeFrequency: 'weekly', priority: 0.8, lastModified: now }));
   });
 
-  // 2) Programatik SEO sayfaları (gövdeler Türkçe olduğu için yalnız /tr/)
+  // 2) Programatik bölge sayfaları (gövdeler Türkçe olduğu için yalnız /tr/)
   SEO_BRAND_SLUGS.forEach((brand) => {
-    entries.push(
-      trEntry(`/hizmetler/${brand}-otomatik-sanziman-tamiri-fethiye`, {
-        changeFrequency: 'weekly',
-        priority: 0.85,
-        lastModified: now,
-      })
-    );
-    entries.push(
-      trEntry(`/marka/${brand}`, {
-        changeFrequency: 'weekly',
-        priority: 0.9,
-        lastModified: now,
-      })
-    );
-
     SEO_DISTRICTS.forEach((district) => {
       const s1 = `${brand}-servisi-${district}`;
       if (SEO_PRIORITY.isTier1(s1)) {
