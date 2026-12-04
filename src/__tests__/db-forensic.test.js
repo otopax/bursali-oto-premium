@@ -1,7 +1,7 @@
 import { test, expect } from 'vitest';
 import { prisma } from '../lib/prisma';
 
-test('Production Database Forensic Counts', async () => {
+test.skipIf(!process.env.DATABASE_URL)('Production Database Forensic Counts', async () => {
     console.log("=== FUSEBOX DB FORENSIC ===");
     
     const mCount = await prisma.manufacturer.count();

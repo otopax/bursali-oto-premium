@@ -1,6 +1,6 @@
-import { UpstashRedisAdapter } from './upstash';
-import { MemoryRedisAdapter } from './memory';
-import { StandardRedisAdapter } from './standard';
+import { UpstashRedisAdapter } from './upstash.js';
+import { MemoryRedisAdapter } from './memory.js';
+import { StandardRedisAdapter } from './standard.js';
 
 class RedisFactory {
   constructor() {

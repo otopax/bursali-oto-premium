@@ -20,26 +20,43 @@ export function buildCanonical(locale, path = '', availableLocales = LOCALES) {
 }
 
 /**
- * Smart Title Truncation Helper
- * Truncates title to maxLen (default 60 chars) preserving word boundaries,
- * key entity keywords, and brand suffix without cutting mid-word or breaking sense.
+ * Title length cap for <title> and og:title.
+ * 60 cut authored service titles mid-phrase (dropped "Fethiye", left a dangling
+ * "&" or "in" before the brand suffix). 75 keeps the authored titles intact;
+ * the longest static title in the repo is 72 characters. Anything longer drops a whole
+ * " | " clause before chopping words, and never ends on a dangling connector.
  */
-export function limitTitle(title, maxLen = 60) {
+export const TITLE_MAX_LENGTH = 75;
+
+const DANGLING_WORDS = new Set([
+  '&', 'and', 'in', 've', 'ile', 'и', 'та', 'у', 'в', 'для',
+  'في', 'for', 'of', 'the', 'a', 'an', 'to', '|', '-', '—',
+]);
+
+export function limitTitle(title, maxLen = TITLE_MAX_LENGTH) {
   if (!title || title.length <= maxLen) return title;
 
   const parts = title.split(' | ');
   if (parts.length > 1) {
     const brand = parts[parts.length - 1];
-    const mainTitle = parts.slice(0, -1).join(' | ');
+    const clauses = parts.slice(0, -1);
     const brandSuffix = ` | ${brand}`;
 
     if (brandSuffix.length >= maxLen - 10) {
       return truncateWords(title, maxLen);
     }
 
+    while (clauses.length > 1 && (clauses.join(' | ') + brandSuffix).length > maxLen) {
+      clauses.pop();
+    }
+
+    const mainTitle = clauses.join(' | ');
+    if ((mainTitle + brandSuffix).length <= maxLen) {
+      return `${mainTitle}${brandSuffix}`;
+    }
+
     const allowedMainLen = maxLen - brandSuffix.length;
-    const truncatedMain = truncateWords(mainTitle, allowedMainLen);
-    return `${truncatedMain}${brandSuffix}`;
+    return `${truncateWords(mainTitle, allowedMainLen)}${brandSuffix}`;
   }
 
   return truncateWords(title, maxLen);
@@ -48,13 +65,16 @@ export function limitTitle(title, maxLen = 60) {
 function truncateWords(str, maxLen) {
   if (str.length <= maxLen) return str;
   const words = str.split(' ');
-  let result = '';
+  const kept = [];
   for (const word of words) {
-    if ((result + (result ? ' ' : '') + word).length > maxLen) {
-      break;
-    }
-    result += (result ? ' ' : '') + word;
+    const candidate = kept.length ? `${kept.join(' ')} ${word}` : word;
+    if (candidate.length > maxLen) break;
+    kept.push(word);
   }
+  while (kept.length > 1 && DANGLING_WORDS.has(kept[kept.length - 1])) {
+    kept.pop();
+  }
+  const result = kept.join(' ');
   return result || str.substring(0, maxLen);
 }
 
@@ -70,7 +90,7 @@ export function buildSEOContract({
 }) {
   const canonical = buildCanonical(locale, path, availableLocales);
   const canonicalUrl = canonicalOverride || canonical.canonical;
-  const formattedTitle = limitTitle(title, 60);
+  const formattedTitle = limitTitle(title);
 
   const ogLocaleMap = {
     tr: 'tr_TR',

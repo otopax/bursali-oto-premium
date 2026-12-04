@@ -13,7 +13,7 @@ describe('Cache Logic', () => {
 
   it('handles setCache safely', async () => {
     const result = await setCache('vin', '12345', { data: 'test' }, CACHE_TTL.VIN);
-    expect(result).toBeNull();
+    expect(result).toBe('OK');
   });
 
   it('returns null on cache miss or expired key', async () => {

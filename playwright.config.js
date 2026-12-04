@@ -24,9 +24,16 @@ module.exports = defineConfig({
     },
   ],
   webServer: {
-    command: 'set PORT=3000&&set HOSTNAME=127.0.0.1&&node .next/standalone/server.js',
-    url: 'http://localhost:3000',
-    reuseExistingServer: true,
+    command: 'node .next/standalone/server.js',
+    url: 'http://127.0.0.1:3000',
+    reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
+    env: {
+      PORT: '3000',
+      HOSTNAME: '127.0.0.1',
+      AUTH_SECRET: process.env.AUTH_SECRET || 'ci-e2e-stub',
+      NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET || 'ci-e2e-stub',
+      NEXTAUTH_URL: 'http://127.0.0.1:3000',
+    },
   },
 });

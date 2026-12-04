@@ -38,7 +38,7 @@ export default async function BrandSeoPage({ params }) {
     "name": `Bursalı Oto Servis - ${formattedBrand} Specialist`,
     "image": `${SITE_URL}/bg.webp`,
     "url": `${SITE_URL}/${locale}/markalar/${slug}`,
-    "telephone": "+90-554-881-20-21",
+    "telephone": "+905548812021",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",

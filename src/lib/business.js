@@ -10,6 +10,12 @@ export const businessData = {
   logo: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bursaliotoservis.com'}/bg.webp`,
   image: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bursaliotoservis.com'}/bg.webp`,
   telephone: "+905548812021",
+  telephoneDisplay: "+90 554 881 20 21",
+  telephoneSecondary: "+905559761181",
+  telephoneSecondaryDisplay: "+90 555 976 11 81",
+  telephoneLandline: "+902526141586",
+  telephoneLandlineDisplay: "+90 252 614 15 86",
+  hasMap: "https://www.google.com/maps/place/BURSALI+OTO+SERV%C4%B0S/@36.6257216,29.1368531,16z/data=!3m1!4b1!4m6!3m5!1s0x14c043f908136bf7:0x197e3d1803a1d0c6!8m2!3d36.6257216!4d29.1368531!16s%2Fg%2F1hc1n_p_t",
   priceRange: "₺₺-₺₺₺",
   address: {
     streetAddress: "Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2",
@@ -42,6 +48,7 @@ export const businessData = {
   ],
   knowsLanguage: ["tr", "en", "ru", "uk", "ar"],
   sameAs: [
+    "https://www.google.com/maps/place/BURSALI+OTO+SERV%C4%B0S/@36.6257216,29.1368531,16z/data=!3m1!4b1!4m6!3m5!1s0x14c043f908136bf7:0x197e3d1803a1d0c6!8m2!3d36.6257216!4d29.1368531!16s%2Fg%2F1hc1n_p_t",
     "https://share.google/mmxy3aJXSwucLeiOb", // Google Maps işletme profili (GBP)
     "https://g.page/r/CcbQoQMYPX4ZEBM", // Google İşletme Profili kısa linki
     "https://www.instagram.com/bursaliotoserviss"
