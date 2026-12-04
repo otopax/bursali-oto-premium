@@ -430,6 +430,7 @@ export default async function Home({ params }) {
             <h3 style={{ color: 'var(--accent-gold)' }}>{t('contactInfoTitle')}</h3>
             <p><strong>{hx.addressLabel}</strong> {t('contactAddress')}</p>
             <p><strong>{t('contactPhone1')}</strong> <a href={`tel:${businessData.telephone}`} style={{ color: '#93c5fd', textDecoration: 'underline', textUnderlineOffset: '3px' }}>{businessData.telephoneDisplay}</a></p>
+            <p><strong>{t('contactPhone3')}</strong> <a href={`tel:${businessData.telephoneSecondary}`} style={{ color: 'var(--text-light)' }}>{businessData.telephoneSecondaryDisplay}</a></p>
             <p><strong>{t('contactPhone2')}</strong> <a href={`tel:${businessData.telephoneLandline}`} style={{ color: 'var(--text-light)' }}>{businessData.telephoneLandlineDisplay}</a></p>
             <p><strong>{hx.hoursLabel}</strong> {t('contactHours')}</p>
             <div style={{ marginTop: '2rem' }}>
@@ -474,6 +475,8 @@ export default async function Home({ params }) {
           <p>{t('footerAddress')}</p>
           <p style={{ margin: '0.75rem 0' }}>
             <a href={`tel:${businessData.telephone}`} style={{ color: 'var(--text-light)' }}>{businessData.telephoneDisplay}</a>
+            {' · '}
+            <a href={`tel:${businessData.telephoneSecondary}`} style={{ color: 'var(--text-light)' }}>{businessData.telephoneSecondaryDisplay}</a>
             {' · '}
             <a href={`tel:${businessData.telephoneLandline}`} style={{ color: 'var(--text-light)' }}>{businessData.telephoneLandlineDisplay}</a>
           </p>

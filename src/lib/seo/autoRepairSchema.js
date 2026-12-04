@@ -17,6 +17,13 @@ export function buildGlobalAutoRepairSchema(businessData) {
       },
       {
         "@type": "ContactPoint",
+        telephone: businessData.telephoneSecondary,
+        contactType: "customer service",
+        areaServed: "TR",
+        availableLanguage: ["Turkish", "English", "Russian", "Ukrainian", "Arabic"]
+      },
+      {
+        "@type": "ContactPoint",
         telephone: businessData.telephoneLandline,
         contactType: "customer service",
         areaServed: "TR",
@@ -60,8 +67,7 @@ export function buildGlobalAutoRepairSchema(businessData) {
     hasMap: businessData.hasMap,
     sameAs: [
       businessData.hasMap,
-      "https://www.instagram.com/bursaliotoserviss",
-      "https://facebook.com/bursaliotoservis"
+      "https://www.instagram.com/bursaliotoserviss"
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
