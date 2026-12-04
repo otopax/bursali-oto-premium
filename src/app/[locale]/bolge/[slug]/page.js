@@ -1,4 +1,3 @@
-import { SEO_PRIORITY } from '@/data/seo-oncelik';
 import { buildSEOContract } from '@/lib/seo/canonical';
 
 const DISTRICT_LABELS = {
@@ -36,9 +35,9 @@ const BRAND_DIAGNOSTICS = {
   volkswagen: 'VAG ODIS',
   skoda: 'VAG ODIS',
   seat: 'VAG ODIS',
-  volvo: 'Volvo VIDA',
-  'land-rover': 'SDD / PATHFINDER',
-  'range-rover': 'SDD / PATHFINDER',
+  volvo: 'marka arıza tespit cihazı',
+  'land-rover': 'marka arıza tespit cihazı',
+  'range-rover': 'marka arıza tespit cihazı',
 };
 
 function parseRegionSlug(slug) {
@@ -67,14 +66,12 @@ export async function generateMetadata({ params }) {
   const title = `${district} ${brand} Özel Servisi | Bakım & Tamir`;
   const description = `Fethiye ${district} bölgesinde profesyonel ${brand} servisi. Marka diagnostik cihazlarıyla ${brand} marka aracınız için bilgisayarlı arıza tespiti ve onarım; garanti koşulları yazılı belirtilir.`;
 
-  const isTier1 = SEO_PRIORITY.isTier1(slug);
-
   const seo = buildSEOContract({
     locale,
     path: `/bolge/${slug}`,
     title,
     description,
-    noindex: locale !== 'tr' || !isTier1,
+    noindex: true,
   });
 
   return {

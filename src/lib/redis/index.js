@@ -43,7 +43,11 @@ class RedisFactory {
 
   // Common Redis methods exposed
   async get(key) { return this.adapter.get(key); }
-  async set(key, value, options) { return this.adapter.set(key, value, options); }
+  async set(key, value, options, ttl) {
+    const normalizedOptions = options === 'EX' && typeof ttl === 'number' ? { ex: ttl } : options;
+    return this.adapter.set(key, value, normalizedOptions);
+  }
+  async setex(key, seconds, value) { return this.set(key, value, { ex: seconds }); }
   async del(key) { return this.adapter.del(key); }
   async incr(key) { return this.adapter.incr(key); }
   async expire(key, seconds) { return this.adapter.expire(key, seconds); }

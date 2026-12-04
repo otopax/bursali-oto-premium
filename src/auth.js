@@ -28,24 +28,26 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         
         if (!allowed) throw new Error("Too many login attempts. Please try again later.");
         
-        // Turnstile Doğrulama
-        if (process.env.NODE_ENV === 'production' || credentials?.turnstileToken) {
+        // Turnstile Doğrulama (yalnızca TURNSTILE_SECRET_KEY tanımlıysa zorunlu)
+        const turnstileSecret = (process.env.TURNSTILE_SECRET_KEY || '').trim();
+        if (turnstileSecret) {
           if (!credentials?.turnstileToken) throw new Error("Güvenlik doğrulaması başarısız.");
           const turnstileData = new FormData();
-          turnstileData.append('secret', process.env.TURNSTILE_SECRET_KEY || '');
+          turnstileData.append('secret', turnstileSecret);
           turnstileData.append('response', credentials.turnstileToken);
-          
+
+          let tOutcome;
           try {
             const tRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
               method: 'POST',
               body: turnstileData
             });
-            const tOutcome = await tRes.json();
-            if (!tOutcome.success) {
-              throw new Error("Bot tespiti: Güvenlik doğrulaması geçilemedi.");
-            }
+            tOutcome = await tRes.json();
           } catch (e) {
-             throw new Error("Güvenlik servisine ulaşılamadı.");
+            throw new Error("Güvenlik servisine ulaşılamadı.");
+          }
+          if (!tOutcome?.success) {
+            throw new Error("Bot tespiti: Güvenlik doğrulaması geçilemedi.");
           }
         }
         
@@ -88,15 +90,17 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
         // OTP verification via Redis session
         let isValidOtp = false;
-        try {
-          const storedOtp = await redis.get(otpKey);
-          if (storedOtp && storedOtp.toString() === credentials.otp.toString()) {
-            isValidOtp = true;
-            // One-time use: consume OTP immediately
-            await redis.del(otpKey);
+        if (redis) {
+          try {
+            const storedOtp = await redis.get(otpKey);
+            if (storedOtp && storedOtp.toString() === credentials.otp.toString()) {
+              isValidOtp = true;
+              // One-time use: consume OTP immediately
+              await redis.del(otpKey);
+            }
+          } catch (e) {
+            console.error('[OTP Auth Error]', e.message);
           }
-        } catch (e) {
-          console.error('[OTP Auth Error]', e.message);
         }
 
         if (!isValidOtp) {

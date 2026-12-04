@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 import { getToken } from 'next-auth/jwt';
+import { getInternalApiKey } from '@/lib/auth/internalKey';
 
 const BOT_USER_AGENTS = [/Googlebot/i, /Bingbot/i, /YandexBot/i, /DuckDuckBot/i, /Baiduspider/i, /Slurp/i];
 
@@ -194,24 +195,61 @@ export async function middleware(request) {
       // Token Versioning & Session Revocation
       if (token.tokenVersion !== undefined) {
         try {
-          const { Redis } = await import('@upstash/redis');
-          const redis = new Redis({
-            url: process.env.UPSTASH_REDIS_REST_URL,
-            token: process.env.UPSTASH_REDIS_REST_TOKEN,
-          });
-
           const redisKey = `auth:tokenVer:${userId}`;
-          let version = await redis.get(redisKey);
-          
-          if (version === null) {
-            const validKey = process.env.INTERNAL_API_KEY;
-            const apiUrl = new URL(`/api/auth/token-version?userId=${userId}`, request.url);
-            
-            const dbCheck = await fetch(apiUrl.toString(), {
-              headers: validKey ? { 'x-internal-api-key': validKey } : {},
-              signal: AbortSignal.timeout(1000)
-            });
-            
+          let version = null;
+
+          const upstashUrl = process.env.UPSTASH_REDIS_REST_URL;
+          const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+
+          if (upstashUrl && upstashToken) {
+            try {
+              const upstashRes = await fetch(
+                `${upstashUrl.replace(/\/+$/, '')}/get/${encodeURIComponent(redisKey)}`,
+                {
+                  headers: { Authorization: `Bearer ${upstashToken}` },
+                  signal: AbortSignal.timeout(1500),
+                }
+              );
+              if (upstashRes.ok) {
+                const upstashData = await upstashRes.json();
+                if (upstashData?.result !== null && upstashData?.result !== undefined) {
+                  version = upstashData.result;
+                }
+              }
+            } catch {
+              version = null;
+            }
+          }
+
+          if (version === null || version === undefined) {
+            const internalKey = await getInternalApiKey();
+            if (!internalKey) {
+              throw new Error('Internal API key is not configured');
+            }
+
+            const pathAndQuery = `/api/auth/token-version?userId=${encodeURIComponent(userId)}`;
+            let dbCheck;
+
+            if (process.env.NODE_ENV === 'production') {
+              const loopbackBase = `http://127.0.0.1:${process.env.PORT || 3000}`;
+              try {
+                dbCheck = await fetch(new URL(pathAndQuery, loopbackBase).toString(), {
+                  headers: { 'x-internal-api-key': internalKey },
+                  signal: AbortSignal.timeout(2000)
+                });
+              } catch {
+                dbCheck = await fetch(new URL(pathAndQuery, request.nextUrl.origin).toString(), {
+                  headers: { 'x-internal-api-key': internalKey },
+                  signal: AbortSignal.timeout(2000)
+                });
+              }
+            } else {
+              dbCheck = await fetch(new URL(pathAndQuery, request.nextUrl.origin).toString(), {
+                headers: { 'x-internal-api-key': internalKey },
+                signal: AbortSignal.timeout(2000)
+              });
+            }
+
             if (dbCheck.ok) {
               const data = await dbCheck.json();
               version = data.version;
@@ -219,8 +257,8 @@ export async function middleware(request) {
               throw new Error(`DB fallback API failed: ${dbCheck.status}`);
             }
           }
-          
-          if (parseInt(token.tokenVersion) < parseInt(version)) {
+
+          if (parseInt(token.tokenVersion, 10) < parseInt(version, 10)) {
             console.warn(`[Security Block] Revoked token attempt by user ${userId}`);
             if (pathname.startsWith('/api/')) {
               return new NextResponse(
@@ -228,7 +266,8 @@ export async function middleware(request) {
                 { status: 401, headers: { 'content-type': 'application/json' } }
               );
             }
-            const locale = pathname.split('/')[1] || 'tr';
+            const rawSeg = pathname.split('/')[1];
+            const locale = SUPPORTED_LOCALES.has(rawSeg) ? rawSeg : 'tr';
             const url = request.nextUrl.clone();
             url.pathname = `/${locale}/login`;
             url.searchParams.set('error', 'session_expired');
@@ -243,7 +282,8 @@ export async function middleware(request) {
                 { status: 503, headers: { 'content-type': 'application/json' } }
               );
             }
-            const locale = pathname.split('/')[1] || 'tr';
+            const rawSeg = pathname.split('/')[1];
+            const locale = SUPPORTED_LOCALES.has(rawSeg) ? rawSeg : 'tr';
             const url = request.nextUrl.clone();
             url.pathname = `/${locale}/login`;
             url.searchParams.set('error', 'system_unavailable');

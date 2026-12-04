@@ -1,22 +1,6 @@
-import { Redis } from '@upstash/redis';
-import * as Sentry from "@sentry/nextjs";
+import { redis } from './redis/index.js';
 
-const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL;
-const isMock = !REDIS_URL || process.env.NEXT_PHASE === 'phase-production-build' || process.env.BUILDING === 'true' || process.env.IS_BUILD === 'true';
-
-let redisInstance = null;
-if (!isMock && REDIS_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
-  try {
-    redisInstance = new Redis({
-      url: REDIS_URL,
-      token: process.env.UPSTASH_REDIS_REST_TOKEN,
-    });
-  } catch (e) {
-    redisInstance = null;
-  }
-}
-
-export const redis = redisInstance;
+export { redis };
 
 export const CACHE_TTL = {
   VIN: 30 * 24 * 60 * 60, // 30 Gün
@@ -37,10 +21,18 @@ function withTimeout(promise, ms = 500) {
  * Cache'den veri getirir
  */
 export async function getCache(namespace, identifier) {
-  if (isMock || !redisInstance) return null;
+  if (!redis) return null;
   try {
     const key = `cache:${namespace}:${identifier}`;
-    const result = await withTimeout(redisInstance.get(key), 500);
+    const result = await withTimeout(redis.get(key), 500);
+    if (result === null || result === undefined) return null;
+    if (typeof result === 'string') {
+      try {
+        return JSON.parse(result);
+      } catch {
+        return result;
+      }
+    }
     return result;
   } catch (error) {
     return null; // Return null fast without blocking page rendering
@@ -51,10 +43,11 @@ export async function getCache(namespace, identifier) {
  * Cache'e veri yazar
  */
 export async function setCache(namespace, identifier, value, ttlSeconds = 3600) {
-  if (isMock || !redisInstance) return null;
+  if (!redis || value === undefined) return null;
   try {
     const key = `cache:${namespace}:${identifier}`;
-    return await withTimeout(redisInstance.set(key, value, { ex: ttlSeconds }), 500);
+    const serialized = typeof value === 'string' ? value : JSON.stringify(value);
+    return await withTimeout(redis.set(key, serialized, { ex: ttlSeconds }), 500);
   } catch (error) {
     return null;
   }

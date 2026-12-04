@@ -1,6 +1,4 @@
-import { getBrands, getModels, vtSlug } from '@/lib/vehicleTree';
 import { getAllArticles, getAvailableArticleLocales } from '@/lib/mdxUtils';
-import { SEO_PRIORITY } from '@/data/seo-oncelik';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bursaliotoservis.com';
 const LOCALES = ['tr', 'en', 'ru', 'uk', 'ar'];
@@ -26,15 +24,6 @@ const LOCALIZED_STATIC_PATHS = [
 const TR_ONLY_STATIC_PATHS = [
   '/kutuphane',
   '/sigorta-kutuphanesi',
-];
-
-const SEO_BRAND_SLUGS = [
-  'bmw', 'mercedes', 'audi', 'porsche',
-  'volkswagen', 'land-rover', 'volvo', 'range-rover', 'mini', 'skoda', 'seat',
-];
-
-const SEO_DISTRICTS = [
-  'fethiye', 'gocek', 'oludeniz', 'dalaman', 'kas', 'kalkan', 'seydikemer', 'ortaca', 'koycegiz',
 ];
 
 const SEO_ENGINE_CODES = [
@@ -101,42 +90,7 @@ export default async function sitemap() {
     entries.push(trEntry(path, { changeFrequency: 'weekly', priority: 0.8, lastModified: now }));
   });
 
-  // 2) Programatik bölge sayfaları (gövdeler Türkçe olduğu için yalnız /tr/)
-  SEO_BRAND_SLUGS.forEach((brand) => {
-    SEO_DISTRICTS.forEach((district) => {
-      const s1 = `${brand}-servisi-${district}`;
-      if (SEO_PRIORITY.isTier1(s1)) {
-        entries.push(trEntry(`/bolge/${s1}`, { changeFrequency: 'monthly', priority: 0.8, lastModified: now }));
-      }
-      const s2 = `${brand}-tamiri-${district}`;
-      if (SEO_PRIORITY.isTier1(s2)) {
-        entries.push(trEntry(`/bolge/${s2}`, { changeFrequency: 'monthly', priority: 0.7, lastModified: now }));
-      }
-    });
-  });
-
-  // 3) Kütüphane marka/model sayfaları (yalnız /tr/)
-  try {
-    const brands = await getBrands();
-    for (const brand of brands) {
-      entries.push(trEntry(`/kutuphane/${brand.slug}`, { changeFrequency: 'weekly', priority: 0.8, lastModified: now }));
-
-      const seen = new Set();
-      const models = await getModels(brand.slug);
-      models
-        .filter((m) => m.generationCount > 0)
-        .forEach((m) => {
-          const modelSlug = vtSlug(m.name);
-          if (!modelSlug || seen.has(modelSlug)) return;
-          seen.add(modelSlug);
-          entries.push(trEntry(`/kutuphane/${brand.slug}/${modelSlug}`, { changeFrequency: 'weekly', priority: 0.75, lastModified: now }));
-        });
-    }
-  } catch (e) {
-    console.warn('[Sitemap] Kütüphane verisi yüklenemedi:', e.message);
-  }
-
-  // 4) Kütüphane makaleleri (yalnız gerçekten çevrilmiş diller eklenir)
+  // 2) Kütüphane makaleleri (yalnız gerçekten çevrilmiş diller eklenir)
   try {
     getAllArticles()
       .filter((a) => a.type === 'library')

@@ -31,7 +31,7 @@ export async function generateMetadata({ params }) {
     path: `/kutuphane/${marka}/${model}`,
     title: `${brandName} ${modelName} Teknik Veriler | Bursalı Oto Servis`,
     description: `${brandName} ${modelName} için kasa kodları, üretim yılları ve motor seçenekleri teknik veri sayfası.`,
-    noindex: !isTr,
+    noindex: true,
     ...(!isTr ? { availableLocales: ['tr'], canonicalOverride: `${SITE_URL}/tr/kutuphane/${marka}/${model}` } : {}),
   });
 }

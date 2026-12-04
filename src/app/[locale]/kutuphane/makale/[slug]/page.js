@@ -20,6 +20,7 @@ const UI_LABELS = {
     potentialCauses: 'Olası Nedenler',
     dateLocale: 'tr-TR',
     availableLangs: 'Mevcut Diller',
+    authorName: 'Bursalı Oto Servis Teknik Ekibi',
     notFound: 'Makale Bulunamadı | Bursalı Oto Servis',
   },
   en: {
@@ -30,6 +31,7 @@ const UI_LABELS = {
     potentialCauses: 'Potential Causes',
     dateLocale: 'en-GB',
     availableLangs: 'Available Languages',
+    authorName: 'Bursalı Oto Servis Technical Team',
     notFound: 'Article Not Found | Bursalı Oto Servis',
   },
   ru: {
@@ -40,6 +42,7 @@ const UI_LABELS = {
     potentialCauses: 'Возможные причины',
     dateLocale: 'ru-RU',
     availableLangs: 'Доступные языки',
+    authorName: 'Техническая команда Bursalı Oto Servis',
     notFound: 'Статья не найдена | Bursalı Oto Servis',
   },
   uk: {
@@ -50,6 +53,7 @@ const UI_LABELS = {
     potentialCauses: 'Можливі причини',
     dateLocale: 'uk-UA',
     availableLangs: 'Доступні мови',
+    authorName: 'Технічна команда Bursalı Oto Servis',
     notFound: 'Статтю не знайдено | Bursalı Oto Servis',
   },
   ar: {
@@ -60,6 +64,7 @@ const UI_LABELS = {
     potentialCauses: 'الأسباب المحتملة',
     dateLocale: 'ar-SA',
     availableLangs: 'اللغات المتوفرة',
+    authorName: 'الفريق التقني لمركز Bursalı Oto Servis',
     notFound: 'المقالة غير موجودة | بورصالي أوتو',
   },
 };
@@ -250,6 +255,11 @@ export default async function ArticlePage({ params }) {
       '@type': 'WebPage',
       '@id': articleUrl,
     },
+    author: {
+      '@type': 'Organization',
+      name: 'Bursalı Oto Servis Teknik Ekibi',
+      url: `${SITE_URL}/tr/hakkimizda`,
+    },
     publisher: {
       '@type': 'Organization',
       name: 'Bursalı Oto Servis',
@@ -340,6 +350,10 @@ export default async function ArticlePage({ params }) {
                 {new Date(date).toLocaleDateString(ui.dateLocale)}
               </span>
             )}
+            <span className="text-gray-400 text-sm flex items-center gap-2">
+              <svg className="w-4 h-4 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+              {ui.authorName}
+            </span>
           </div>
 
           <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-8">

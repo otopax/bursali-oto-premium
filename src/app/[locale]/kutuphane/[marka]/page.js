@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
     path: `/kutuphane/${marka}`,
     title: `${brandName} Kütüphanesi | Bursalı Oto Servis`,
     description: `${brandName} marka araçlar için kronik sorunlar, arıza kodları ve model-motor bazlı teknik bilgiler kütüphanesi.`,
-    noindex: !isTr,
+    noindex: true,
     ...(!isTr ? { availableLocales: ['tr'], canonicalOverride: `${SITE_URL}/tr/kutuphane/${marka}` } : {}),
   });
 }

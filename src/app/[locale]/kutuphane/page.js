@@ -1,7 +1,7 @@
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import Image from 'next/image';
-import { buildSEOContract } from '@/lib/seo/canonical';
+import { buildSEOContract, SITE_URL } from '@/lib/seo/canonical';
 import { getBrands } from '@/lib/vehicleTree';
 import { getAllArticles } from '@/lib/mdxUtils';
 import BrandLogo from '@/components/BrandLogo';
@@ -10,6 +10,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
+  const isTr = locale === 'tr';
   const description = 'Arıza çözümleri, kronik sorunlar ve tüm araç marka, model ve motor seçeneklerini içeren kapsamlı otomotiv bilgi kütüphanemiz.';
   // Başlık ve açıklama buildSEOContract'a verilir; böylece sözleşme başlığı ezmez.
   return buildSEOContract({
@@ -17,6 +18,8 @@ export async function generateMetadata({ params }) {
     path: '/kutuphane',
     title: 'Kütüphane & Araç Kataloğu | Bursalı Oto Servis',
     description,
+    noindex: !isTr,
+    ...(!isTr ? { availableLocales: ['tr'], canonicalOverride: `${SITE_URL}/tr/kutuphane` } : {}),
   });
 }
 
