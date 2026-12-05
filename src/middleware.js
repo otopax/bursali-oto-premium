@@ -61,9 +61,12 @@ const privilegedPrefixes = [
   '/api/erp'
 ];
 
-function redirectPublic(target) {
+function redirectPublic(target, { noindex = false } = {}) {
   const redirectRes = NextResponse.redirect(target, 301);
-  redirectRes.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  if (noindex) {
+    redirectRes.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+  redirectRes.headers.delete('x-powered-by');
   return redirectRes;
 }
 
@@ -71,7 +74,7 @@ export async function middleware(request) {
   const { pathname, search } = request.nextUrl;
   const contactTarget = contactSectionRedirect(pathname);
   if (contactTarget) {
-    return redirectPublic(contactTarget);
+    return redirectPublic(contactTarget, { noindex: false });
   }
 
   // bursali-oto-gateway sets Host to the Railway origin and does not send a
@@ -84,7 +87,7 @@ export async function middleware(request) {
     presentedSecret: request.headers.get(ORIGIN_VERIFY_HEADER),
   });
   if (originTarget) {
-    return redirectPublic(originTarget);
+    return redirectPublic(originTarget, { noindex: true });
   }
 
   // Herkese açık yapay zekâ uçları yayına hazır olana kadar kapalı (AI_PUBLIC_ENABLED=true ile açılır)
@@ -407,6 +410,10 @@ export async function middleware(request) {
       response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600');
     }
     response.headers.set('x-correlation-id', correlationId);
+    response.headers.delete('x-powered-by');
+    if (pathname === '/api/health' || pathname.startsWith('/api/health/')) {
+      response.headers.set('x-origin-gate-seen', request.headers.get(ORIGIN_VERIFY_HEADER) ? 'yes' : 'no');
+    }
   }
 
   return response || NextResponse.next({ request: { headers: request.headers } });
