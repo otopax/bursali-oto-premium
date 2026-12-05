@@ -3,7 +3,7 @@ export function buildGlobalAutoRepairSchema(businessData) {
     "@context": "https://schema.org",
     "@type": "AutoRepair",
     "@id": `${businessData.url}/#business`,
-    name: "Bursalı Oto Servis Fethiye",
+    name: businessData.name,
     description: businessData.description,
     url: businessData.url,
     telephone: businessData.telephone,
@@ -34,25 +34,18 @@ export function buildGlobalAutoRepairSchema(businessData) {
     priceRange: "₺₺",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2",
-      addressLocality: "Fethiye",
-      addressRegion: "Muğla",
-      postalCode: "48300",
-      addressCountry: "TR"
+      ...businessData.address
     },
+    openingHours: businessData.openingHours,
     geo: {
       "@type": "GeoCoordinates",
       latitude: 36.6257216,
       longitude: 29.1368531
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "08:30",
-        closes: "19:30"
-      }
-    ],
+    openingHoursSpecification: businessData.openingHoursSpecification.map((spec) => ({
+      "@type": "OpeningHoursSpecification",
+      ...spec
+    })),
     areaServed: [
       { "@type": "City", name: "Fethiye" },
       { "@type": "City", name: "Göcek" },

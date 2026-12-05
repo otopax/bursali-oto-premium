@@ -2,7 +2,7 @@ export const businessData = {
   name: "Bursalı Oto Servis",
   description: "Fethiye premium oto servis. ISTA, XENTRY, PIWIS ve ODIS cihazları ile BMW, Mercedes, Porsche ve Audi tamiri. 7/24 yol yardımı ve yazılı teklif.",
   address: {
-    streetAddress: "Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2",
+    streetAddress: "Taşyaka, 264. Sk. Sanayi Sitesi 1/2",
     addressLocality: "Fethiye",
     addressRegion: "Muğla",
     postalCode: "48300",
@@ -29,9 +29,6 @@ export const businessData = {
     }
   ],
   socials: {
-    instagram: "https://www.instagram.com/bursaliotoserviss",
-    twitter: "https://twitter.com/bursalioto",
-    linkedin: "https://linkedin.com/company/bursaliotoservis",
-    youtube: "https://youtube.com/bursaliotoservis"
+    instagram: "https://www.instagram.com/bursaliotoserviss"
   }
 };

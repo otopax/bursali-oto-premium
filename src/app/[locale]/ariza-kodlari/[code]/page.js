@@ -95,7 +95,7 @@ export default async function FaultCodePage({ params }) {
     "description": fault.description,
     "author": {
       "@type": "Organization",
-      "name": "Bursalı Oto Master Technician",
+      "name": "Bursalı Oto Servis",
       "url": SITE
     },
     "publisher": {

@@ -32,7 +32,7 @@ export default async function GizlilikPage({ params }) {
 
       <h2>1. Veri Sorumlusu</h2>
       <p>
-        Bursalı Oto Servis, Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2, 48300 Fethiye / Muğla adresinde faaliyet gösterir.
+        Bursalı Oto Servis, Taşyaka, 264. Sk. Sanayi Sitesi 1/2, 48300 Fethiye/Muğla adresinde faaliyet gösterir.
         İletişim: +90 554 881 20 21 · +90 252 614 15 86.
       </p>
 

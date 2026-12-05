@@ -206,12 +206,12 @@ export async function generateDiagnosticPDF(data) {
   container.innerHTML = `
     <div style="border-bottom: 2px solid #e11d48; padding-bottom: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
       <div>
-        <h1 style="color: #e11d48; margin: 0; font-size: 28px;">Bursalı Oto Dijital</h1>
+        <h1 style="color: #e11d48; margin: 0; font-size: 28px;">Bursalı Oto Servis</h1>
         <p style="margin: 5px 0 0 0; color: #666;">Uzman Teşhis ve Bakım Raporu</p>
       </div>
       <div style="text-align: right; color: #666; font-size: 14px;">
         <p style="margin: 0;">Tarih: ${new Date().toLocaleDateString('tr-TR')}</p>
-        <p style="margin: 5px 0 0 0;">WhatsApp: +90 535 013 41 83</p>
+        <p style="margin: 5px 0 0 0;">WhatsApp: +90 554 881 20 21</p>
       </div>
     </div>
     

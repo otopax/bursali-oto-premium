@@ -55,7 +55,7 @@ export class SchemaGenerator {
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Bursalı Oto Dijital Servis",
+        "name": "Bursalı Oto Servis",
         "logo": {
           "@type": "ImageObject",
           "url": "https://bursalioto.com/logo.png"

@@ -2,9 +2,17 @@
 // Tüm JSON-LD (Schema), llms.txt ve iletişim formları bu veriyi okur.
 // Tutarlılık, yapay zeka botlarının (ChatGPT, Claude) işletmeyi tanıması için kritiktir.
 
+export const BUSINESS_NAME = "Bursalı Oto Servis";
+export const BUSINESS_STREET = "Taşyaka, 264. Sk. Sanayi Sitesi 1/2";
+export const BUSINESS_ADDRESS_LINE = "Taşyaka, 264. Sk. Sanayi Sitesi 1/2, 48300 Fethiye/Muğla";
+export const WORKSHOP_OPENS = "08:30";
+export const WORKSHOP_CLOSES = "19:30";
+export const WORKSHOP_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+export const WORKSHOP_HOURS_TEXT = "Mo-Sa 08:30-19:30";
+
 export const businessData = {
-  name: "Bursalı Oto Servis Fethiye | Premium Araç ve Motor Uzmanı",
-  alternateName: "Bursalı Oto Servis",
+  name: BUSINESS_NAME,
+  alternateName: BUSINESS_NAME,
   description: "Fethiye premium oto servis. ISTA, XENTRY, PIWIS ve ODIS ile BMW, Mercedes, Audi, VW ve Porsche tamiri. 7/24 yol yardımı ve yazılı teklif.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bursaliotoservis.com'),
   logo: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bursaliotoservis.com'}/bg.webp`,
@@ -18,7 +26,7 @@ export const businessData = {
   hasMap: "https://www.google.com/maps/place/BURSALI+OTO+SERV%C4%B0S/@36.6257216,29.1368531,16z/data=!3m1!4b1!4m6!3m5!1s0x14c043f908136bf7:0x197e3d1803a1d0c6!8m2!3d36.6257216!4d29.1368531!16s%2Fg%2F1hc1n_p_t",
   priceRange: "₺₺-₺₺₺",
   address: {
-    streetAddress: "Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2",
+    streetAddress: BUSINESS_STREET,
     addressLocality: "Fethiye",
     addressRegion: "Muğla",
     postalCode: "48300",
@@ -28,11 +36,12 @@ export const businessData = {
     latitude: 36.6260547, // GBP pin koordinatı (birebir — 08.07.2026)
     longitude: 29.1369750
   },
+  openingHours: WORKSHOP_HOURS_TEXT,
   openingHoursSpecification: [
     {
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "08:30",
-      closes: "19:30"
+      dayOfWeek: WORKSHOP_DAYS,
+      opens: WORKSHOP_OPENS,
+      closes: WORKSHOP_CLOSES
     }
   ],
   areaServed: [

@@ -38,7 +38,7 @@ export async function POST(req) {
     3. Fethiye, marka cihazıyla teşhis ve yazılı teklif vurguları yap. Garanti, orijinal parça, yetkili servis veya premium üstünlük iddiası yazma.
     4. Emojiler kullan.
     5. Gönderinin sonuna alakalı hashtagler ekle (Örn: #FethiyeBMWServisi #FethiyeOtoTamir #AudiQ5 vs.)
-    6. Sondaki iletişim bilgisi olarak şu formatı kullan: 📍 Yeni Sanayi Sitesi, Fethiye 📞 +90 554 881 20 21
+    6. Sondaki iletişim bilgisi olarak şu formatı kullan: 📍 Taşyaka, 264. Sk. Sanayi Sitesi 1/2, 48300 Fethiye/Muğla 📞 +90 554 881 20 21
     `;
 
     const response = await ai.models.generateContent({

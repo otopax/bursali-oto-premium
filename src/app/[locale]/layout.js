@@ -62,13 +62,13 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: t('title'),
       description: t('description'),
-      siteName: 'Bursalı Oto Servis Fethiye',
+      siteName: 'Bursalı Oto Servis',
       images: [
         {
           url: `${SITE_URL}/bg.png`,
           width: 1200,
           height: 630,
-          alt: 'Bursalı Oto Servis Fethiye',
+          alt: 'Bursalı Oto Servis',
         },
       ],
       locale: localeMap[locale] || 'tr_TR',

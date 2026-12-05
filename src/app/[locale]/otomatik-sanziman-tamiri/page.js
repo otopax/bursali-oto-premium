@@ -230,11 +230,11 @@ export default async function TransmissionPage({ params }) {
       description: c.serviceDesc,
       provider: {
         '@type': 'AutoRepair',
-        name: 'Bursalı Oto Servis Fethiye',
+        name: 'Bursalı Oto Servis',
         telephone: '+905548812021',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2',
+          streetAddress: 'Taşyaka, 264. Sk. Sanayi Sitesi 1/2',
           addressLocality: 'Fethiye',
           addressRegion: 'Muğla',
           postalCode: '48300',

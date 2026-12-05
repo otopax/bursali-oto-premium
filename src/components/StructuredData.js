@@ -16,12 +16,11 @@ export default function StructuredData({ breadcrumbs = [], video = null, reviews
       "@type": "PostalAddress",
       ...businessData.address
     },
-    openingHoursSpecification: {
+    openingHours: businessData.openingHours,
+    openingHoursSpecification: businessData.openingHoursSpecification.map((spec) => ({
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "00:00",
-      closes: "23:59"
-    }
+      ...spec
+    }))
   } : null;
 
   const faq = showFaq ? {

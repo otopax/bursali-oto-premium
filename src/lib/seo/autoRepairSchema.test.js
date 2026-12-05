@@ -9,13 +9,20 @@ describe('global AutoRepair JSON-LD', () => {
     const schema = buildGlobalAutoRepairSchema(businessData);
 
     expect(schema['@type']).toBe('AutoRepair');
+    expect(schema.name).toBe('Bursalı Oto Servis');
     expect(schema.telephone).toBe('+905548812021');
+    expect(schema.address.streetAddress).toBe('Taşyaka, 264. Sk. Sanayi Sitesi 1/2');
+    expect(schema.address.postalCode).toBe('48300');
+    expect(schema.openingHours).toBe('Mo-Sa 08:30-19:30');
+    expect(schema.openingHoursSpecification.map((spec) => spec.dayOfWeek).flat()).not.toContain('Sunday');
+    expect(schema.contactPoint.map((point) => point.telephone).every((phone) => /^\+\d{10,15}$/.test(phone))).toBe(true);
     expect(schema.hasMap).toBe(MAPS_URL);
     expect(schema.sameAs).toEqual([
       MAPS_URL,
       'https://www.instagram.com/bursaliotoserviss',
     ]);
     expect(schema.sameAs.some((url) => url.includes('facebook.com'))).toBe(false);
+    expect(schema.sameAs.some((url) => /twitter\.com|x\.com/i.test(url))).toBe(false);
     expect(schema.contactPoint.map((point) => point.telephone)).toEqual([
       '+905548812021',
       '+905559761181',
