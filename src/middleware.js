@@ -13,14 +13,28 @@ function isBot(req) {
 
 const intlMiddleware = createMiddleware({ ...routing, alternateLinks: false });
 
+// Production Next.js bundles do not need 'unsafe-eval'. React Refresh in `next dev`
+// does, so the token stays only outside production. Server redis.eval and
+// eval('require') are not browser scripts and are outside this policy.
+const SCRIPT_SRC = [
+  "'self'",
+  "'unsafe-inline'",
+  ...(process.env.NODE_ENV === 'production' ? [] : ["'unsafe-eval'"]),
+  'https://www.googletagmanager.com',
+  'https://static.cloudflareinsights.com',
+  'https://www.google-analytics.com',
+  'https://challenges.cloudflare.com',
+].join(' ');
+
 const CSP_POLICY = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com https://www.google-analytics.com https://challenges.cloudflare.com;
+  script-src ${SCRIPT_SRC};
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   img-src 'self' blob: data: https:;
   font-src 'self' data: https://fonts.gstatic.com;
   connect-src 'self' wss: ws: https://www.google-analytics.com https://region1.google-analytics.com https://challenges.cloudflare.com https://maps.googleapis.com https://cloudflareinsights.com;
   frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.youtube.com;
+  frame-ancestors 'none';
   worker-src 'self' blob:;
   object-src 'none';
   base-uri 'self';

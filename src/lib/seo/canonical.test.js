@@ -118,6 +118,33 @@ describe('service page titles', () => {
     expect(out.includes('& |')).toBe(false);
   });
 
+  it('sets og:image width and height and skips hreflang on noindex pages', () => {
+    const indexed = buildSEOContract({
+      locale: 'tr',
+      path: '/kutuphane',
+      title: 'Kütüphane | Bursalı Oto Servis',
+      description: 'desc',
+      availableLocales: ['tr'],
+    });
+    expect(indexed.openGraph.images[0].width).toBe(1200);
+    expect(indexed.openGraph.images[0].height).toBe(630);
+    expect(indexed.alternates.languages.tr).toContain('/tr/kutuphane');
+    expect(indexed.alternates.languages.en).toBeUndefined();
+
+    const hidden = buildSEOContract({
+      locale: 'en',
+      path: '/kutuphane',
+      title: 'Library | Bursalı Oto Servis',
+      description: 'desc',
+      availableLocales: ['tr'],
+      noindex: true,
+    });
+    expect(hidden.robots.index).toBe(false);
+    expect(hidden.alternates.languages).toBeUndefined();
+    expect(hidden.openGraph.images[0].width).toBe(1200);
+    expect(hidden.openGraph.images[0].height).toBe(630);
+  });
+
   it('does not end a chopped title on a dangling connector', () => {
     const out = limitTitle('English Speaking Auto Mechanic in Fethiye Workshop', 36);
     expect(out.endsWith(' in')).toBe(false);

@@ -103,19 +103,23 @@ export function buildSEOContract({
   // Başlıkta marka adı zaten varsa layout şablonunun ikinci kez eklemesini engelle
   const hasBrand = /bursal|بورصالي/i.test(formattedTitle || '');
 
+  // noindex URLs must not be hreflang targets. Omit languages on the noindex
+  // response itself; callers pass only indexable locales in availableLocales.
+  const alternates = { canonical: canonicalUrl };
+  if (!noindex) {
+    alternates.languages = canonical.languages;
+  }
+
   return {
     title: hasBrand ? { absolute: formattedTitle } : formattedTitle,
     description,
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
-    alternates: {
-      canonical: canonicalUrl,
-      languages: canonical.languages,
-    },
+    alternates,
     openGraph: {
       title: formattedTitle,
       description,
       url: canonicalUrl,
-      siteName: 'Bursalı Oto Servis Fethiye',
+      siteName: 'Bursalı Oto Servis',
       locale: ogLocaleMap[locale] || 'tr_TR',
       type: 'website',
       images: [{ url: image, width: 1200, height: 630, alt: formattedTitle }],
