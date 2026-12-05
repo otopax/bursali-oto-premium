@@ -1,5 +1,7 @@
 /**
- * Security Headers configuration helper for Next.js middleware or headers config
+ * Security Headers configuration helper for Next.js middleware or headers config.
+ * script-src omits 'unsafe-eval': the production webpack bundle does not eval.
+ * `next dev` still allows it from src/middleware.js for React Refresh.
  */
 export const SECURITY_HEADERS = [
   {
@@ -30,12 +32,13 @@ export const SECURITY_HEADERS = [
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://maps.googleapis.com https://challenges.cloudflare.com",
+      "script-src 'self' 'unsafe-inline' https://maps.googleapis.com https://challenges.cloudflare.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "img-src 'self' data: blob: https://upload.wikimedia.org https://maps.gstatic.com https://lh3.googleusercontent.com https://*.google.com",
       "font-src 'self' https://fonts.gstatic.com data:",
       "connect-src 'self' https://maps.googleapis.com https://mybusinessbusinessinformation.googleapis.com https://*.sentry.io",
       "frame-src 'self' https://www.google.com https://challenges.cloudflare.com",
+      "frame-ancestors 'none'",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",

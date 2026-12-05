@@ -3,6 +3,7 @@ import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 import { getToken } from 'next-auth/jwt';
 import { getInternalApiKey } from '@/lib/auth/internalKey';
+import { ORIGIN_VERIFY_HEADER, contactSectionRedirect, isRailwayAppHost, originBypassRedirect, requestHost } from '@/lib/edgeRedirects';
 
 const BOT_USER_AGENTS = [/Googlebot/i, /Bingbot/i, /YandexBot/i, /DuckDuckBot/i, /Baiduspider/i, /Slurp/i];
 
@@ -13,14 +14,28 @@ function isBot(req) {
 
 const intlMiddleware = createMiddleware({ ...routing, alternateLinks: false });
 
+// Production Next.js bundles do not need 'unsafe-eval'. React Refresh in `next dev`
+// does, so the token stays only outside production. Server redis.eval and
+// eval('require') are not browser scripts and are outside this policy.
+const SCRIPT_SRC = [
+  "'self'",
+  "'unsafe-inline'",
+  ...(process.env.NODE_ENV === 'production' ? [] : ["'unsafe-eval'"]),
+  'https://www.googletagmanager.com',
+  'https://static.cloudflareinsights.com',
+  'https://www.google-analytics.com',
+  'https://challenges.cloudflare.com',
+].join(' ');
+
 const CSP_POLICY = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com https://www.google-analytics.com https://challenges.cloudflare.com;
+  script-src ${SCRIPT_SRC};
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   img-src 'self' blob: data: https:;
   font-src 'self' data: https://fonts.gstatic.com;
   connect-src 'self' wss: ws: https://www.google-analytics.com https://region1.google-analytics.com https://challenges.cloudflare.com https://maps.googleapis.com https://cloudflareinsights.com;
   frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.youtube.com;
+  frame-ancestors 'none';
   worker-src 'self' blob:;
   object-src 'none';
   base-uri 'self';
@@ -46,16 +61,33 @@ const privilegedPrefixes = [
   '/api/erp'
 ];
 
+function redirectPublic(target) {
+  const redirectRes = NextResponse.redirect(target, 301);
+  redirectRes.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return redirectRes;
+}
+
 export async function middleware(request) {
-  const effectiveHost = (request.headers.get('x-forwarded-host') || request.headers.get('host') || '').split(',')[0].trim().toLowerCase();
-  const isDirectRailway = !request.headers.get('cf-ray') && effectiveHost.endsWith('.up.railway.app');
-  if (isDirectRailway && !request.nextUrl.pathname.startsWith('/api/health')) {
-    if (!request.nextUrl.pathname.startsWith('/api/')) {
-      const targetUrl = new URL(`https://www.bursaliotoservis.com${request.nextUrl.pathname}${request.nextUrl.search}`);
-      const redirectRes = NextResponse.redirect(targetUrl, 301);
-      redirectRes.headers.set('X-Robots-Tag', 'noindex, nofollow');
-      return redirectRes;
-    }
+  const { pathname, search } = request.nextUrl;
+  const contactTarget = contactSectionRedirect(pathname);
+  if (contactTarget) {
+    return redirectPublic(contactTarget);
+  }
+
+  // bursali-oto-gateway sets Host to the Railway origin. Once
+  // ORIGIN_GATEWAY_SECRET is set, only requests carrying x-origin-verify
+  // are served. Until then, direct railway.app hosts still redirect, and
+  // gateway traffic is recognized by its public X-Forwarded-Host.
+  const originTarget = originBypassRedirect({
+    host: request.headers.get('host'),
+    forwardedHost: request.headers.get('x-forwarded-host'),
+    pathname,
+    search,
+    secret: process.env.ORIGIN_GATEWAY_SECRET,
+    presentedSecret: request.headers.get(ORIGIN_VERIFY_HEADER),
+  });
+  if (originTarget) {
+    return redirectPublic(originTarget);
   }
 
   // Herkese açık yapay zekâ uçları yayına hazır olana kadar kapalı (AI_PUBLIC_ENABLED=true ile açılır)
@@ -74,7 +106,6 @@ export async function middleware(request) {
   request.headers.delete('x-user-role');
   request.headers.delete('x-user-permissions');
 
-  const pathname = request.nextUrl.pathname;
   request.headers.set('x-current-path', pathname);
 
   // Exclude NextAuth internal endpoints from revocation checks so users can log out / fetch sessions
@@ -378,7 +409,9 @@ export async function middleware(request) {
     } else {
       response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600');
     }
-    if (isDirectRailway) {
+    const forwarded = requestHost(request.headers.get('x-forwarded-host'));
+    const gatewayProxied = forwarded && !isRailwayAppHost(forwarded);
+    if (isRailwayAppHost(request.headers.get('host')) && !gatewayProxied) {
       response.headers.set('X-Robots-Tag', 'noindex, nofollow');
     }
     response.headers.set('x-correlation-id', correlationId);

@@ -25,7 +25,7 @@ const COPY = {
       },
       {
         q: 'Aracımı doğrudan servisinize mi getiriyorsunuz?',
-        a: 'İsterseniz aracınızı Fethiye Yeni Sanayi Sitesi, 264. Sokak No: 1/2 adresindeki kendi servisimize ve 7/24 kameralı alanımıza getiriyor, marka cihazlarıyla ön teşhis yapıyoruz; isterseniz belirttiğiniz adrese naklediyoruz.',
+        a: 'İsterseniz aracınızı Taşyaka, 264. Sk. Sanayi Sitesi 1/2 adresindeki kendi servisimize ve 7/24 kameralı alanımıza getiriyor, marka cihazlarıyla ön teşhis yapıyoruz; isterseniz belirttiğiniz adrese naklediyoruz.',
       },
       {
         q: 'Alçak veya Air süspansiyonlu araçları çekebiliyor musunuz?',
@@ -62,7 +62,7 @@ const COPY = {
       },
       {
         q: 'Can you bring my car straight to your workshop?',
-        a: 'Yes. We can recover your vehicle directly to our workshop at Fethiye Yeni Sanayi Sitesi, 264. Sokak No: 1/2 (with 24/7 camera monitoring) for brand diagnostics, or transport it to an address you choose.',
+        a: 'Yes. We can recover your vehicle directly to our workshop at Taşyaka, 264. Sk. Sanayi Sitesi 1/2 (with 24/7 camera monitoring) for brand diagnostics, or transport it to an address you choose.',
       },
       {
         q: 'Can you recover low-clearance or air-suspension vehicles safely?',
@@ -99,7 +99,7 @@ const COPY = {
       },
       {
         q: 'Вы доставляете автомобиль прямо в ваш автосервис?',
-        a: 'Да, можем привезти машину на нашу охраняемую территорию с видеонаблюдением (Yeni Sanayi Sitesi, 264. Sk. No: 1/2) для диагностики либо по указанному вами адресу.',
+        a: 'Да, можем привезти машину на нашу охраняемую территорию с видеонаблюдением (Taşyaka, 264. Sk. Sanayi Sitesi 1/2) для диагностики либо по указанному вами адресу.',
       },
       {
         q: 'Можно ли перевезти низкий авто или машину с пневмоподвеской?',
@@ -136,7 +136,7 @@ const COPY = {
       },
       {
         q: 'Чи везете авто безпосередньо на ваш сервіс?',
-        a: 'Так, можемо доставити авто на наш сервіс під відеоспостереженням (Yeni Sanayi Sitesi, 264. Sk. No: 1/2) або на будь-яку вказану адресу.',
+        a: 'Так, можемо доставити авто на наш сервіс під відеоспостереженням (Taşyaka, 264. Sk. Sanayi Sitesi 1/2) або на будь-яку вказану адресу.',
       },
       {
         q: 'Чи перевозите авто з пневмопідвіскою або низьким кліренсом?',
@@ -173,7 +173,7 @@ const COPY = {
       },
       {
         q: 'هل تنقلون السيارة مباشرة إلى مركزكم؟',
-        a: 'نعم، يمكننا نقل سيارتك إلى ورشتنا في المنطقة الصناعية بفتحية (264. Sokak No: 1/2) المزودة بكاميرات مراقبة 24/7 أو إلى العنوان الذي تختاره.',
+        a: 'نعم، يمكننا نقل سيارتك إلى ورشتنا في المنطقة الصناعية بفتحية (Taşyaka, 264. Sk. Sanayi Sitesi 1/2) المزودة بكاميرات مراقبة 24/7 أو إلى العنوان الذي تختاره.',
       },
       {
         q: 'هل يمكنكم سحب السيارات المنخفضة أو ذات التعليق الهوائي؟',
@@ -213,11 +213,11 @@ export default async function TowingPage({ params }) {
       name: c.serviceName,
       provider: {
         '@type': 'AutoRepair',
-        name: 'Bursalı Oto Servis Fethiye',
+        name: 'Bursalı Oto Servis',
         telephone: '+905548812021',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2',
+          streetAddress: 'Taşyaka, 264. Sk. Sanayi Sitesi 1/2',
           addressLocality: 'Fethiye',
           addressRegion: 'Muğla',
           postalCode: '48300',

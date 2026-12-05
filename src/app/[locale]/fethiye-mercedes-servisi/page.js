@@ -23,7 +23,7 @@ const COPY = {
     faqs: [
       {
         q: 'Fethiye\'de Mercedes-Benz yetkili servisi misiniz, hangi teşhis cihazını kullanıyorsunuz?',
-        a: 'Bursalı Oto Servis, 1986\'dan beri Fethiye Yeni Sanayi Sitesi 264. Sokak No:1/2 adresinde çalışan bağımsız bir özel servistir; yetkili bayi değildir. Mercedes-Benz binek ve SUV modellerde arıza okuma, kalibrasyon ve şanzıman adaptasyonu atölyemizdeki Mercedes XENTRY sistemiyle yapılır. Çalışma saatleri Pazartesi–Cumartesi 08:30–19:30\'dur.',
+        a: 'Bursalı Oto Servis, 1986\'dan beri Taşyaka, 264. Sk. Sanayi Sitesi 1/2 adresinde çalışan bağımsız bir özel servistir; yetkili bayi değildir. Mercedes-Benz binek ve SUV modellerde arıza okuma, kalibrasyon ve şanzıman adaptasyonu atölyemizdeki Mercedes XENTRY sistemiyle yapılır. Çalışma saatleri Pazartesi–Cumartesi 08:30–19:30\'dur; Pazar kapalıdır.',
       },
       {
         q: '7G-Tronic, 9G-Tronic ve DCT bakımlarında hangi yağ ve süreç uygulanır?',
@@ -60,7 +60,7 @@ const COPY = {
     faqs: [
       {
         q: 'Are you an independent Mercedes-Benz workshop in Fethiye and do you use XENTRY?',
-        a: 'Bursalı Oto Servis is an independent family workshop founded in 1986 at Taşyaka Industrial Estate, 264. Street No:1/2, Fethiye — not an authorized dealership. We use Mercedes XENTRY directly in our workshop for diagnostics, calibration, and transmission adaptations, open Monday to Saturday 08:30–19:30.',
+        a: 'Bursalı Oto Servis is an independent family workshop founded in 1986 at Taşyaka, 264. Sk. Sanayi Sitesi 1/2, 48300 Fethiye/Muğla — not an authorized dealership. We use Mercedes XENTRY directly in our workshop for diagnostics, calibration, and transmission adaptations, open Monday to Saturday 08:30–19:30; Sunday closed.',
       },
       {
         q: 'How are 7G-Tronic, 9G-Tronic, and DCT fluid services quoted and performed?',
@@ -97,7 +97,7 @@ const COPY = {
     faqs: [
       {
         q: 'Какое оборудование используется для диагностики Mercedes-Benz в Фетхие?',
-        a: 'Bursalı Oto Servis — независимый семейный сервис с 1986 года (Taşyaka, Yeni Sanayi Sitesi, 264. Sokak No:1/2, Фетхие; не официальный дилер). Для легковых и SUV Mercedes-Benz мы применяем систему Mercedes XENTRY. График: Пн–Сб 08:30–19:30.',
+        a: 'Bursalı Oto Servis — независимый семейный сервис с 1986 года (Taşyaka, 264. Sk. Sanayi Sitesi 1/2, Фетхие; не официальный дилер). Для легковых и SUV Mercedes-Benz мы применяем систему Mercedes XENTRY. График: Пн–Сб 08:30–19:30, воскресенье закрыто.',
       },
       {
         q: 'Как проходит обслуживание 7G-Tronic, 9G-Tronic и DCT и расчёт стоимости?',
@@ -134,7 +134,7 @@ const COPY = {
     faqs: [
       {
         q: 'Яке обладнання використовується для Mercedes-Benz у Фетхіє?',
-        a: 'Bursalı Oto Servis — незалежний сімейний сервіс із 1986 року (Taşyaka, Yeni Sanayi Sitesi, 264. Sokak No:1/2, Фетхіє; не офіційний дилер). Для діагностики та адаптацій Mercedes-Benz використовуємо систему Mercedes XENTRY. Графік: Пн–Сб 08:30–19:30.',
+        a: 'Bursalı Oto Servis — незалежний сімейний сервіс із 1986 року (Taşyaka, 264. Sk. Sanayi Sitesi 1/2, Фетхіє; не офіційний дилер). Для діагностики та адаптацій Mercedes-Benz використовуємо систему Mercedes XENTRY. Графік: Пн–Сб 08:30–19:30, неділя зачинено.',
       },
       {
         q: 'Як узгоджується вартість обслуговування 7G/9G-Tronic та DCT?',
@@ -171,7 +171,7 @@ const COPY = {
     faqs: [
       {
         q: 'هل أنتم ورشة مستقلة لمرسيدس بنز في فتحية وهل تستخدمون جهاز XENTRY؟',
-        a: 'بورصالي أوتو سيرفس ورشة عائلية مستقلة منذ 1986 في المنطقة الصناعية بفتحية (264. Sokak No:1/2) وليست وكالة رسمية. نستخدم نظام Mercedes XENTRY للفحص والمعايرة. ساعات العمل: الإثنين–السبت 08:30–19:30.',
+        a: 'بورصالي أوتو سيرفس ورشة عائلية مستقلة منذ 1986 في المنطقة الصناعية بفتحية (Taşyaka, 264. Sk. Sanayi Sitesi 1/2) وليست وكالة رسمية. نستخدم نظام Mercedes XENTRY للفحص والمعايرة. ساعات العمل: الإثنين–السبت 08:30–19:30، الأحد مغلق.',
       },
       {
         q: 'كيف تتم صيانة نواقل 7G-Tronic و 9G-Tronic و DCT والتسعير؟',

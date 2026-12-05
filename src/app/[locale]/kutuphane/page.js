@@ -18,8 +18,9 @@ export async function generateMetadata({ params }) {
     path: '/kutuphane',
     title: 'Kütüphane & Araç Kataloğu | Bursalı Oto Servis',
     description,
+    availableLocales: ['tr'],
     noindex: !isTr,
-    ...(!isTr ? { availableLocales: ['tr'], canonicalOverride: `${SITE_URL}/tr/kutuphane` } : {}),
+    ...(!isTr ? { canonicalOverride: `${SITE_URL}/tr/kutuphane` } : {}),
   });
 }
 

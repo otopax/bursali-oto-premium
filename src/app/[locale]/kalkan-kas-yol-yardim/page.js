@@ -129,7 +129,7 @@ export default async function KalkanKasCekiciPage({ params }) {
       description: c.serviceDesc,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2',
+        streetAddress: 'Taşyaka, 264. Sk. Sanayi Sitesi 1/2',
         addressLocality: 'Fethiye',
         addressRegion: 'Muğla',
         postalCode: '48300',

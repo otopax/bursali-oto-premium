@@ -22,7 +22,7 @@ const COPY = {
     faqs: [
       {
         q: 'Fethiye\'de BMW yetkili servisi misiniz, hangi cihazla arıza tespiti yapıyorsunuz?',
-        a: 'Bursalı Oto Servis, 1986\'dan beri Fethiye Yeni Sanayi Sitesi 264. Sokak No:1/2 adresinde hizmet veren bağımsız bir özel servistir; yetkili bayi değildir. BMW araçlarda atölyemizdeki BMW ISTA teşhis sistemiyle arıza okuma, canlı veri analizi ve adaptasyon işlemleri yapılır. Atölyemiz Pazartesi–Cumartesi 08:30–19:30 arası açıktır.',
+        a: 'Bursalı Oto Servis, 1986\'dan beri Taşyaka, 264. Sk. Sanayi Sitesi 1/2 adresinde hizmet veren bağımsız bir özel servistir; yetkili bayi değildir. BMW araçlarda atölyemizdeki BMW ISTA teşhis sistemiyle arıza okuma, canlı veri analizi ve adaptasyon işlemleri yapılır. Atölyemiz Pazartesi–Cumartesi 08:30–19:30 arası açıktır; Pazar kapalıdır.',
       },
       {
         q: 'BMW bakım ve ZF şanzıman işlemlerinde parça seçimi ve fiyatlandırma nasıl ilerler?',
@@ -58,7 +58,7 @@ const COPY = {
     faqs: [
       {
         q: 'Are you an independent BMW workshop in Fethiye and what diagnostic tool do you use?',
-        a: 'Bursalı Oto Servis is an independent family-run specialist operating since 1986 at Taşyaka Industrial Estate, 264. Street No:1/2, Fethiye — not an authorized dealership. We diagnose BMW faults, read live data, and perform adaptations using BMW ISTA directly in our workshop, open Monday to Saturday 08:30–19:30.',
+        a: 'Bursalı Oto Servis is an independent family-run specialist operating since 1986 at Taşyaka, 264. Sk. Sanayi Sitesi 1/2, 48300 Fethiye/Muğla — not an authorized dealership. We diagnose BMW faults, read live data, and perform adaptations using BMW ISTA directly in our workshop, open Monday to Saturday 08:30–19:30; Sunday closed.',
       },
       {
         q: 'How do parts selection and pricing work for BMW maintenance and ZF gearbox service?',
@@ -94,7 +94,7 @@ const COPY = {
     faqs: [
       {
         q: 'Какое диагностическое оборудование используется для BMW в Фетхие?',
-        a: 'Bursalı Oto Servis — независимый семейный автосервис с 1986 года (Taşyaka, Yeni Sanayi Sitesi, 264. Sokak No:1/2, Фетхие; не официальный дилер). Для BMW мы применяем марочную систему BMW ISTA для чтения ошибок, анализа данных и адаптации. График работы: Пн–Сб 08:30–19:30.',
+        a: 'Bursalı Oto Servis — независимый семейный автосервис с 1986 года (Taşyaka, 264. Sk. Sanayi Sitesi 1/2, Фетхие; не официальный дилер). Для BMW мы применяем марочную систему BMW ISTA для чтения ошибок, анализа данных и адаптации. График работы: Пн–Сб 08:30–19:30, воскресенье закрыто.',
       },
       {
         q: 'Как проходит согласование цены и подбор запчастей для BMW и АКПП ZF?',
@@ -130,7 +130,7 @@ const COPY = {
     faqs: [
       {
         q: 'Яке обладнання використовується для діагностики BMW у Фетхіє?',
-        a: 'Bursalı Oto Servis — незалежний сімейний сервіс із 1986 року (Taşyaka, Yeni Sanayi Sitesi, 264. Sokak No:1/2, Фетхіє; не офіційний дилер). Для BMW використовуємо систему BMW ISTA для діагностики та адаптацій. Графік: Пн–Сб 08:30–19:30.',
+        a: 'Bursalı Oto Servis — незалежний сімейний сервіс із 1986 року (Taşyaka, 264. Sk. Sanayi Sitesi 1/2, Фетхіє; не офіційний дилер). Для BMW використовуємо систему BMW ISTA для діагностики та адаптацій. Графік: Пн–Сб 08:30–19:30, неділя зачинено.',
       },
       {
         q: 'Як узгоджується вартість ремонту та обслуговування АКПП ZF?',
@@ -166,7 +166,7 @@ const COPY = {
     faqs: [
       {
         q: 'ما جهاز الفحص المستخدم لسيارات BMW في ورشتكم بفتحية؟',
-        a: 'بورصالي أوتو سيرفس ورشة عائلية مستقلة منذ 1986 في المنطقة الصناعية بفتحية (264. Sokak No:1/2) وليست وكالة رسمية. نستخدم نظام BMW ISTA لقراءة الأعطال والبيانات الحية والمعايرة. ساعات العمل: الإثنين–السبت 08:30–19:30.',
+        a: 'بورصالي أوتو سيرفس ورشة عائلية مستقلة منذ 1986 في المنطقة الصناعية بفتحية (Taşyaka, 264. Sk. Sanayi Sitesi 1/2) وليست وكالة رسمية. نستخدم نظام BMW ISTA لقراءة الأعطال والبيانات الحية والمعايرة. ساعات العمل: الإثنين–السبت 08:30–19:30، الأحد مغلق.',
       },
       {
         q: 'كيف يتم التسعير واختيار القطع لصيانة BMW وناقل الحركة ZF؟',

@@ -1,8 +1,12 @@
+import { cache } from 'react';
 import { container } from '@/application/di/container';
 import Link from 'next/link';
 import { arizaUrl } from '@/lib/urls';
+import { faultMatchesEngine } from '@/lib/engineHub';
 
-import { buildSEOContract } from '@/lib/seo/canonical';
+import { buildSEOContract, SITE_URL } from '@/lib/seo/canonical';
+
+const loadFaults = cache((locale) => container.getSortedPostsUseCase.execute(locale, 'faults'));
 
 export async function generateMetadata({ params }) {
   const { engineCode, locale } = await params;
@@ -24,31 +28,25 @@ export async function generateMetadata({ params }) {
     ar: `أكثر أعطال محركات ${engineName} شيوعاً وأسبابها وحلول الإصلاح في ورشة بورصالي فتحية.`,
   };
 
-  const allFaults = await container.getSortedPostsUseCase.execute(locale, 'faults');
-  const hasFaults = allFaults.some((fault) => {
-    const searchString = `${fault.title} ${fault.model} ${fault.contentHtml || ''}`.toLowerCase();
-    return searchString.includes(engineCode.toLowerCase());
-  });
+  const allFaults = await loadFaults(locale);
+  const hasFaults = allFaults.some((fault) => faultMatchesEngine(fault, engineCode));
+  const indexable = locale === 'tr' && hasFaults;
 
   return buildSEOContract({
     locale,
     path: `/motor/${engineCode}`,
     title: titles[locale] || titles.tr,
     description: descriptions[locale] || descriptions.tr,
-    noindex: locale !== 'tr' || !hasFaults,
+    availableLocales: ['tr'],
+    noindex: !indexable,
+    ...(!indexable && hasFaults ? { canonicalOverride: `${SITE_URL}/tr/motor/${engineCode}` } : {}),
   });
 }
 
 export default async function EngineHubPage({ params }) {
   const { locale, engineCode } = await params;
-  const allFaults = await container.getSortedPostsUseCase.execute(locale, 'faults');
-  
-  // Filter by engineCode (if it matches any models or title strings loosely)
-  // Usually, engine codes are in the "model" or title of the fault
-  const engineFaults = allFaults.filter(fault => {
-    const searchString = `${fault.title} ${fault.model} ${fault.contentHtml || ''}`.toLowerCase();
-    return searchString.includes(engineCode.toLowerCase());
-  });
+  const allFaults = await loadFaults(locale);
+  const engineFaults = allFaults.filter((fault) => faultMatchesEngine(fault, engineCode));
 
   return (
     <main style={{ minHeight: '100vh', paddingTop: '100px', paddingBottom: '4rem', background: '#09090b' }}>

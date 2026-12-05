@@ -4,6 +4,7 @@ import matter from 'gray-matter';
 import { remark } from 'remark';
 import html from 'remark-html';
 import { IContentRepository } from '@/application/interfaces/IContentRepository';
+import { singleFlight } from '@/lib/singleFlight';
 
 const memoryPostsCache = new Map();
 
@@ -110,11 +111,24 @@ export class MarkdownContentRepository extends IContentRepository {
 
   async getSortedPostsData(locale = 'tr', folder = 'blog') {
     const cacheKey = `${locale}:${folder}`;
-    const isBuildPhase = process.env.NEXT_PHASE === 'phase-production-build' || process.env.BUILDING === 'true' || process.env.IS_BUILD === 'true';
-    
-    if ((folder !== 'faults' || isBuildPhase) && memoryPostsCache.has(cacheKey)) {
+    if (memoryPostsCache.has(cacheKey)) {
       return memoryPostsCache.get(cacheKey);
     }
+
+    // Fault hubs used to skip this cache at runtime and re-read every JSON file
+    // on each request. Under concurrent traffic that blocked the event loop and
+    // surfaced as gateway timeouts. One in-flight load is shared, then reused.
+    return singleFlight(`posts:${cacheKey}`, async () => {
+      if (memoryPostsCache.has(cacheKey)) {
+        return memoryPostsCache.get(cacheKey);
+      }
+      const sortedPosts = this.readSortedPosts(locale, folder);
+      memoryPostsCache.set(cacheKey, sortedPosts);
+      return sortedPosts;
+    });
+  }
+
+  readSortedPosts(locale = 'tr', folder = 'blog') {
 
     const directory = path.join(this.basePath, folder);
     let posts = [];
@@ -160,9 +174,7 @@ export class MarkdownContentRepository extends IContentRepository {
       });
     }
 
-    const sortedPosts = posts.sort((a, b) => (a.date < b.date ? 1 : -1));
-    memoryPostsCache.set(cacheKey, sortedPosts);
-    return sortedPosts;
+    return posts.sort((a, b) => (a.date < b.date ? 1 : -1));
   }
 
   async getAllPostIds(folder = 'blog') {

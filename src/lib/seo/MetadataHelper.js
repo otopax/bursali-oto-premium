@@ -13,7 +13,7 @@ export class MetadataHelper {
    * Generate standard metadata for a Next.js Page
    */
   static generate({ title, description, path = '', image = '/default-og.png' }) {
-    const siteName = "Bursalı Oto Dijital Servis";
+    const siteName = "Bursalı Oto Servis";
     const fullTitle = `${title} | ${siteName}`;
     const url = `${this.getBaseUrl()}${path}`;
 

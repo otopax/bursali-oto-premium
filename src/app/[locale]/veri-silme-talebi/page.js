@@ -80,7 +80,7 @@ export default async function VeriSilmeTalebiPage({ params }) {
       </div>
 
       <p style={{ marginTop: '1.5rem', opacity: 0.8, fontSize: '0.9rem' }}>
-        Alternatif olarak başvurunuzu Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2, 48300 Fethiye / Muğla
+        Alternatif olarak başvurunuzu Taşyaka, 264. Sk. Sanayi Sitesi 1/2, 48300 Fethiye/Muğla
         adresimize şahsen veya yazılı olarak iletebilirsiniz. Ayrıntılar için{' '}
         <a href={`/${locale}/kvkk`} style={{ color: '#d4af37', textDecoration: 'underline' }}>
           KVKK Aydınlatma Metni

@@ -95,7 +95,7 @@ describe('Schema.org JSON-LD Validation Suite', () => {
       telephone: '+905548812021',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Taşyaka Mahallesi, 264. Sokak No:1',
+        streetAddress: 'Taşyaka, 264. Sk. Sanayi Sitesi 1/2',
         addressLocality: 'Fethiye',
         addressRegion: 'Muğla',
         postalCode: '48300',

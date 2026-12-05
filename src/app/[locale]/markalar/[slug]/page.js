@@ -35,14 +35,14 @@ export default async function BrandSeoPage({ params }) {
   const schemaMarkup = {
     "@context": "https://schema.org",
     "@type": "AutoRepair",
-    "name": `Bursalı Oto Servis - ${formattedBrand} Specialist`,
+    "name": "Bursalı Oto Servis",
     "image": `${SITE_URL}/bg.webp`,
     "url": `${SITE_URL}/${locale}/markalar/${slug}`,
     "telephone": "+905548812021",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Taşyaka Mahallesi, Yeni Sanayi Sitesi, 264. Sokak, No: 1/2",
+      "streetAddress": "Taşyaka, 264. Sk. Sanayi Sitesi 1/2",
       "addressLocality": "Fethiye",
       "addressRegion": "Muğla",
       "postalCode": "48300",
