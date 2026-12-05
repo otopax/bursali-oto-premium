@@ -3,7 +3,7 @@ import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 import { getToken } from 'next-auth/jwt';
 import { getInternalApiKey } from '@/lib/auth/internalKey';
-import { ORIGIN_VERIFY_HEADER, contactSectionRedirect, isRailwayAppHost, originBypassRedirect, requestHost } from '@/lib/edgeRedirects';
+import { ORIGIN_VERIFY_HEADER, contactSectionRedirect, originBypassRedirect } from '@/lib/edgeRedirects';
 
 const BOT_USER_AGENTS = [/Googlebot/i, /Bingbot/i, /YandexBot/i, /DuckDuckBot/i, /Baiduspider/i, /Slurp/i];
 
@@ -74,13 +74,10 @@ export async function middleware(request) {
     return redirectPublic(contactTarget);
   }
 
-  // bursali-oto-gateway sets Host to the Railway origin. Once
-  // ORIGIN_GATEWAY_SECRET is set, only requests carrying x-origin-verify
-  // are served. Until then, direct railway.app hosts still redirect, and
-  // gateway traffic is recognized by its public X-Forwarded-Host.
+  // bursali-oto-gateway sets Host to the Railway origin and does not send a
+  // public X-Forwarded-Host. Redirect only after ORIGIN_GATEWAY_SECRET is set
+  // and the request lacks a matching x-origin-verify header.
   const originTarget = originBypassRedirect({
-    host: request.headers.get('host'),
-    forwardedHost: request.headers.get('x-forwarded-host'),
     pathname,
     search,
     secret: process.env.ORIGIN_GATEWAY_SECRET,
@@ -408,11 +405,6 @@ export async function middleware(request) {
       response.headers.set('Cache-Control', 'private, no-store, no-cache, must-revalidate');
     } else {
       response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600');
-    }
-    const forwarded = requestHost(request.headers.get('x-forwarded-host'));
-    const gatewayProxied = forwarded && !isRailwayAppHost(forwarded);
-    if (isRailwayAppHost(request.headers.get('host')) && !gatewayProxied) {
-      response.headers.set('X-Robots-Tag', 'noindex, nofollow');
     }
     response.headers.set('x-correlation-id', correlationId);
   }

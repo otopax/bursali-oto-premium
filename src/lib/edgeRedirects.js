@@ -2,17 +2,17 @@ export const PUBLIC_SITE_ORIGIN = 'https://www.bursaliotoservis.com';
 
 /**
  * Header the Cloudflare Worker `bursali-oto-gateway` must set on origin fetches.
- * The Worker copies the visitor request and then sets Host to
- * FRONTEND_ORIGIN_HOSTNAME (the *.up.railway.app origin) and X-Forwarded-Host
- * to the public hostname. A Host check alone would 301 live traffic too.
+ * The Worker sets Host to FRONTEND_ORIGIN_HOSTNAME (the *.up.railway.app
+ * origin). Production does not send a public X-Forwarded-Host, so a Host
+ * check cannot tell gateway traffic from a direct Railway hit.
  *
  * In buildOriginRequest, only when the Worker secret is configured:
  *   if (env.ORIGIN_GATEWAY_SECRET) {
  *     or.headers.set('x-origin-verify', env.ORIGIN_GATEWAY_SECRET);
  *   }
  * Use the same value as ORIGIN_GATEWAY_SECRET on the Next.js service.
- * Do not commit a secret. If ORIGIN_GATEWAY_SECRET is unset, the secret
- * gate is skipped.
+ * Do not commit a secret. If ORIGIN_GATEWAY_SECRET is unset, no origin
+ * redirect runs at all.
  */
 export const ORIGIN_VERIFY_HEADER = 'x-origin-verify';
 
@@ -46,10 +46,12 @@ function isHealthPath(pathname) {
 /**
  * Where to send a request that hit the Railway origin directly.
  * Returns null when the request may be served.
+ *
+ * While ORIGIN_GATEWAY_SECRET is unset, this always returns null. The live
+ * gateway uses a Railway Host and does not send X-Forwarded-Host, so any
+ * Host-based redirect loops the public site.
  */
 export function originBypassRedirect({
-  host,
-  forwardedHost,
   pathname,
   search = '',
   secret,
@@ -58,15 +60,8 @@ export function originBypassRedirect({
   if (isHealthPath(pathname)) return null;
 
   const configured = typeof secret === 'string' && secret.length > 0;
-  if (configured) {
-    if (secretsEqual(secret, presentedSecret || '')) return null;
-    return publicUrl(pathname, search);
-  }
-
-  if (!isRailwayAppHost(host)) return null;
-  if (pathname.startsWith('/api/')) return null;
-  const forwarded = requestHost(forwardedHost);
-  if (forwarded && !isRailwayAppHost(forwarded)) return null;
+  if (!configured) return null;
+  if (secretsEqual(secret, presentedSecret || '')) return null;
   return publicUrl(pathname, search);
 }
 
