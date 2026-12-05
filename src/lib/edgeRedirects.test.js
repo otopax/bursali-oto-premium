@@ -12,23 +12,25 @@ describe('origin bypass redirect', () => {
     expect(ORIGIN_VERIFY_HEADER).toBe('x-origin-verify');
   });
 
-  it('lets the gateway through while the secret is unset because it sets a public X-Forwarded-Host', () => {
+  it('does not redirect production gateway traffic while the secret is unset', () => {
     expect(originBypassRedirect({
       host: RAILWAY,
-      forwardedHost: 'www.bursaliotoservis.com',
+      forwardedHost: undefined,
       pathname: '/tr',
+      search: '',
+      secret: undefined,
+      presentedSecret: undefined,
+    })).toBeNull();
+    expect(originBypassRedirect({
+      host: RAILWAY,
+      pathname: '/',
       secret: '',
     })).toBeNull();
-  });
-
-  it('redirects a direct railway host even if cf-ray would have been spoofed', () => {
     expect(originBypassRedirect({
       host: RAILWAY,
-      forwardedHost: '',
-      pathname: '/tr',
-      search: '?q=1',
+      pathname: '/en',
       secret: undefined,
-    })).toBe('https://www.bursaliotoservis.com/tr?q=1');
+    })).toBeNull();
   });
 
   it('requires the shared secret once it is configured, including a spoofed public Host', () => {
